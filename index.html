@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Ôn Thi CSDL UET — Cô Vương Thị Hải Yến (Chương 3 &amp; Chương 4)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">UET</div>
+        <div>
+          <h1 class="brand-title">Phòng Học &amp; Ôn Thi Cơ Sở Dữ Liệu (INT2211)</h1>
+          <p class="brand-sub">Giảng viên hướng dẫn: TS. Vương Thị Hải Yến — Khoa CNTT, ĐH Công nghệ (ĐHQGHN)</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <button id="btn-font-toggle" class="btn-ghost-light" type="button" aria-pressed="false">
+          Cỡ chữ: Vừa
+        </button>
+        <button id="btn-reset-progress" class="btn-ghost-light" type="button" title="Đặt lại tiến độ học tập">
+          Học lại từ đầu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Chuyển khu vực học tập">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab" role="tab" id="tab-lectures" aria-selected="true" aria-controls="view-lectures" data-view="lectures">
+        1. Lớp Giảng Chậm (Chương 3 &amp; 4)
+      </button>
+      <button class="nav-tab" role="tab" id="tab-lab" aria-selected="false" aria-controls="view-lab" data-view="lab">
+        2. Bảng Tính Từng Bước (Bao đóng &amp; JOIN)
+      </button>
+      <button class="nav-tab" role="tab" id="tab-exam" aria-selected="false" aria-controls="view-exam" data-view="exam">
+        3. Phòng Thi Thử 60 Phút (50:50)
+      </button>
+      <button class="nav-tab" role="tab" id="tab-past" aria-selected="false" aria-controls="view-past" data-view="past">
+        4. Giải Đề Cũ UET &amp; Bike Store
+      </button>
+      <button class="nav-tab" role="tab" id="tab-handbook" aria-selected="false" aria-controls="view-handbook" data-view="handbook">
+        5. Quét Sạch Lý Thuyết &amp; Mẹo Tự Luận
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: LECTURES ==================== -->
+    <section id="view-lectures" class="view-panel active" role="tabpanel" aria-labelledby="tab-lectures">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Cô Yến</div>
+        <div>
+          <h2>Chào em, ngồi xuống đây, đừng vội lo nhé!</h2>
+          <p>
+            Cô là <strong>Vương Thị Hải Yến</strong>. Sinh viên UET nhiều bạn học Cơ sở dữ liệu lúc đầu cứ thấy ký hiệu Hy Lạp
+            <code class="inline-code">σ, π, ⋈, ÷</code> rồi phụ thuộc hàm, dạng chuẩn <code class="inline-code">1NF–BCNF</code> là hoa mắt.
+            Không sao hết! Môn này <strong>không cần thông minh nhanh</strong>, chỉ cần <strong>chắc từng bước nhỏ</strong>.
+          </p>
+          <p>
+            Cô đã chia toàn bộ Chương 3 và Chương 4 thành <strong>11 bài giảng ngắn</strong>, mỗi bài đều có ví dụ đời thường,
+            bẫy đề thi UET và <strong>bộ câu hỏi ôn tập cho từng đơn vị kiến thức</strong> (62 câu phủ sạch mọi mục!). Học xong bài nào, em trả lời hết bộ câu hỏi cuối bài rồi bấm <em>"Em đã hiểu bài này"</em> để sang bài tiếp theo nhé.
+          </p>
+        </div>
+      </div>
+
+      <div class="lecture-layout">
+        <aside class="sidebar-card" aria-label="Danh mục bài giảng">
+          <div class="progress-box">
+            <div class="progress-head">
+              <span>Tiến độ hiểu bài</span>
+              <span id="progress-text">0 / 11 bài</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div id="lesson-nav"></div>
+        </aside>
+
+        <article class="lesson-article" id="lesson-content" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: INTERACTIVE LAB ==================== -->
+    <section id="view-lab" class="view-panel" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Thực hành</div>
+        <div>
+          <h2>Phòng Mô Phỏng Từng Bước — Nhìn tận mắt để hiểu tận gốc</h2>
+          <p>
+            Nếu đọc công thức trừu tượng làm em chậm hiểu, hãy dùng 3 công cụ mô phỏng bên dưới.
+            Em bấm chạy từng ví dụ trong chính slide Chương 3 và Chương 4 của UET để thấy máy tính "suy nghĩ" từng bước ra sao.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tool 1: Closure & Key Finder -->
+      <div class="card">
+        <h3>Công cụ 1: Máy chạy từng bước Thuật toán Tìm Bao Đóng X⁺ và Tìm Khóa (Chương 4)</h3>
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Nhập danh sách thuộc tính, tập phụ thuộc hàm (cách nhau bằng dấu phẩy), và tập X cần tính bao đóng. Hoặc chọn bài tập có sẵn từ slide Chương 4!
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+          <button type="button" class="btn btn-secondary btn-sm lab-preset" data-preset="slide30">Ví dụ Slide 30: {ABC}⁺</button>
+          <button type="button" class="btn btn-secondary btn-sm lab-preset" data-preset="bt2">Bài tập 2 (Slide 35): (AC)⁺</button>
+          <button type="button" class="btn btn-secondary btn-sm lab-preset" data-preset="bt6">Bài tập 6 (Slide 55): Tìm tất cả khóa</button>
+          <button type="button" class="btn btn-secondary btn-sm lab-preset" data-preset="bt13">Bài tập 13 (Slide 88): Kiểm tra 3NF/BCNF</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lab-attrs">Tập thuộc tính U (ví dụ: A,B,C,D,E,G,H)</label>
+            <input id="lab-attrs" class="text-input" type="text" value="A,B,C,D,E,G,H" />
+          </div>
+          <div class="form-group">
+            <label for="lab-x">Tập X cần tính bao đóng X⁺ (ví dụ: AC)</label>
+            <input id="lab-x" class="text-input" type="text" value="AC" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lab-fds">Tập phụ thuộc hàm F (dùng -> và dấu phẩy, ví dụ: A->B, BC->D, D->E, AE->G, G->H)</label>
+            <input id="lab-fds" class="text-input" type="text" value="A->B, BC->D, D->E, AE->G, G->H" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+          <button type="button" id="btn-run-closure" class="btn btn-primary">Chạy từng bước tìm X⁺</button>
+          <button type="button" id="btn-run-keys" class="btn btn-ok">Tìm tất cả khóa &amp; Kiểm tra dạng chuẩn</button>
+        </div>
+        <div id="lab-closure-output" class="trace-log" aria-live="polite" style="display:none;"></div>
+      </div>
+
+      <!-- Tool 2: JOIN Visualizer from Slide TH3 -->
+      <div class="card">
+        <h3>Công cụ 2: Nhìn tận mắt 4 kiểu JOIN trên bảng customer &amp; orders (Slide Thực hành 3)</h3>
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Khách hàng 4 (Madison), 5 (Monroe) chưa có đơn; Đơn 5, 6 có <code class="inline-code">customer_id = 10, 9</code> không khớp bảng khách. Hãy bấm từng nút JOIN xem hàng nào được giữ, hàng nào bị loại, ô nào thành <code class="inline-code">NULL</code>!
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+          <button type="button" class="btn btn-primary btn-sm join-btn" data-join="inner">INNER JOIN (4 dòng)</button>
+          <button type="button" class="btn btn-secondary btn-sm join-btn" data-join="left">LEFT JOIN (6 dòng)</button>
+          <button type="button" class="btn btn-secondary btn-sm join-btn" data-join="right">RIGHT JOIN (6 dòng)</button>
+          <button type="button" class="btn btn-secondary btn-sm join-btn" data-join="leftnull">LEFT JOIN ... WHERE o.id IS NULL (Tìm người CHƯA mua)</button>
+          <button type="button" class="btn btn-secondary btn-sm join-btn" data-join="full">FULL JOIN (Giả lập bằng UNION trong MySQL)</button>
+        </div>
+        <div id="join-sim-output"></div>
+      </div>
+
+      <!-- Tool 3: Cheat Sheet Bridge RA <-> SQL & Normal Forms -->
+      <div class="card">
+        <h3>Công cụ 3: Từ điển "Dịch nhanh" Đại số quan hệ ↔ SQL (Dành cho bạn hay quên cú pháp)</h3>
+        <div class="table-wrap">
+          <table class="uet-table">
+            <thead>
+              <tr>
+                <th>Muốn làm gì (Tiếng Việt)</th>
+                <th>Đại số quan hệ (Chương 3)</th>
+                <th>SQL trong MySQL (Thực hành 2–4)</th>
+                <th>Lưu ý hay mất điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lọc dòng theo điều kiện</td>
+                <td><code class="inline-code">σ<sub>PHG=4 ∧ LUONG&gt;30000</sub>(NHANVIEN)</code></td>
+                <td><code class="inline-code">SELECT * FROM NHANVIEN WHERE PHG = 4 AND LUONG &gt; 30000;</code></td>
+                <td>Trong SQL nhớ ngoặc tròn khi có cả <code class="inline-code">AND</code> và <code class="inline-code">OR</code>.</td>
+              </tr>
+              <tr>
+                <td>Chọn vài cột (bỏ trùng)</td>
+                <td><code class="inline-code">π<sub>HONV, TENNV</sub>(NHANVIEN)</code></td>
+                <td><code class="inline-code">SELECT DISTINCT HONV, TENNV FROM NHANVIEN;</code></td>
+                <td>ĐSQH tự loại trùng; SQL <strong>không</strong> tự loại trùng trừ khi ghi <code class="inline-code">DISTINCT</code>!</td>
+              </tr>
+              <tr>
+                <td>Nối 2 bảng theo khóa</td>
+                <td><code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code></td>
+                <td><code class="inline-code">FROM NHANVIEN n JOIN PHONGBAN p ON n.PHG = p.MAPHG</code></td>
+                <td>Nối tự nhiên (<code class="inline-code">*</code>) chỉ dùng khi cột nối <strong>cùng tên</strong>.</td>
+              </tr>
+              <tr>
+                <td>Tìm người <strong>KHÔNG</strong> làm / chưa có</td>
+                <td><code class="inline-code">π<sub>MANV</sub>(NHANVIEN) − π<sub>MANV</sub>(NV_DEAN)</code></td>
+                <td><code class="inline-code">LEFT JOIN ... WHERE ... IS NULL</code> hoặc <code class="inline-code">NOT EXISTS</code></td>
+                <td>Cẩn thận <code class="inline-code">NOT IN</code>: nếu subquery có <code class="inline-code">NULL</code> sẽ trả về <strong>0 dòng</strong>!</td>
+              </tr>
+              <tr>
+                <td>Tìm người làm <strong>TẤT CẢ</strong>...</td>
+                <td><code class="inline-code">π<sub>MANV,MADA</sub>(NV_DEAN) ÷ π<sub>MADA</sub>(DEAN)</code></td>
+                <td><code class="inline-code">GROUP BY ... HAVING COUNT(DISTINCT MADA) = (SELECT COUNT(*) FROM DEAN)</code></td>
+                <td>Trước khi chia ĐSQH, nhớ chiếu đúng 2 cột <code class="inline-code">(cần lấy, cái chia)</code>!</td>
+              </tr>
+              <tr>
+                <td>Gom nhóm &amp; Tính tổng/TB/Đếm</td>
+                <td><code class="inline-code"><sub>PHG</sub>ℱ<sub>COUNT(MANV), AVG(LUONG)</sub>(NHANVIEN)</code></td>
+                <td><code class="inline-code">SELECT PHG, COUNT(*), AVG(LUONG) FROM NHANVIEN GROUP BY PHG;</code></td>
+                <td>Lọc trên kết quả hàm nhóm phải dùng <code class="inline-code">HAVING</code>, cấm dùng <code class="inline-code">WHERE</code>!</td>
+              </tr>
+              <tr>
+                <td>Giữ cả người không có cặp</td>
+                <td><code class="inline-code">NHANVIEN ⟕<sub>MANV=TRPHG</sub> PHONGBAN</code></td>
+                <td><code class="inline-code">FROM NHANVIEN LEFT JOIN PHONGBAN ON MANV = TRPHG</code></td>
+                <td>Các cột không khớp phía bên phải tự điền <code class="inline-code">NULL</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 60-MIN EXAM ROOM ==================== -->
+    <section id="view-exam" class="view-panel" role="tabpanel" aria-labelledby="tab-exam">
+      <div id="exam-lobby">
+        <div class="teacher-banner">
+          <div class="teacher-avatar" aria-hidden="true">Phòng thi</div>
+          <div>
+            <h2>Phòng Thi Thử 60 Phút — Chuẩn Cấu Trúc Đề Thi UET (50:50)</h2>
+            <p>
+              Đề thi được cô thiết kế đúng cấu trúc em cần: <strong>60 phút</strong>, phủ trọn <strong>Chương 3 &amp; Chương 4</strong>,
+              tỉ lệ <strong>50% Trắc nghiệm (5.0đ) : 50% Tự luận (5.0đ)</strong>.
+            </p>
+            <p>
+              <strong>Mẹo làm bài cho bạn tiếp thu chậm:</strong> Chia giờ thật chặt — <strong>22 phút cho Trắc nghiệm</strong>
+              (câu nào phân vân cứ bấm <em>"Đánh dấu xem lại"</em> rồi đi tiếp), <strong>33 phút cho Tự luận</strong>
+              (15 phút Đại số quan hệ + 18 phút SQL), và <strong>5 phút cuối</strong> dò bẫy <code class="inline-code">NULL</code>, dấu ngoặc và tên cột!
+            </p>
+          </div>
+        </div>
+
+        <div class="bank-stats-bar" id="exam-bank-stats">
+          <span>📚 Ngân hàng hiện có: <strong id="stat-exam-count">6 đề chuẩn</strong> · <strong id="stat-obj-count">96 câu Trắc nghiệm</strong> · <strong id="stat-essay-count">48 câu Tự luận</strong></span>
+          <span class="pill pill-ok">Tỉ lệ chuẩn 50:50 (5.0đ TN : 5.0đ TL)</span>
+        </div>
+
+        <div class="random-exam-box" aria-label="Bộ trộn đề thi ngẫu nhiên 60 phút">
+          <div class="random-exam-head">
+            <div>
+              <span class="pill pill-red">Vô hạn đề luyện tay</span>
+              <h3 style="margin:0.45rem 0 0.25rem;color:var(--uet-navy);">🎲 Máy Trộn Đề Thi 60 Phút Ngẫu Nhiên (50:50)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">
+                Tự động bốc ngẫu nhiên <strong>8 Chọn 1 + 4 Chọn nhiều + 4 Đúng/Sai (5.0đ)</strong> từ kho 96 câu trắc nghiệm, ghép cùng <strong>1 bộ 4 câu ĐSQH (2.5đ)</strong> và <strong>1 bộ 4 câu SQL (2.5đ)</strong> thành đề mới tinh đúng 10.0 điểm!
+              </p>
+            </div>
+          </div>
+
+          <div class="random-controls-grid">
+            <div class="form-group">
+              <label for="rand-focus">Trọng tâm phần Trắc nghiệm (5.0đ)</label>
+              <select id="rand-focus" class="select-input">
+                <option value="all">Trộn cân bằng Chương 3, MySQL &amp; Chương 4</option>
+                <option value="ch3">Ưu tiên Chương 3 (ER, ĐSQH) &amp; MySQL</option>
+                <option value="ch4">Ưu tiên Chương 4 (Bao đóng, Khóa, 1NF–BCNF)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rand-ra-schema">Bộ Tự luận ĐSQH (2.5đ)</label>
+              <select id="rand-ra-schema" class="select-input">
+                <option value="random">Ngẫu nhiên (1 trong 6 CSDL)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rand-sql-schema">Bộ Tự luận SQL (2.5đ)</label>
+              <select id="rand-sql-schema" class="select-input">
+                <option value="random">Ngẫu nhiên (1 trong 6 bộ SQL)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="random-actions-row">
+            <button type="button" id="btn-start-random-exam" class="btn btn-danger">🎲 Tạo &amp; Bắt Đầu Đề Trộn 60 Phút</button>
+            <div id="random-history-wrap" class="history-chips"></div>
+          </div>
+        </div>
+
+        <h3 style="margin:1.35rem 0 0.25rem;color:var(--uet-navy);font-size:1.12rem;">📋 Bộ 6 Đề Thi Thử Cố Định (60 phút · 50:50 — Luyện lần lượt từ Đề 01 đến Đề 06)</h3>
+        <div class="exam-lobby-grid" id="exam-cards"></div>
+      </div>
+
+      <div id="exam-active" style="display:none;">
+        <div class="exam-header-sticky">
+          <div>
+            <strong id="active-exam-title" style="color:var(--uet-navy);font-size:1.05rem;"></strong>
+            <div style="font-size:0.84rem;color:var(--text-secondary);" id="active-exam-subtitle"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <div class="timer-box" id="exam-timer" aria-live="off">60:00</div>
+            <button type="button" id="btn-pause-timer" class="btn btn-secondary btn-sm">Tạm dừng</button>
+            <button type="button" id="btn-submit-exam" class="btn btn-danger btn-sm">Nộp bài &amp; Chấm điểm</button>
+            <button type="button" id="btn-exit-exam" class="btn btn-secondary btn-sm">Về sảnh đề</button>
+          </div>
+        </div>
+
+        <div id="exam-result-banner" style="display:none;"></div>
+
+        <div class="exam-workspace">
+          <div id="exam-questions-container"></div>
+          <aside class="exam-palette" aria-label="Bảng điều hướng câu hỏi">
+            <h4 style="margin:0 0 0.25rem;color:var(--uet-navy);">Phiếu trả lời nhanh</h4>
+            <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">Bấm số câu để nhảy tới câu đó</p>
+            <div class="palette-grid" id="palette-grid"></div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.25rem;">
+              <span>⬜ Chưa làm &nbsp; 🟦 Đã trả lời</span>
+              <span>🟨 Đánh dấu xem lại</span>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:0.85rem 0;" />
+            <div style="font-size:0.84rem;color:var(--text-primary);" id="palette-stats"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PAST UET EXAMS & BIKE STORE ==================== -->
+    <section id="view-past" class="view-panel" role="tabpanel" aria-labelledby="tab-past">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Giải đề</div>
+        <div>
+          <h2>Chữa Chi Tiết Đề Thi Thật UET &amp; Đề Thực Hành BIKE STORE</h2>
+          <p>
+            Đây là lời giải chi tiết, bóc tách từng chữ cho tất cả các câu hỏi trong file <em>"Một số câu hỏi trong đề thi!"</em>
+            (bao gồm cả mấy câu 12 điểm làm sinh viên UET hay mất trắng) và trọn bộ 10 câu <em>Đề thi CSDL cuối kỳ BIKE STORE</em> mà em vừa gửi cho cô.
+          </p>
+        </div>
+      </div>
+      <div id="past-exams-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: FULL THEORY & ESSAY TIPS ==================== -->
+    <section id="view-handbook" class="view-panel" role="tabpanel" aria-labelledby="tab-handbook">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Sổ tay</div>
+        <div>
+          <h2>Quét Sạch Lý Thuyết Trắc Nghiệm &amp; 20 Mẹo Giải Tự Luận ĐSQH – SQL</h2>
+          <p>
+            Không bỏ sót một chi tiết quan trọng nào trong cả 7 tập slide của em (từ ký hiệu <code class="inline-code">R(Ω, F)</code>, số bộ/bậc phép toán,
+            dung lượng <code class="inline-code">CHAR/VARCHAR</code>, 4 mã lỗi MySQL đến Armstrong và chuẩn hóa). Em bấm chuyển nhanh giữa 3 mục hoặc gõ từ khóa để tra trong 2 giây!
+          </p>
+        </div>
+      </div>
+
+      <div class="handbook-toolbar">
+        <div class="subtab-group" role="tablist" aria-label="Chọn phần sổ tay">
+          <button type="button" class="btn btn-primary btn-sm hb-tab" data-hb="theory">A. Trọn Bộ Lý Thuyết Trắc Nghiệm (4 Phần)</button>
+          <button type="button" class="btn btn-secondary btn-sm hb-tab" data-hb="ra">B. 10 Mẹo Tự Luận Đại Số Quan Hệ</button>
+          <button type="button" class="btn btn-secondary btn-sm hb-tab" data-hb="sql">C. 10 Mẹo Tự Luận Truy Vấn SQL</button>
+        </div>
+        <input id="hb-search" class="text-input hb-search" type="search" placeholder="Tra nhanh từ khóa (vd: BCNF, VARCHAR, 1451, phép chia, NOT EXISTS...)" aria-label="Tìm kiếm trong sổ tay" />
+      </div>
+
+      <div id="handbook-content"></div>
+    </section>
+  </main>
+
+  <script src="data/lectures.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="data/exams-more-1.js"></script>
+  <script src="data/exams-more-2.js"></script>
+  <script src="data/cheatsheet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
