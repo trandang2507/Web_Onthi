@@ -1222,6 +1222,17 @@ pre.code-block {
   color: var(--err-text);
 }
 
+.opt-none-label {
+  border-style: dashed;
+  background: #F8FAFC;
+  color: var(--text-secondary);
+}
+
+.opt-none-label:hover {
+  border-color: var(--uet-red);
+  background: #FEF2F2;
+}
+
 .tf-row {
   display: flex;
   gap: 0.75rem;

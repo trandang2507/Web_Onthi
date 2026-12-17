@@ -1090,12 +1090,16 @@
             <span><strong>${letters[i]}.</strong> ${escapeHtml(opt)}</span>
           </label>`).join("") + `</div>`;
       } else if (q.type === "multi") {
-        inputHtml = `<p style="margin:-0.35rem 0 0.6rem;font-size:0.84rem;color:var(--uet-red);font-weight:600;">(Chọn TẤT CẢ đáp án đúng — đúng và đủ được trọn ${q.points}đ)</p>` +
+        inputHtml = `<p style="margin:-0.35rem 0 0.6rem;font-size:0.84rem;color:var(--uet-red);font-weight:600;">(Chọn TẤT CẢ đáp án đúng — lưu ý: có thể ĐÚNG HẾT cả ${q.options.length} đáp án hoặc KHÔNG CÓ đáp án nào đúng! Đúng và đủ được trọn ${q.points}đ)</p>` +
           `<div class="opt-list">` + q.options.map((opt, i) => `
           <label class="opt-label" data-qid="${q.id}" data-idx="${i}">
             <input type="checkbox" name="${q.id}" value="${i}" />
             <span><strong>${letters[i]}.</strong> ${escapeHtml(opt)}</span>
-          </label>`).join("") + `</div>`;
+          </label>`).join("") + `
+          <label class="opt-label opt-none-label" data-qid="${q.id}" data-none="true">
+            <input type="checkbox" name="${q.id}" value="none" data-none="true" />
+            <span><strong>∅ Không có đáp án nào đúng</strong> <em>(tất cả các phương án trên đều sai)</em></span>
+          </label></div>`;
       } else {
         inputHtml = `<div class="tf-row">
           <label class="opt-label" data-qid="${q.id}" data-val="true"><input type="radio" name="${q.id}" value="true" /><span>✓ ĐÚNG</span></label>
@@ -1150,7 +1154,7 @@
       </div>
       <h4 style="color:var(--uet-navy);margin:1rem 0 0.5rem;">I.1. Dạng Chọn 1 đáp án đúng (${singles.length} câu × 0.25đ = 2.0đ)</h4>
       ${singles.map(buildObjCard).join("")}
-      <h4 style="color:var(--uet-navy);margin:1.25rem 0 0.5rem;">I.2. Dạng Chọn nhiều đáp án đúng (${multis.length} câu × 0.50đ = 2.0đ)</h4>
+      <h4 style="color:var(--uet-navy);margin:1.25rem 0 0.5rem;">I.2. Dạng Chọn nhiều đáp án đúng (${multis.length} câu × 0.50đ = 2.0đ — có thể đúng hết 4/4 hoặc 0/4 đáp án đúng!)</h4>
       ${multis.map(buildObjCard).join("")}
       <h4 style="color:var(--uet-navy);margin:1.25rem 0 0.5rem;">I.3. Dạng Đúng / Sai (${tfs.length} câu × 0.25đ = 1.0đ)</h4>
       ${tfs.map(buildObjCard).join("")}
@@ -1185,9 +1189,22 @@
           } else if (q.type === "tf") {
             examRuntime.answers[q.id] = inp.value === "true";
           } else {
-            const checked = Array.from(container.querySelectorAll(`input[name="${q.id}"]:checked`)).map((x) => Number(x.value));
-            if (checked.length) examRuntime.answers[q.id] = checked.sort((a, b) => a - b);
-            else delete examRuntime.answers[q.id];
+            const noneInp = container.querySelector(`input[name="${q.id}"][data-none="true"]`);
+            const numInps = Array.from(container.querySelectorAll(`input[name="${q.id}"]:not([data-none="true"])`));
+            if (inp.dataset.none === "true") {
+              if (inp.checked) {
+                numInps.forEach((x) => (x.checked = false));
+                examRuntime.answers[q.id] = [];
+              } else {
+                delete examRuntime.answers[q.id];
+              }
+            } else {
+              if (inp.checked && noneInp) noneInp.checked = false;
+              const checked = numInps.filter((x) => x.checked).map((x) => Number(x.value));
+              if (checked.length) examRuntime.answers[q.id] = checked.sort((a, b) => a - b);
+              else if (noneInp && noneInp.checked) examRuntime.answers[q.id] = [];
+              else delete examRuntime.answers[q.id];
+            }
           }
           renderPalette();
         });
@@ -1314,11 +1331,19 @@
           else if (i === userAns) lbl.classList.add("is-wrong");
         });
       } else if (q.type === "multi") {
-        const uArr = Array.isArray(userAns) ? userAns : [];
+        const hasArr = Array.isArray(userAns);
+        const uArr = hasArr ? userAns : [];
+        const userChoseNone = hasArr && uArr.length === 0;
+        const answerIsNone = q.answer.length === 0;
         container.querySelectorAll(`.opt-label[data-qid="${q.id}"]`).forEach((lbl) => {
-          const i = Number(lbl.dataset.idx);
-          if (q.answer.includes(i)) lbl.classList.add("is-correct");
-          else if (uArr.includes(i)) lbl.classList.add("is-wrong");
+          if (lbl.dataset.none === "true") {
+            if (answerIsNone) lbl.classList.add("is-correct");
+            else if (userChoseNone) lbl.classList.add("is-wrong");
+          } else {
+            const i = Number(lbl.dataset.idx);
+            if (q.answer.includes(i)) lbl.classList.add("is-correct");
+            else if (uArr.includes(i)) lbl.classList.add("is-wrong");
+          }
         });
       } else {
         container.querySelectorAll(`.opt-label[data-qid="${q.id}"]`).forEach((lbl) => {
@@ -1331,6 +1356,8 @@
       let rightLabel = "";
       if (q.type === "single") rightLabel = letters[q.answer];
       else if (q.type === "tf") rightLabel = q.answer ? "ĐÚNG" : "SAI";
+      else if (q.answer.length === 0) rightLabel = "∅ KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)";
+      else if (q.answer.length === q.options.length) rightLabel = `${q.answer.map((i) => letters[i]).join(", ")} (Đúng hết cả ${q.options.length}/${q.options.length} đáp án!)`;
       else rightLabel = q.answer.map((i) => letters[i]).join(", ");
 
       const exp = document.getElementById("exp-" + q.id);

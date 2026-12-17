@@ -223,15 +223,15 @@ window.EXAMS_DATA = [
         type: "multi",
         chapter: "SQL (TH 2–3)",
         points: 0.5,
-        prompt: "Trong 3 câu lệnh MySQL sau, chọn TẤT CẢ các câu lệnh chạy KHÔNG BÁO LỖI trên bảng customers(customerNumber, customerName, country):",
+        prompt: "Trong 4 phát biểu / câu lệnh MySQL sau trên bảng customers(customerNumber, customerName, country, state), chọn TẤT CẢ các phát biểu ĐÚNG:",
         options: [
-          "SELECT customerName AS Ten FROM customers WHERE CHAR_LENGTH(Ten) > 10;",
-          "SELECT customerName AS Ten FROM customers ORDER BY Ten;",
-          "SELECT country, COUNT(*) AS sl FROM customers GROUP BY country HAVING sl > 5;",
-          "SELECT country, COUNT(*) FROM customers WHERE COUNT(*) > 5 GROUP BY country;"
+          "SELECT customerName AS Ten FROM customers WHERE CHAR_LENGTH(Ten) > 10; chạy bình thường không báo lỗi",
+          "SELECT * FROM customers WHERE state = NULL; trả về toàn bộ khách hàng chưa có thông tin bang",
+          "SELECT country, COUNT(*) FROM customers WHERE COUNT(*) > 5 GROUP BY country; là cú pháp hợp lệ trong MySQL",
+          "Hàm COUNT(state) luôn trả về cùng kết quả với COUNT(*) kể cả khi cột state có chứa giá trị NULL"
         ],
-        answer: [1, 2],
-        explain: "Câu A lỗi vì WHERE chạy trước SELECT nên chưa biết bí danh Ten. Câu D lỗi vì WHERE không được chứa hàm nhóm COUNT(*). Câu B và C chạy tốt trong MySQL (Slide 43 TH2 & Slide 9 TH3)."
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: WHERE chạy trước SELECT nên lỗi Unknown column 'Ten'. • (B) Sai: phải dùng IS NULL (= NULL luôn ra 0 dòng). • (C) Sai: cấm đặt hàm nhóm COUNT(*) trong WHERE, phải dùng HAVING. • (D) Sai: COUNT(state) bỏ qua NULL, còn COUNT(*) đếm tất cả mọi dòng!"
       },
       {
         id: "d1-q12",
@@ -243,11 +243,11 @@ window.EXAMS_DATA = [
         options: [
           "R có đúng 3 khóa dự tuyển là AB, AC và AD",
           "A, B, C, D là các thuộc tính khóa; chỉ có E là thuộc tính không khóa",
-          "R đạt dạng chuẩn 2NF",
+          "R vi phạm dạng chuẩn 2NF (do có phụ thuộc bộ phận B → E)",
           "F suy diễn được phụ thuộc hàm AC → E"
         ],
-        answer: [0, 1, 3],
-        explain: "Tập nguồn là {A}, trung gian {B, C, D}. Kiểm tra: AB⁺ = AC⁺ = AD⁺ = {A,B,C,D,E} → 3 khóa AB, AC, AD → A, B, C, D là thuộc tính khóa, E là không khóa → (1), (2), (4) đúng! Tuy nhiên (3) SAI vì có B → E (B là tập con thực sự của khóa AB, E là không khóa) nên R vi phạm 2NF!"
+        answer: [0, 1, 2, 3],
+        explain: "ĐÚNG HẾT CẢ 4 ĐÁP ÁN (4/4)! Tập nguồn là {A}, trung gian {B, C, D}. Kiểm tra: AB⁺ = AC⁺ = AD⁺ = {A,B,C,D,E} → đúng 3 khóa AB, AC, AD → A, B, C, D là thuộc tính khóa, chỉ E không khóa → B → E là phụ thuộc bộ phận vào 1 phần khóa AB (vi phạm 2NF) và AC → D → B → E nên AC → E ∈ F⁺!"
       },
 
       // --- DẠNG 3: ĐÚNG / SAI (4 câu × 0.25đ = 1.0đ) ---
@@ -607,13 +607,13 @@ window.EXAMS_DATA = [
         points: 0.5,
         prompt: "Một hệ thống quản lý dự án gồm: Dự án được phân rã thành nhiều Phần việc; mỗi Phần việc giao cho 1 Chi nhánh (1 chi nhánh làm nhiều phần việc); Nhân viên tham gia nhiều Phần việc và ngược lại; Phần việc dùng nhiều Tài nguyên và ngược lại. Chọn TẤT CẢ các phát biểu ĐÚNG:",
         options: [
-          "Mô hình ER gồm 5 kiểu thực thể, 2 liên kết 1-N và 2 liên kết M-N",
-          "Mô hình quan hệ gồm 7 quan hệ",
-          "Mô hình ER gồm 4 kiểu thực thể, 2 liên kết 1-N và 2 liên kết M-N",
-          "Liên kết giữa Chi nhánh và Phần việc được chuyển thành một bảng riêng"
+          "Mô hình ER gồm 5 kiểu thực thể mạnh (Dự án, Phần việc, Chi nhánh, Nhân viên, Tài nguyên)",
+          "Mô hình ER có 2 mối liên kết 1–N (Dự án–Phần việc, Chi nhánh–Phần việc) và 2 mối liên kết M–N (Nhân viên–Phần việc, Phần việc–Tài nguyên)",
+          "Khi chuyển chuẩn sang mô hình quan hệ, tổng số quan hệ thu được là 7 quan hệ",
+          "Liên kết 1–N giữa Chi nhánh và Phần việc không tạo bảng mới mà đưa khóa chính của Chi nhánh làm khóa ngoại sang bảng Phần việc"
         ],
-        answer: [0, 1],
-        explain: "Câu chuẩn đề thi 12 điểm UET! 5 thực thể (Dự án, Phần việc, Chi nhánh, Nhân viên, Tài nguyên) + 2 liên kết 1-N (không thêm bảng) + 2 liên kết M-N (thêm 2 bảng) = 7 quan hệ!"
+        answer: [0, 1, 2, 3],
+        explain: "ĐÚNG HẾT CẢ 4 ĐÁP ÁN (4/4)! Đây là câu chuẩn đề thi 12 điểm UET: 5 thực thể mạnh + 2 liên kết 1–N (kéo khóa bên 1 sang bên N, không thêm bảng) + 2 liên kết M–N (tạo thêm 2 bảng) = 7 quan hệ!"
       },
       {
         id: "d2-q10",
@@ -653,15 +653,15 @@ window.EXAMS_DATA = [
         type: "multi",
         chapter: "Chương 4",
         points: 0.5,
-        prompt: "Chọn TẤT CẢ các khẳng định ĐÚNG về hai dạng chuẩn 3NF và BCNF:",
+        prompt: "Chọn TẤT CẢ các khẳng định ĐÚNG về chuẩn hóa dữ liệu (2NF, 3NF, BCNF và phân rã quan hệ):",
         options: [
-          "Mọi lược đồ đạt BCNF đều đạt 3NF",
-          "Mọi lược đồ đạt 3NF đều đạt BCNF",
-          "Mọi lược đồ đều có thể phân rã về 3NF sao cho vừa nối không mất mát, vừa bảo toàn phụ thuộc hàm",
-          "Phân rã về BCNF luôn nối không mất mát, nhưng đôi khi không bảo toàn được mọi phụ thuộc hàm"
+          "Mọi lược đồ quan hệ đạt 3NF thì chắc chắn đạt BCNF",
+          "Mọi phép tách lược đồ về BCNF đều luôn bảo toàn được tất cả các phụ thuộc hàm ban đầu",
+          "Phép tách R thành R1 và R2 luôn đảm bảo nối không mất mát thông tin miễn là R1 ∩ R2 ≠ ∅",
+          "Một lược đồ có khóa duy nhất (A, B) và tồn tại phụ thuộc hàm A → C (với C là thuộc tính không khóa) vẫn đạt dạng chuẩn 2NF"
         ],
-        answer: [0, 2, 3],
-        explain: "BCNF chặt hơn 3NF (BCNF ⇒ 3NF, chiều ngược lại sai). Điểm đánh đổi kinh điển giữa 3NF và BCNF là: 3NF luôn bảo toàn cả 2 tính chất; BCNF có thể làm mất tính bảo toàn phụ thuộc hàm."
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: BCNF ⇒ 3NF, chiều ngược lại sai (vd R(A,B,C), {AB→C, C→B}). • (B) Sai: tách BCNF có thể làm mất tính bảo toàn PTH. • (C) Sai: phần giao R1 ∩ R2 phải là siêu khóa của R1 hoặc R2 mới không mất mát. • (D) Sai: A → C là phụ thuộc bộ phận nên vi phạm 2NF!"
       },
 
       // --- ĐÚNG / SAI (4 × 0.25đ = 1.0đ) ---

@@ -197,17 +197,17 @@ window.EXAMS_DATA.push(
         id: "d3-q10",
         code: "Câu 10",
         type: "multi",
-        chapter: "Chương 3.1",
+        chapter: "MySQL (TH1–TH2)",
         points: 0.5,
-        prompt: "Chọn TẤT CẢ các trường hợp SINH THÊM QUAN HỆ (BẢNG) MỚI khi chuyển từ lược đồ ER sang lược đồ quan hệ:",
+        prompt: "Chọn TẤT CẢ các phát biểu ĐÚNG về kiểu dữ liệu và câu lệnh DDL trong MySQL (Slide Thực hành 1–2):",
         options: [
-          "Chuyển đổi một thuộc tính đa trị (như BANGCAP, DIADIEM)",
-          "Chuyển đổi một mối liên kết 1 : N có thuộc tính liên kết",
-          "Chuyển đổi một mối liên kết N : M",
-          "Chuyển đổi một mối liên kết đa ngôi (bậc n > 2)"
+          "Lưu chuỗi 'ab' (1 byte/ký tự) vào cột CHAR(4) chỉ tiêu tốn đúng 2 byte giống độ dài thực của chuỗi",
+          "Kiểu FLOAT lưu số thập phân chính xác tuyệt đối nên được khuyến nghị dùng cho giá tiền thay cho DECIMAL",
+          "Câu lệnh ALTER TABLE student CHANGE ten ho_ten; (không ghi lại kiểu dữ liệu) là đúng cú pháp đổi tên cột trong MySQL",
+          "Kiểu TIMESTAMP lưu được mốc thời gian từ năm 1000 đến năm 9999, rộng hơn kiểu DATETIME"
         ],
-        answer: [0, 2, 3],
-        explain: "Thuộc tính đa trị, liên kết N:M và liên kết đa ngôi đều BẮT BUỘC tạo quan hệ mới. Còn liên kết 1:N (kể cả có thuộc tính liên kết) chỉ kéo khóa chính bên 1 cùng thuộc tính liên kết bỏ sang bảng bên N, không tạo bảng mới!"
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: CHAR(4) luôn cố định 4 byte. • (B) Sai: FLOAT xấp xỉ, tiền tệ bắt buộc dùng DECIMAL. • (C) Sai: ALTER TABLE ... CHANGE bắt buộc ghi lại kiểu dữ liệu sau tên cột mới. • (D) Sai: bị ngược — TIMESTAMP chỉ từ 1970–2038, còn DATETIME mới là 1000–9999!"
       },
       {
         id: "d3-q11",
@@ -618,17 +618,17 @@ window.EXAMS_DATA.push(
         id: "d4-q11",
         code: "Câu 11",
         type: "multi",
-        chapter: "Chương 4",
+        chapter: "Chương 3.2",
         points: 0.5,
-        prompt: "Chọn TẤT CẢ các suy diễn HỢP LỆ theo hệ tiên đề Armstrong (Bài tập 1 Slide 34 Chương 4):",
+        prompt: "Chọn TẤT CẢ các phát biểu ĐÚNG về tính chất các phép toán Đại số quan hệ (Slide Chương 3.2):",
         options: [
-          "{ A → B, C → D } ⊨ AC → BD",
-          "{ A → BC } ⊨ A → B và A → C",
-          "{ A → B, BC → D } ⊨ AC → D",
-          "{ AB → C } ⊨ A → C"
+          "Phép chiếu π có tính giao hoán: π_X(π_Y(R)) luôn bằng π_Y(π_X(R)) với mọi tập thuộc tính X, Y",
+          "Phép trừ tập hợp có tính giao hoán: R − S = S − R với mọi cặp quan hệ khả hợp R, S",
+          "Thao tác DELETE(R; f) có thể vi phạm ràng buộc miền giá trị và ràng buộc toàn vẹn thực thể",
+          "Tích Đề-các R × S giữa bảng R (5 dòng) và bảng S (3 dòng) luôn cho kết quả gồm 8 dòng"
         ],
-        answer: [0, 1, 2],
-        explain: "• (A) Đúng (Tăng A→B thành AC→BC; Tăng C→D thành BC→BD; Bắc cầu ⇒ AC→BD). • (B) Đúng (Quy tắc Tách). • (C) Đúng (Quy tắc Tựa bắc cầu). • (D) SAI (cấm tách vế trái!)."
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: phép chiếu KHÔNG giao hoán (chỉ có π_X(π_Y(R)) = π_X(R) khi X ⊆ Y). • (B) Sai: phép trừ KHÔNG giao hoán. • (C) Sai: DELETE CHỈ có thể vi phạm toàn vẹn tham chiếu. • (D) Sai: |R × S| = 5 × 3 = 15 dòng (không phải 5 + 3 = 8)!"
       },
       {
         id: "d4-q12",

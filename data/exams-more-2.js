@@ -214,15 +214,15 @@ window.EXAMS_DATA.push(
         type: "multi",
         chapter: "MySQL (TH2–TH3)",
         points: 0.5,
-        prompt: "Những phát biểu nào ĐÚNG về hàm chuỗi, hàm xử lý NULL và ORDER BY trong MySQL?",
+        prompt: "Chọn TẤT CẢ các phát biểu ĐÚNG về thứ tự ưu tiên, phân trang và hàm chuỗi trong MySQL:",
         options: [
-          "CHAR_LENGTH('Việt') trả về số ký tự (4), còn LENGTH('Việt') trả về số byte trong UTF-8 (lớn hơn 4)",
-          "IFNULL(a, b) nhận đúng 2 đối số, còn COALESCE(a, b, c, ...) nhận từ 2 đối số trở lên và trả về giá trị đầu tiên khác NULL",
-          "Trong ORDER BY col1 ASC, col2 DESC, MySQL sắp xếp tăng dần theo col1 trước; chỉ những dòng cùng giá trị col1 mới sắp giảm dần theo col2",
-          "Mệnh đề ORDER BY có thể dùng bí danh (alias) được khai báo ở SELECT"
+          "Hàm SUBSTRING('DATABASE', 0, 4) trả về chuỗi 'DATA' vì MySQL đánh chỉ số ký tự từ 0",
+          "Mệnh đề LIMIT 10, 10 bắt đầu lấy từ dòng thứ 10 của bảng kết quả đã sắp xếp",
+          "Trong mệnh đề WHERE, toán tử OR có độ ưu tiên cao hơn toán tử AND",
+          "Hàm REPLACE() trong MySQL mặc định KHÔNG phân biệt chữ hoa và chữ thường giống toán tử LIKE"
         ],
-        answer: [0, 1, 2, 3],
-        explain: "Cả 4 câu đều đúng 100% trong MySQL! Đặc biệt chú ý: ORDER BY chạy SAU SELECT nên dùng được alias, còn WHERE chạy TRƯỚC SELECT nên KHÔNG dùng được alias."
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: SUBSTRING đánh chỉ số từ 1, không phải 0. • (B) Sai: LIMIT offset tính từ 0 nên LIMIT 10, 10 bỏ qua 10 dòng đầu và lấy từ dòng thứ 11! • (C) Sai: AND ưu tiên hơn OR. • (D) Sai: REPLACE() CÓ phân biệt hoa/thường, khác với LIKE mặc định!"
       },
       {
         id: "d5-q12",
@@ -599,15 +599,15 @@ window.EXAMS_DATA.push(
         type: "multi",
         chapter: "MySQL (TH4)",
         points: 0.5,
-        prompt: "Những nhận định nào ĐÚNG về truy vấn con với EXISTS, NOT EXISTS, IN, NOT IN trong MySQL?",
+        prompt: "Chọn TẤT CẢ các nhận định ĐÚNG về truy vấn con (Subquery) với EXISTS, NOT IN, ANY, ALL và bảng dẫn xuất trong MySQL:",
         options: [
-          "EXISTS (...) trả về TRUE ngay khi truy vấn con tìm thấy ít nhất 1 dòng thỏa mãn (không quan tâm giá trị cột trong SELECT của subquery là gì, kể cả SELECT 1)",
-          "NOT IN sẽ trả về rỗng (0 dòng) nếu truy vấn con có chứa ít nhất một giá trị NULL, còn NOT EXISTS không bị lỗi bẫy NULL này",
-          "Điều kiện `col = ANY (subquery)` tương đương với `col IN (subquery)`",
-          "Điều kiện `col <> ALL (subquery)` tương đương với `col NOT IN (subquery)`"
+          "Điều kiện `col NOT IN (SELECT x FROM T)` vẫn trả về đúng các dòng không khớp ngay cả khi cột x trong T có chứa giá trị NULL",
+          "EXISTS (subquery) trả về TRUE ngay khi truy vấn con tìm thấy ít nhất 1 dòng thỏa mãn và không bị bẫy NULL như NOT IN",
+          "Điều kiện `val > ANY (SELECT x FROM T)` nghĩa là val phải lớn hơn MỌI giá trị x (tức lớn hơn MAX)",
+          "Truy vấn con đặt trong mệnh đề FROM (bảng dẫn xuất) trong MySQL không bắt buộc phải đặt bí danh (alias)"
         ],
-        answer: [0, 1, 2, 3],
-        explain: "Cả 4 ý đều hoàn toàn chính xác theo Slide Thực hành 4! Nhớ cặp tương đương vàng: `= ANY` ↔ `IN` và `<> ALL` ↔ `NOT IN`."
+        answer: [1],
+        explain: "CHỈ CÓ DUY NHẤT 1 ĐÁP ÁN ĐÚNG (B)! • (A) Sai: NOT IN ra 0 dòng khi subquery có NULL. • (B) ĐÚNG! • (C) Sai: `> ANY` là lớn hơn MIN (ít nhất 1 phần tử), còn `> ALL` mới là lớn hơn MAX. • (D) Sai: bảng dẫn xuất trong FROM bắt buộc có bí danh (thiếu sẽ lỗi 1248)!"
       },
       {
         id: "d6-q11",
@@ -615,15 +615,15 @@ window.EXAMS_DATA.push(
         type: "multi",
         chapter: "Chương 4",
         points: 0.5,
-        prompt: "Cho tập thuộc tính U và tập phụ thuộc hàm F. Những khẳng định nào ĐÚNG về thuộc tính nguồn, phủ tối thiểu và phép kiểm tra khóa?",
+        prompt: "Chọn TẤT CẢ các khẳng định ĐÚNG về phụ thuộc hàm, hệ tiên đề Armstrong và phủ tối thiểu Fmin (Chương 4):",
         options: [
-          "Thuộc tính chỉ xuất hiện ở vế phải của F (không ở vế trái) KHÔNG BAO GIỜ xuất hiện trong bất kỳ khóa dự tuyển nào",
-          "Thuộc tính không xuất hiện ở cả vế trái lẫn vế phải của F bắt buộc phải có mặt trong MỌI khóa dự tuyển",
-          "Nếu một tập F có thể tồn tại nhiều phủ tối thiểu khác nhau, nhưng tất cả các phủ tối thiểu đó đều tương đương nhau (có cùng bao đóng F⁺)",
-          "Để kiểm tra X là khóa dự tuyển (không chỉ là siêu khóa), ngoài X⁺ = U còn phải kiểm tra không tồn tại tập con thực sự Y ⊂ X sao cho Y⁺ = U"
+          "Từ phụ thuộc hàm AB → C ta luôn suy diễn được A → C và B → C bằng quy tắc Tách",
+          "Nếu kiểm tra trên một bảng dữ liệu hiện tại không thấy 2 dòng nào vi phạm X → Y thì chắc chắn lược đồ có phụ thuộc hàm X → Y",
+          "Mọi tập phụ thuộc hàm F luôn chỉ có duy nhất một phủ tối thiểu Fmin",
+          "Trong thuật toán tìm Fmin, có thể đảo Bước 3 (bỏ PTH thừa) lên làm trước Bước 2 (rút gọn vế trái) mà kết quả luôn đảm bảo tối thiểu"
         ],
-        answer: [0, 1, 2, 3],
-        explain: "Cả 4 câu đều là nền tảng quan trọng nhất của Chương 4! Đặc biệt ý B (thuộc tính cô lập không có mặt trong F) rất hay ra bẫy trắc nghiệm — vì nó cũng thuộc nhóm 'không ở vế phải' nên bắt buộc phải nằm trong mọi khóa!"
+        answer: [],
+        explain: "KHÔNG CÓ ĐÁP ÁN NÀO ĐÚNG (0/4)! • (A) Sai: cấm tách vế trái! • (B) Sai: PTH là tính chất ngữ nghĩa, 1 thể hiện chỉ giúp bác bỏ chứ không chứng minh được. • (C) Sai: 1 tập F có thể có nhiều phủ tối thiểu tương đương. • (D) Sai: bắt buộc rút gọn vế trái (B2) trước rồi mới bỏ PTH thừa (B3)!"
       },
       {
         id: "d6-q12",
