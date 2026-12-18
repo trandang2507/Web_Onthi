@@ -71,12 +71,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Kiểu dữ liệu số nào trong MySQL nên được chọn để lưu giá tiền (priceEach, amount) khi yêu cầu độ chính xác tuyệt đối, không bị sai số dấu phẩy động?",
         options: [
-          "FLOAT",
-          "DOUBLE",
           "DECIMAL(10, 2)",
-          "MEDIUMINT"
+          "FLOAT(10, 2)",
+          "DOUBLE(10, 2)",
+          "MEDIUMINT(10)"
         ],
-        answer: 2,
+        answer: 0,
         explain: "FLOAT và DOUBLE là kiểu số thực xấp xỉ; DECIMAL là số dấu phẩy tĩnh chính xác tuyệt đối, chuyên dùng cho tiền tệ và tài chính (Slide 12 Thực hành 1)."
       },
       {
@@ -89,10 +89,10 @@ window.EXAMS_DATA.push(
         options: [
           "ALTER TABLE student MODIFY ten ho_ten VARCHAR(50);",
           "ALTER TABLE student CHANGE ten ho_ten;",
-          "ALTER TABLE student CHANGE ten ho_ten VARCHAR(50);",
-          "ALTER TABLE student RENAME ten TO ho_ten;"
+          "ALTER TABLE student RENAME ten TO ho_ten;",
+          "ALTER TABLE student CHANGE ten ho_ten VARCHAR(50);"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Cú pháp đổi tên cột chuẩn trong slide TH1–TH2 là ALTER TABLE table_name CHANGE old_name new_name data_type; — bắt buộc khai báo lại kiểu dữ liệu! (Slide 3 Thực hành 2)."
       },
       {
@@ -103,12 +103,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Khi chuyển một thực thể yếu THANNHAN (khóa cục bộ TENTN) phụ thuộc vào thực thể mạnh NHANVIEN (khóa chính MANV) sang mô hình quan hệ, khóa chính của bảng THANNHAN là:",
         options: [
-          "Chỉ có TENTN",
-          "Chỉ có MANV",
-          "(MANV, TENTN)",
-          "Tạo mới tự động một khóa riêng và bỏ MANV"
+          "Chỉ gồm cột TENTN",
+          "Gồm cặp (MANV, TENTN)",
+          "Chỉ gồm cột MANV",
+          "Khóa tự tăng riêng, bỏ MANV"
         ],
-        answer: 2,
+        answer: 1,
         explain: "Quy tắc chuyển thực thể yếu (Slide 32 Chương 3.1): thêm khóa chính của thực thể xác định (MANV) và ghép với khóa cục bộ (TENTN) thành khóa chính phức hợp (MANV, TENTN)."
       },
       {
@@ -119,8 +119,8 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Thao tác DELETE(R; f) trên một quan hệ R chỉ có thể trực tiếp vi phạm loại ràng buộc toàn vẹn nào?",
         options: [
-          "Ràng buộc miền giá trị",
-          "Ràng buộc khóa",
+          "Ràng buộc miền giá trị cột",
+          "Ràng buộc duy nhất của khóa",
           "Ràng buộc toàn vẹn thực thể",
           "Ràng buộc toàn vẹn tham chiếu"
         ],
@@ -136,12 +136,12 @@ window.EXAMS_DATA.push(
         prompt: "Cho quan hệ R(A, B, C, D, E, G, H) (đạt 1NF) với F = { AB → C, A → DE, B → G, G → H }. Khóa duy nhất của R là AB. Khi phân rã R về dạng chuẩn 2NF (chưa cần 3NF), kết quả đúng là:",
         options: [
           "R1(A, D, E), R2(B, G), R3(A, B, C, H)",
-          "R1(A, D, E), R2(B, G, H), R3(A, B, C)",
           "R1(A, D, E), R2(B, G), R3(G, H), R4(A, B, C)",
-          "R đã đạt 2NF nên không cần tách"
+          "R1(A, D, E), R2(B, G, H), R3(A, B, C)",
+          "R đã đạt 2NF nên không cần tách thêm"
         ],
-        answer: 1,
-        explain: "Chú ý bẫy dây chuyền! Vì B → G và G → H nên B → H (H cũng phụ thuộc bộ phận vào khóa AB qua B!). Do đó khi tách về 2NF ta tách các thuộc tính phụ thuộc vào A thành R1(A, D, E), phụ thuộc vào B thành R2(B, G, H), còn lại R3(A, B, C). (Đáp án C là tách tiếp lên 3NF rồi)."
+        answer: 2,
+        explain: "Chú ý bẫy dây chuyền! Vì B → G và G → H nên B → H (H cũng phụ thuộc bộ phận vào khóa AB qua B!). Do đó khi tách về 2NF ta tách các thuộc tính phụ thuộc vào A thành R1(A, D, E), phụ thuộc vào B thành R2(B, G, H), còn lại R3(A, B, C). (Đáp án B là tách tiếp lên 3NF rồi)."
       },
       {
         id: "d3-q7",
@@ -217,10 +217,10 @@ window.EXAMS_DATA.push(
         points: 0.5,
         prompt: "Khi bảng cha productlines đang bị bảng con products tham chiếu qua khóa ngoại products.productLine, chọn TẤT CẢ các phương án xử lý hợp lệ khi xóa 1 dòng ở bảng cha:",
         options: [
-          "Mặc định (không khai báo ON DELETE): MySQL báo lỗi ERROR 1451 và không cho xóa",
-          "Khai báo ON DELETE CASCADE: tự động xóa các dòng sản phẩm tham chiếu trong bảng products",
-          "Khai báo ON DELETE SET NULL: đặt cột productLine của các sản phẩm tham chiếu thành NULL (nếu cột cho phép NULL)",
-          "Mặc định MySQL tự động xóa cả bảng con products"
+          "Mặc định không khai báo ON DELETE: MySQL báo lỗi 1451 và từ chối phép xóa",
+          "Khai báo ON DELETE CASCADE: tự động xóa các dòng sản phẩm đang tham chiếu",
+          "Khai báo ON DELETE SET NULL: gán NULL cho cột productLine ở các dòng tham chiếu",
+          "Mặc định không khai báo ON DELETE: MySQL tự động xóa sạch luôn bảng con products"
         ],
         answer: [0, 1, 2],
         explain: "Ba ý đầu chính xác tuyệt đối theo Slide 22 Thực hành 4 và Slide 10 Chương 3.2. Ý 4 sai hoàn toàn."
@@ -493,11 +493,11 @@ window.EXAMS_DATA.push(
         prompt: "Trong MySQL (collation mặc định không phân biệt hoa thường), hai biểu thức 'Classic Cars' LIKE 'classic%' và REPLACE('Classic Cars', 'classic', 'Old') lần lượt cho kết quả:",
         options: [
           "Đúng (1) và 'Old Cars'",
-          "Đúng (1) và 'Classic Cars'",
           "Sai (0) và 'Classic Cars'",
-          "Sai (0) và 'Old Cars'"
+          "Sai (0) và 'Old Cars'",
+          "Đúng (1) và 'Classic Cars'"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Bẫy Slide 28 & 46 Thực hành 2! LIKE mặc định KHÔNG phân biệt hoa thường (khớp → 1), còn hàm REPLACE CÓ phân biệt hoa thường ('classic' không khớp 'Classic' nên giữ nguyên 'Classic Cars')!"
       },
       {
@@ -508,12 +508,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Khi chạy câu lệnh: SELECT o.city, (SELECT e.lastName FROM employees e WHERE e.officeCode = o.officeCode) FROM offices o; trên CSDL classicmodels (mỗi văn phòng có nhiều nhân viên), MySQL báo lỗi nào?",
         options: [
-          "Lỗi 1248: Every derived table must have its own alias",
           "Lỗi 1242: Subquery returns more than 1 row",
+          "Lỗi 1248: Every derived table must have its own alias",
           "Lỗi 1451: Foreign key constraint fails",
           "Không báo lỗi, tự lấy nhân viên đầu tiên"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Truy vấn con đặt trong mệnh đề SELECT bắt buộc phải trả về đúng 1 giá trị (1 dòng, 1 cột) cho mỗi dòng của bảng ngoài; trả về > 1 dòng sẽ nổ lỗi 1242! (Slide 11–12 Thực hành 4)."
       },
       {
@@ -525,11 +525,11 @@ window.EXAMS_DATA.push(
         prompt: "Để tìm các mã sản phẩm (productCode) chứa đúng chuỗi ký tự '_20' (ví dụ 'S10_2016', KHÔNG lấy 'S24_4620'), điều kiện WHERE nào đúng trong MySQL?",
         options: [
           "WHERE productCode LIKE '%_20%'",
-          "WHERE productCode LIKE '%\\_20%'",
           "WHERE productCode = '%_20%'",
-          "WHERE productCode LIKE '%*_20%'"
+          "WHERE productCode LIKE '%*_20%'",
+          "WHERE productCode LIKE '%\\_20%'"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Dấu gạch dưới _ trong LIKE là ký tự đại diện cho 1 ký tự bất kỳ; muốn tìm đúng nghĩa đen dấu _ phải đặt ký tự thoát \\ phía trước: '%\\_20%' (Slide 28 Thực hành 2)."
       },
       {
@@ -574,8 +574,8 @@ window.EXAMS_DATA.push(
         options: [
           "F và G tương đương nhau (F⁺ = G⁺)",
           "F phủ G, nhưng G không phủ F",
-          "G phủ F, nhưng F không phủ G (vì từ F không suy ra được A → C)",
-          "Không tập nào phủ tập nào"
+          "G phủ F, nhưng F không phủ G",
+          "Không tập nào phủ tập còn lại"
         ],
         answer: 2,
         explain: "Từ G có A → C nên theo quy tắc Tăng suy ra AB → BC ⇒ AB → C (và C → D có sẵn) → G phủ F! Ngược lại từ F, (A)⁺_F = {A} không chứa C → F KHÔNG phủ G."
@@ -606,10 +606,10 @@ window.EXAMS_DATA.push(
         points: 0.5,
         prompt: "Chọn TẤT CẢ các phát biểu ĐÚNG khi so sánh truy vấn con không tương quan và truy vấn con tương quan trong MySQL:",
         options: [
-          "Truy vấn con không tương quan độc lập với truy vấn ngoài và có thể chạy riêng lẻ được",
-          "Truy vấn con không tương quan được thực thi đầu tiên và chỉ 1 lần duy nhất",
-          "Truy vấn con tương quan sử dụng giá trị cột của truy vấn ngoài và được thực thi lặp lại cho từng dòng của truy vấn ngoài",
-          "Truy vấn con tương quan luôn chạy nhanh hơn phép JOIN tương đương"
+          "Truy vấn con không tương quan độc lập với bảng ngoài và chạy riêng lẻ được",
+          "Truy vấn con không tương quan được thực thi đầu tiên và chỉ chạy đúng 1 lần",
+          "Truy vấn con tương quan dùng cột của bảng ngoài và lặp lại theo từng dòng",
+          "Truy vấn con tương quan luôn đạt hiệu năng nhanh hơn phép JOIN tương đương"
         ],
         answer: [0, 1, 2],
         explain: "Ba ý đầu đúng theo Slide 7 & 13 Thực hành 4. Ý 4 SAI vì chạy lặp nhiều lần nên truy vấn con tương quan thường CHẬM HƠN phép nối bảng (JOIN) tương đương!"

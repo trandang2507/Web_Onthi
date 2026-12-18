@@ -52,15 +52,15 @@ window.EXAMS_DATA.push(
         type: "single",
         chapter: "Chương 3.1 (EER)",
         points: 0.25,
-        prompt: "Trong chuyển đổi mô hình EER (Slide 46–51 Chương 3.1), khi mối quan hệ chuyên biệt hóa có ràng buộc RỜI NHAU (Disjoint) và BỘ PHẬN (Partial — tức có cá thể lớp cha không thuộc lớp con nào), những lựa chọn nào áp dụng được?",
+        prompt: "Trong chuyển đổi mô hình EER (Slide 46–51 Chương 3.1), khi mối quan hệ chuyên biệt hóa có ràng buộc RỜI NHAU (Disjoint) và BỘ PHẬN (Partial), những lựa chọn nào áp dụng được?",
         options: [
-          "Chỉ dùng được lựa chọn 8B (chỉ tạo bảng cho các lớp con, bỏ bảng lớp cha)",
-          "Chỉ dùng được lựa chọn 8A (bảng cha + bảng cho từng lớp con) hoặc 8C (gộp 1 bảng với 1 cột phân loại)",
-          "Chỉ dùng được lựa chọn 8D (1 bảng với nhiều cột cờ boolean)",
-          "Không thể chuyển sang mô hình quan hệ"
+          "Lựa chọn 8A hoặc lựa chọn 8C",
+          "Lựa chọn 8B hoặc lựa chọn 8C",
+          "Lựa chọn 8B hoặc lựa chọn 8D",
+          "Cả bốn lựa chọn 8A, 8B, 8C, 8D"
         ],
-        answer: 1,
-        explain: "Lựa chọn 8B bắt buộc ràng buộc Toàn bộ (Total) và Rời nhau (Disjoint) vì nếu Partial sẽ mất các cá thể chỉ thuộc lớp cha! Với Partial + Disjoint, ta dùng 8A (luôn đúng) hoặc 8C (1 cột type cho phép NULL hoặc giá trị mặc định)."
+        answer: 0,
+        explain: "Lựa chọn 8B bắt buộc ràng buộc Toàn bộ (Total) vì nếu Partial sẽ mất các cá thể chỉ thuộc lớp cha! Với Partial + Disjoint, ta dùng 8A (luôn đúng) hoặc 8C (1 cột phân loại cho phép NULL)."
       },
       {
         id: "d5-q2",
@@ -68,14 +68,14 @@ window.EXAMS_DATA.push(
         type: "single",
         chapter: "Chương 3.1 (EER)",
         points: 0.25,
-        prompt: "Khi chuyển một LỚP CON CHUNG (Shared Subclass — đa kế thừa từ nhiều lớp cha có CÙNG khóa chính, ví dụ SINHVIEN_TROGIANG kế thừa từ NHANVIEN và SINHVIEN cùng khóa MaSo) sang quan hệ theo Slide 52 Chương 3.1, cách làm chuẩn là:",
+        prompt: "Khi chuyển một LỚP CON CHUNG (Shared Subclass — đa kế thừa từ nhiều lớp cha có CÙNG khóa chính, ví dụ SINHVIEN_TROGIANG kế thừa từ NHANVIEN và SINHVIEN cùng khóa MaSo) theo Slide 52 Chương 3.1, cách làm chuẩn là:",
         options: [
-          "Không tạo bảng cho lớp con chung, chỉ copy thuộc tính về một lớp cha tùy chọn",
-          "Áp dụng được mọi lựa chọn 8A–8D (phổ biến là 8A: tạo bảng riêng cho lớp con chung có khóa chính cũng là khóa ngoại tham chiếu các lớp cha)",
-          "Tạo một khóa thay thế mới và cấm dùng khóa ngoại",
-          "Xóa hết các lớp cha và chỉ giữ lớp con chung"
+          "Không tạo bảng riêng, sao chép cột lớp con về một lớp cha tùy chọn",
+          "Tạo khóa thay thế hoàn toàn mới cho lớp con và bỏ liên kết khóa ngoại",
+          "Xóa hết các bảng lớp cha và chỉ giữ lại một bảng lớp con chung duy nhất",
+          "Dùng được 8A–8D (chuẩn 8A: bảng con dùng PK chung làm FK tới các cha)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Slide 52 Chương 3.1: với lớp con chung (có cùng khóa ở các lớp cha), mọi lựa chọn 8A–8D đều áp dụng được tùy ràng buộc; cách chuẩn 8A tạo bảng lớp con chung dùng chung khóa chính đó làm khóa ngoại trỏ về các lớp cha."
       },
       {
@@ -87,11 +87,11 @@ window.EXAMS_DATA.push(
         prompt: "Trong MySQL, câu lệnh SELECT * FROM products ORDER BY buyPrice DESC LIMIT 10, 10; sẽ trả về những dòng nào của kết quả đã sắp xếp?",
         options: [
           "10 dòng đầu tiên (từ dòng thứ 1 đến dòng thứ 10)",
-          "10 dòng tiếp theo, bắt đầu từ dòng thứ 11 đến dòng thứ 20",
-          "11 dòng, từ dòng thứ 10 đến dòng thứ 20",
-          "Báo lỗi cú pháp vì LIMIT chỉ nhận 1 tham số"
+          "11 dòng liên tiếp (từ dòng thứ 10 đến dòng thứ 20)",
+          "10 dòng tiếp theo (từ dòng thứ 11 đến dòng thứ 20)",
+          "9 dòng tiếp theo (từ dòng thứ 11 đến dòng thứ 19)"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Slide 20–22 Thực hành 2: LIMIT offset, count tính offset bắt đầu từ 0! Vậy LIMIT 10, 10 bỏ qua 10 dòng đầu (index 0..9) và lấy 10 dòng tiếp theo (dòng thứ 11 đến 20)."
       },
       {
@@ -102,12 +102,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Cho truy vấn con (SELECT x FROM T) trả về tập giá trị {10, 20, 30}. Biểu thức điều kiện `val > ANY (SELECT x FROM T)` tương đương với điều kiện nào?",
         options: [
+          "val > 10 (lớn hơn giá trị nhỏ nhất)",
           "val > 30 (lớn hơn giá trị lớn nhất)",
-          "val > 10 (lớn hơn ít nhất một giá trị, tức lớn hơn MIN)",
-          "val = 10 OR val = 20 OR val = 30",
-          "val > 20 (lớn hơn giá trị trung bình)"
+          "val > 20 (lớn hơn giá trị trung bình)",
+          "val = 10 OR val = 20 OR val = 30"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Slide 15 Thực hành 4: `> ANY` nghĩa là lớn hơn ÍT NHẤT MỘT phần tử trong tập ⇒ tương đương lớn hơn MIN (`val > 10`). Ngược lại, `> ALL` nghĩa là lớn hơn MỌI phần tử ⇒ tương đương lớn hơn MAX (`val > 30`)."
       },
       {
@@ -119,11 +119,11 @@ window.EXAMS_DATA.push(
         prompt: "Hàm MySQL nào trả về SỐ NGÀY chênh lệch giữa ngày giao hàng shippedDate và ngày đặt hàng orderDate (Slide 51–52 Thực hành 2)?",
         options: [
           "TIMEDIFF(shippedDate, orderDate)",
-          "DATEDIFF(shippedDate, orderDate)",
           "DAYDIFF(shippedDate, orderDate)",
-          "ADDDATE(shippedDate, orderDate)"
+          "ADDDATE(shippedDate, orderDate)",
+          "DATEDIFF(shippedDate, orderDate)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "DATEDIFF(expr1, expr2) tính số ngày = expr1 − expr2 (ví dụ DATEDIFF('2005-05-10', '2005-05-01') = 9). Còn ADDDATE(date, INTERVAL n DAY) dùng để cộng ngày."
       },
       {
@@ -134,10 +134,10 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Cho lược đồ R(A, B, C, D, E) với tập PTH F = { AB → CDE, C → D } (Bài tập 12b Slide 87 Chương 4, giả sử thuộc tính nguyên tố). Dạng chuẩn CAO NHẤT mà R đạt được là:",
         options: [
-          "Chỉ đạt 1NF",
-          "2NF (không đạt 3NF)",
-          "3NF (không đạt BCNF)",
-          "BCNF"
+          "1NF (vi phạm 2NF)",
+          "2NF (vi phạm 3NF)",
+          "3NF (vi phạm BCNF)",
+          "BCNF (cao nhất)"
         ],
         answer: 1,
         explain: "Khóa duy nhất là AB (AB⁺ = ABCDE). Tập con thực sự của khóa là {A} và {B} có A⁺ = {A}, B⁺ = {B} nên KHÔNG có phụ thuộc bộ phận ⇒ đạt 2NF. Tuy nhiên C → D có C không phải siêu khóa và D là thuộc tính không khóa ⇒ vi phạm 3NF! Vậy cao nhất là 2NF."
@@ -150,10 +150,10 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Cho lược đồ R(A, B, C, D, E, G, H) với F = { ABC → DEGH, D → A, E → C } (Slide 86 Chương 4). Kết luận nào ĐÚNG về các khóa dự tuyển và dạng chuẩn cao nhất của R?",
         options: [
-          "Có 1 khóa duy nhất ABC; đạt BCNF",
-          "Có 2 khóa ABC, BCD; chỉ đạt 2NF",
-          "Có 4 khóa dự tuyển: ABC, ABE, BCD, BDE; đạt 3NF nhưng KHÔNG đạt BCNF",
-          "Có 4 khóa dự tuyển: ABC, ABE, BCD, BDE; đạt BCNF"
+          "Có 1 khóa duy nhất: ABC; đạt chuẩn BCNF",
+          "Có 2 khóa dự tuyển: ABC, BCD; chỉ đạt 2NF",
+          "Có 4 khóa: ABC, ABE, BCD, BDE; đạt 3NF",
+          "Có 4 khóa: ABC, ABE, BCD, BDE; đạt BCNF"
         ],
         answer: 2,
         explain: "Nguồn = {B}, Trung gian = {A,C,D,E}. Thử ghép 2 thuộc tính trung gian với B ta được đúng 4 khóa: ABC, ABE, BCD, BDE ⇒ thuộc tính khóa = {A,B,C,D,E}. Xét D→A và E→C: vế phải (A, C) đều là thuộc tính khóa nên đạt 3NF, nhưng vế trái (D, E) không là siêu khóa nên KHÔNG đạt BCNF!"
@@ -200,10 +200,10 @@ window.EXAMS_DATA.push(
         points: 0.5,
         prompt: "Những tính chất nào ĐÚNG với các phép Nối ngoài (Outer Join: ⟕, ⟖, ⟗) giữa hai quan hệ R và S?",
         options: [
-          "R ⟕_θ S luôn có số bộ LỚN HƠN HOẶC BẰNG số bộ của R (|R ⟕ S| ≥ |R|)",
-          "R ⟕_θ S tương đương (cùng tập bộ, chỉ khác thứ tự cột) với S ⟖_θ R",
-          "Trong R ⟕_θ S, các bộ của R không khớp với bất kỳ bộ nào của S vẫn được giữ lại và điền NULL vào các thuộc tính của S",
-          "R ⟗_θ S luôn cho số bộ bằng |R| × |S|"
+          "Phép nối ngoài trái R ⟕_θ S luôn có số bộ lớn hơn hoặc bằng số bộ của R",
+          "Phép R ⟕_θ S tương đương (cùng tập bộ, khác thứ tự cột) với S ⟖_θ R",
+          "Trong R ⟕_θ S, các bộ lẻ của R vẫn được giữ lại và điền NULL ở cột của S",
+          "Phép nối ngoài đầy đủ R ⟗_θ S luôn cho số bộ đúng bằng tích |R| × |S|"
         ],
         answer: [0, 1, 2],
         explain: "A, B, C đúng! D sai: nối ngoài đầy đủ R ⟗ S chỉ giữ các cặp khớp + các bộ lẻ của R + các bộ lẻ của S (không phải tích Đề-các |R|×|S|)."
@@ -232,10 +232,10 @@ window.EXAMS_DATA.push(
         points: 0.5,
         prompt: "So sánh giữa chuẩn hóa 3NF và BCNF, những khẳng định nào sau đây là ĐÚNG?",
         options: [
-          "Mọi lược đồ đạt BCNF thì chắc chắn đạt 3NF, 2NF và 1NF",
-          "Mọi lược đồ đạt 3NF thì chắc chắn đạt BCNF",
-          "Tách về 3NF luôn đảm bảo ĐỒNG THỜI kết nối không mất thông tin và bảo toàn phụ thuộc hàm",
-          "Tách về BCNF luôn đảm bảo kết nối không mất thông tin, nhưng đôi khi KHÔNG bảo toàn được mọi phụ thuộc hàm"
+          "Mọi lược đồ đã đạt chuẩn BCNF thì chắc chắn đạt 3NF, 2NF và 1NF",
+          "Mọi lược đồ đã đạt chuẩn 3NF thì chắc chắn đạt luôn chuẩn BCNF",
+          "Tách về 3NF luôn không mất thông tin và bảo toàn mọi phụ thuộc hàm",
+          "Tách về BCNF luôn không mất thông tin nhưng có thể mất phụ thuộc hàm"
         ],
         answer: [0, 2, 3],
         explain: "A, C, D là 3 định lý vàng của Chương 4! B sai — ví dụ phản chứng kinh điển: R(A,B,C) với F = {AB→C, C→B} đạt 3NF nhưng không đạt BCNF."
@@ -471,12 +471,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Thao tác MODIFY (cập nhật giá trị) trực tiếp lên một thuộc tính là KHÓA CHÍNH (đang được bảng khác tham chiếu bằng khóa ngoại) có thể vi phạm những loại ràng buộc toàn vẹn nào?",
         options: [
-          "Chỉ vi phạm ràng buộc miền giá trị",
-          "Chỉ vi phạm toàn vẹn thực thể",
-          "Có thể vi phạm cả 4 loại: miền giá trị, khóa, toàn vẹn thực thể (nếu đổi thành NULL) và toàn vẹn tham chiếu (với bảng con đang trỏ vào)",
-          "Không bao giờ vi phạm toàn vẹn tham chiếu"
+          "Chỉ vi phạm ràng buộc miền giá trị và khóa duy nhất",
+          "Chỉ vi phạm ràng buộc toàn vẹn thực thể và khóa",
+          "Chỉ vi phạm ràng buộc miền giá trị và tham chiếu",
+          "Cả 4 loại: miền, khóa, thực thể và tham chiếu"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Slide 21–24 Chương 3.1: MODIFY trên khóa chính có tác động như DELETE giá trị cũ + INSERT giá trị mới ⇒ có thể vi phạm cả miền giá trị, tính duy nhất của khóa, toàn vẹn thực thể (NOT NULL) và toàn vẹn tham chiếu (bảng con trỏ tới giá trị cũ)!"
       },
       {
@@ -489,8 +489,8 @@ window.EXAMS_DATA.push(
         options: [
           "π_X(R) − π_X((π_X(R) × S) − R)",
           "π_X(R) ∪ π_X((π_X(R) × S) − R)",
-          "(π_X(R) × S) − R",
-          "π_X(R) − (R × S)"
+          "π_X(R) − π_X(R − (π_X(R) × S))",
+          "π_X(R × S) − π_X((π_X(R) × S))"
         ],
         answer: 0,
         explain: "Công thức vàng Slide 28–30 Chương 3.2: T1 = π_X(R) là mọi ứng viên X; (T1 × S) − R là các cặp (x, y) BỊ THIẾU; lấy π_X(...) ra các ứng viên bị thiếu ít nhất 1 phần tử y; cuối cùng lấy T1 − (các ứng viên bị thiếu) = các x ghép đủ MỌI y ∈ S!"
@@ -503,12 +503,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Trong MySQL, muốn gom tất cả tên sản phẩm thuộc cùng một productLine vào MỘT chuỗi duy nhất, loại trùng, sắp xếp A→Z và phân cách bởi dấu '; ', hàm nhóm nào ở Slide 5 Thực hành 3 làm được việc này?",
         options: [
-          "CONCAT_WS('; ', productName)",
-          "GROUP_CONCAT(DISTINCT productName ORDER BY productName ASC SEPARATOR '; ')",
-          "STRING_SUM(productName, '; ')",
-          "MERGE_GROUP(productName, '; ')"
+          "CONCAT_WS('; ', DISTINCT productName ORDER BY productName)",
+          "STRING_SUM(DISTINCT productName ORDER BY productName, '; ')",
+          "MERGE_GROUP(DISTINCT productName ORDER BY productName, '; ')",
+          "GROUP_CONCAT(DISTINCT productName ORDER BY productName SEPARATOR '; ')"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Slide 5 Thực hành 3: hàm nhóm GROUP_CONCAT([DISTINCT] expr [ORDER BY ...] [SEPARATOR str]) dùng riêng để ghép các giá trị trong cùng một nhóm GROUP BY thành 1 chuỗi."
       },
       {
@@ -519,12 +519,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Cú pháp nào ĐÚNG trong MySQL để sao chép toàn bộ các đơn hàng đã hủy từ bảng orders sang bảng archive_orders đã tồn tại sẵn (Slide 19 Thực hành 4)?",
         options: [
-          "INSERT INTO archive_orders VALUES (SELECT * FROM orders WHERE status = 'Cancelled');",
           "INSERT INTO archive_orders SELECT * FROM orders WHERE status = 'Cancelled';",
+          "INSERT INTO archive_orders VALUES (SELECT * FROM orders WHERE status = 'Cancelled');",
           "COPY INTO archive_orders FROM orders WHERE status = 'Cancelled';",
           "UPDATE archive_orders SELECT * FROM orders WHERE status = 'Cancelled';"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Slide 19 Thực hành 4: cú pháp chèn từ kết quả truy vấn là `INSERT INTO tbl [(cols)] SELECT ...` — lưu ý KHÔNG có từ khóa `VALUES`!"
       },
       {
@@ -533,14 +533,14 @@ window.EXAMS_DATA.push(
         type: "single",
         chapter: "Chương 4",
         points: 0.25,
-        prompt: "Cho lược đồ R(A, B, C, D, E, G, H, I, J) với F = { AB → C, BD → E, AD → G, A → H, G → IJ } (Bài tập 11a Slide 81 Chương 4). Khóa dự tuyển của R và tình trạng 2NF của R là:",
+        prompt: "Cho lược đồ R(A, B, C, D, E, G, H, I, J) với F = { AB → C, BD → E, AD → G, A → H, G → IJ } (Bài tập 11a Slide 81 Chương 4). Khóa dự tuyển và tình trạng 2NF của R là:",
         options: [
-          "Khóa duy nhất là ABD; R VI PHẠM 2NF (do có A → H, AB → C, BD → E, AD → G)",
           "Khóa duy nhất là ABD; R đạt 2NF nhưng vi phạm 3NF",
-          "Có 2 khóa là ABD và ABG; R đạt 2NF",
-          "Khóa duy nhất là ABDG; R đạt 3NF"
+          "Khóa duy nhất là ABD; R vi phạm ngay từ chuẩn 2NF",
+          "Có 2 khóa là ABD và ABG; R đạt 2NF, vi phạm 3NF",
+          "Khóa duy nhất là ABDG; R đạt 3NF nhưng chưa BCNF"
         ],
-        answer: 0,
+        answer: 1,
         explain: "A, B, D không xuất hiện ở vế phải nên chắc chắn có trong mọi khóa. Tính (ABD)⁺ = ABCDEGHIJ = U ⇒ ABD là khóa duy nhất! Vì A→H (A ⊂ ABD và H không khóa), AB→C, BD→E, AD→G đều phụ thuộc bộ phận vào khóa ABD nên R vi phạm 2NF nặng!"
       },
       {
@@ -551,12 +551,12 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Cho R(A, B, C) với F = { AB → C, C → B }. Nếu tách R về BCNF theo phụ thuộc vi phạm C → B thành R1(C, B) và R2(A, C), nhận xét nào ĐÚNG?",
         options: [
-          "Phép tách bị mất thông tin (lossy) và bảo toàn phụ thuộc hàm",
-          "Phép tách KHÔNG mất thông tin (lossless), cả R1 và R2 đều đạt BCNF, nhưng KHÔNG bảo toàn phụ thuộc hàm AB → C",
-          "Phép tách vừa không mất thông tin vừa bảo toàn mọi phụ thuộc hàm",
-          "R vốn đã đạt BCNF nên không cần tách"
+          "Phép tách bị mất thông tin nhưng vẫn bảo toàn đủ các PTH",
+          "Phép tách vừa không mất thông tin vừa bảo toàn đủ mọi PTH",
+          "Phép tách không mất thông tin, đạt BCNF nhưng mất AB → C",
+          "R vốn đã đạt chuẩn BCNF từ đầu nên không cần tách thành hai bảng"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Ví dụ kinh điển chứng minh BCNF đôi khi không bảo toàn PTH! R1 ∩ R2 = {C} là khóa của R1(C, B) ⇒ kết nối không mất thông tin; cả hai bảng đều BCNF; nhưng chiếu F lên R1 chỉ còn {C→B}, lên R2 rỗng ⇒ mất AB→C!"
       },
       {
@@ -567,10 +567,10 @@ window.EXAMS_DATA.push(
         points: 0.25,
         prompt: "Trong thực tế thiết kế CSDL (Slide 89 Chương 4), lý do chính khiến kỹ sư đôi khi chấp nhận PHI CHUẨN HÓA (denormalization — giữ ở 2NF/3NF thay vì tách sâu hơn) là:",
         options: [
-          "Vì MySQL không hỗ trợ bảng đạt chuẩn BCNF",
-          "Để giảm số phép JOIN tốn kém và tăng tốc độ các truy vấn đọc thường xuyên, chấp nhận quản lý dư thừa dữ liệu một cách có kiểm soát",
-          "Vì phi chuẩn hóa giúp loại bỏ hoàn toàn dị thường cập nhật",
-          "Vì phi chuẩn hóa luôn tiết kiệm dung lượng ổ đĩa hơn"
+          "Vì hệ quản trị MySQL không hỗ trợ tạo bảng đạt chuẩn BCNF",
+          "Để giảm số phép JOIN và tăng tốc độ cho các truy vấn đọc dữ liệu",
+          "Vì phi chuẩn hóa giúp triệt tiêu hoàn toàn dị thường cập nhật",
+          "Vì phi chuẩn hóa giúp giảm mạnh dung lượng lưu trữ trên ổ đĩa"
         ],
         answer: 1,
         explain: "Slide cuối Chương 4: tách bảng càng nhỏ (3NF/BCNF) thì càng hết dị thường nhưng câu truy vấn phải JOIN nhiều bảng hơn. Khi hệ thống thiên về đọc tốc độ cao, người ta có thể phi chuẩn hóa có chủ đích để giảm JOIN."
@@ -633,10 +633,10 @@ window.EXAMS_DATA.push(
         points: 0.5,
         prompt: "Xét phép tách lược đồ R(U) thành hai lược đồ con R1(U1) và R2(U2) với U1 ∪ U2 = U (Slide 66–69 Chương 4). Những điều kiện nào đảm bảo phép tách này là KẾT NỐI KHÔNG MẤT THÔNG TIN (Lossless Join)?",
         options: [
-          "(U1 ∩ U2) → (U1 − U2) suy diễn được từ F⁺ (tức U1 ∩ U2 là siêu khóa của R1)",
-          "(U1 ∩ U2) → (U2 − U1) suy diễn được từ F⁺ (tức U1 ∩ U2 là siêu khóa của R2)",
-          "Chỉ cần U1 ∩ U2 ≠ ∅ là đủ đảm bảo không mất thông tin",
-          "Chỉ cần thỏa ÍT NHẤT MỘT trong hai điều kiện A hoặc B là đủ"
+          "(U1 ∩ U2) → (U1 − U2) thuộc F⁺ (giao là siêu khóa của R1)",
+          "(U1 ∩ U2) → (U2 − U1) thuộc F⁺ (giao là siêu khóa của R2)",
+          "Chỉ cần U1 ∩ U2 ≠ ∅ (hai bảng có ít nhất một cột chung)",
+          "Chỉ cần thỏa ít nhất một trong hai điều kiện A hoặc B"
         ],
         answer: [0, 1, 3],
         explain: "Định lý Heath (Slide 69 Chương 4): phép tách đôi R thành (R1, R2) không mất thông tin ⇔ (U1 ∩ U2) → (U1 − U2) HOẶC (U1 ∩ U2) → (U2 − U1). C sai vì chung cột không phải khóa vẫn tạo ra các bộ giả (spurious tuples)!"

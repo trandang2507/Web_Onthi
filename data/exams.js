@@ -64,11 +64,11 @@ window.EXAMS_DATA = [
         prompt: "Phép nối bằng (equi-join) giữa hai quan hệ R và S theo điều kiện R.A = S.B tương đương với tổ hợp nào sau đây?",
         options: [
           "Phép tích Đề-các (×) và phép chiếu (π)",
-          "Phép tích Đề-các (×) và phép chọn (σ)",
           "Phép chiếu (π) và phép chia (÷)",
-          "Phép hợp (∪) và phép giao (∩)"
+          "Phép hợp (∪) và phép giao (∩)",
+          "Phép tích Đề-các (×) và phép chọn (σ)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Bản chất của mọi phép nối có điều kiện là R ⋈_f S = σ_f(R × S) — thực hiện tích Đề-các trước rồi lọc dòng bằng phép chọn (Slide 68 Chương 3.2 & đề thi mẫu UET)."
       },
       {
@@ -81,10 +81,10 @@ window.EXAMS_DATA = [
         options: [
           "Ràng buộc miền giá trị",
           "Ràng buộc toàn vẹn tham chiếu",
-          "Ràng buộc toàn vẹn thực thể",
-          "Không vi phạm ràng buộc nào"
+          "Không vi phạm ràng buộc nào",
+          "Ràng buộc toàn vẹn thực thể"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Ràng buộc toàn vẹn thực thể quy định: KHÓA CHÍNH luôn phải có giá trị xác định (không được NULL). Ở đây Masv đang là null (Slide 24 Chương 3.1 & Slide 9 Chương 3.2)."
       },
       {
@@ -95,12 +95,12 @@ window.EXAMS_DATA = [
         points: 0.25,
         prompt: "Trong chuyển đổi lược đồ ER sang lược đồ quan hệ, với mối liên kết 1 : N giữa PHONGBAN (phía 1) và NHANVIEN (phía N), ta xử lý thế nào?",
         options: [
-          "Thêm khóa chính của NHANVIEN sang bảng PHONGBAN làm khóa ngoại",
           "Thêm khóa chính của PHONGBAN sang bảng NHANVIEN làm khóa ngoại",
+          "Thêm khóa chính của NHANVIEN sang bảng PHONGBAN làm khóa ngoại",
           "Bắt buộc tạo một bảng mới chứa khóa chính của cả hai bảng",
-          "Gộp hai bảng thành một bảng duy nhất"
+          "Gộp hai bảng PHONGBAN và NHANVIEN thành một bảng duy nhất"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Câu thần chú Chương 3: liên kết 1:N thì 'kéo khóa bên 1 bỏ sang bên N' (Slide 34 Chương 3.1). Không tạo bảng mới!"
       },
       {
@@ -128,11 +128,11 @@ window.EXAMS_DATA = [
         prompt: "Khẳng định nào sau đây là ĐÚNG NHẤT về tổ chức dữ liệu trong các quan hệ chỉ mới đạt dạng chuẩn 1 (1NF)?",
         options: [
           "Gây khó khăn không thể truy vấn thông tin",
-          "Cho phép sửa đổi, bổ sung dữ liệu thuận tiện nhất",
           "Vẫn còn ẩn chứa dư thừa và dị thường thông tin",
-          "Không thể tồn tại khóa chính"
+          "Cho phép sửa đổi, bổ sung dữ liệu thuận tiện nhất",
+          "Không thể xác định được khóa chính của bảng"
         ],
-        answer: 2,
+        answer: 1,
         explain: "Câu trích nguyên văn từ đề thi mẫu UET! Quan hệ 1NF mới chỉ đảm bảo giá trị nguyên tố, vẫn còn phụ thuộc bộ phận và bắc cầu nên ẩn chứa dị thường chèn/sửa/xóa."
       },
       {
@@ -143,10 +143,10 @@ window.EXAMS_DATA = [
         points: 0.25,
         prompt: "Trong quá trình chuẩn hóa dữ liệu, khi tách một quan hệ về các quan hệ ở dạng chuẩn cao hơn, yêu cầu quan trọng nhất là gì?",
         options: [
-          "Chỉ cần giảm số lượng cột mỗi bảng xuống dưới 4",
-          "Không mất mát thông tin (không sinh ra các bộ giả khi nối lại)",
-          "Mỗi bảng sau khi tách không được có khóa ngoại",
-          "Tăng số lượng giá trị NULL để dễ mở rộng"
+          "Giảm số lượng thuộc tính mỗi bảng xuống tối đa ba cột",
+          "Đảm bảo nối không mất mát thông tin, không sinh bộ giả",
+          "Loại bỏ hoàn toàn mọi khóa ngoại giữa các bảng sau tách",
+          "Cho phép nhiều giá trị NULL để dễ bổ sung cột về sau"
         ],
         answer: 1,
         explain: "Chuẩn hóa bắt buộc phải đảm bảo tính chất nối không mất mát thông tin (không thêm bộ giả) và cố gắng bảo toàn phụ thuộc hàm (Slide 57 Chương 4 & đề thi mẫu UET)."
@@ -493,12 +493,12 @@ window.EXAMS_DATA = [
         points: 0.25,
         prompt: "Cho lược đồ EER có kiểu Union (CHUSOHUU là hợp của 3 lớp cha NGUOI(<u>CMND</u>), CONGTY(<u>MaCT</u>), NGANHANG(<u>MaNH</u>)). Khi chuyển sang mô hình quan hệ ta làm thế nào?",
         options: [
-          "Gộp 3 bảng NGUOI, CONGTY, NGANHANG thành 1 bảng",
-          "Tạo bảng CHUSOHUU với khóa chính là khóa thay thế (MaCSH), rồi đưa MaCSH làm khóa ngoại vào từng bảng lớp cha",
-          "Đưa cả 3 khóa CMND, MaCT, MaNH vào bảng CHUSOHUU làm khóa chính phức hợp",
-          "Không thể chuyển kiểu Union sang mô hình quan hệ"
+          "Gộp toàn bộ 3 bảng NGUOI, CONGTY, NGANHANG thành một bảng duy nhất",
+          "Đưa cả 3 khóa CMND, MaCT, MaNH vào bảng CHUSOHUU làm khóa chính ghép",
+          "Sao chép toàn bộ cột riêng của CHUSOHUU vào từng bảng cha, bỏ bảng con",
+          "Tạo khóa thay thế MaCSH cho CHUSOHUU rồi đưa MaCSH làm FK về 3 bảng cha"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Vì 3 lớp cha có khóa chính khác nhau, ta tạo khóa thay thế (surrogate key) MaCSH làm PK cho CHUSOHUU, rồi thêm MaCSH làm FK vào từng bảng lớp cha (Slide 50–51 Chương 3.1)."
       },
       {
@@ -509,12 +509,12 @@ window.EXAMS_DATA = [
         points: 0.25,
         prompt: "Trong MySQL, hàm SUBSTRING('MySQL Substring', 7, 3) trả về kết quả nào?",
         options: [
-          "' Su'",
           "'Sub'",
+          "' Su'",
           "'ubs'",
           "'Substring'"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Vị trí trong SUBSTRING tính từ 1 (khác với LIMIT tính từ 0). Ký tự 1..6 là 'MySQL ', ký tự 7 là 'S', lấy 3 ký tự được 'Sub' (Slide 44 Thực hành 2)."
       },
       {
@@ -526,11 +526,11 @@ window.EXAMS_DATA = [
         prompt: "Trong MySQL, hàm CONCAT('54 rue Royale', ', ', NULL) và CONCAT_WS(', ', '54 rue Royale', NULL) lần lượt trả về:",
         options: [
           "'54 rue Royale, ' và '54 rue Royale'",
-          "NULL và '54 rue Royale'",
           "NULL và NULL",
-          "'54 rue Royale, NULL' và '54 rue Royale'"
+          "'54 rue Royale, NULL' và '54 rue Royale'",
+          "NULL và '54 rue Royale'"
         ],
-        answer: 1,
+        answer: 3,
         explain: "CONCAT trả về NULL ngay khi có bất kỳ đối số nào là NULL; còn CONCAT_WS tự động bỏ qua giá trị NULL (Slide 45 Thực hành 2)."
       },
       {
@@ -542,11 +542,11 @@ window.EXAMS_DATA = [
         prompt: "Tìm phủ tối thiểu Fmin của tập phụ thuộc hàm F = { A → BC, B → C, AB → D, D → E, AD → E } (Bài tập 5a Slide 52 Chương 4):",
         options: [
           "{ A → B, A → C, A → D, D → E }",
-          "{ A → B, B → C, A → D, D → E }",
           "{ A → B, B → C, AB → D, D → E }",
+          "{ A → B, B → C, A → D, D → E }",
           "{ A → B, A → C, B → C, A → D, D → E }"
         ],
-        answer: 1,
+        answer: 2,
         explain: "B1 tách: A→B, A→C, B→C, AB→D, D→E, AD→E. B2 rút vế trái: AB→D còn A→D (vì B∈A⁺); AD→E còn D→E (vì E∈D⁺). B3 bỏ thừa: A→C thừa vì suy ra được từ A→B→C. Còn lại {A→B, B→C, A→D, D→E}!"
       },
       {
@@ -557,12 +557,12 @@ window.EXAMS_DATA = [
         points: 0.25,
         prompt: "Từ tập phụ thuộc hàm F = { AB → C, C → D }, khẳng định suy diễn nào sau đây là SAI?",
         options: [
+          "F ⊨ A → C",
           "F ⊨ AB → D",
           "F ⊨ AB → CD",
-          "F ⊨ A → C",
           "F ⊨ ABC → D"
         ],
-        answer: 2,
+        answer: 0,
         explain: "Không bao giờ được tách vế trái! (A)⁺ = {A} không chứa C nên F KHÔNG suy diễn ra A → C."
       },
       {
@@ -587,12 +587,12 @@ window.EXAMS_DATA = [
         type: "single",
         chapter: "Chương 4",
         points: 0.25,
-        prompt: "Cho bảng r gồm 4 dòng trên R(A, B, C): (1, x, m), (1, y, n), (2, x, m), (3, y, m). Trên thể hiện r này, phụ thuộc hàm nào BỊ VI PHẠM?",
+        prompt: "Cho bảng r gồm 4 dòng trên R(A, B, C): (1, x, m), (1, y, n), (2, x, m), (3, y, m). Trên thể hiện r này, những phụ thuộc hàm nào BỊ VI PHẠM?",
         options: [
-          "A → B và B → C",
-          "B → C và C → B",
-          "A → B, B → C và C → B đều bị vi phạm",
-          "Chỉ có A → B bị vi phạm"
+          "Chỉ có A → B và B → C bị vi phạm",
+          "Chỉ có B → C và C → B bị vi phạm",
+          "Cả ba A → B, B → C và C → B bị vi phạm",
+          "Chỉ có duy nhất A → B bị vi phạm"
         ],
         answer: 2,
         explain: "• A→B vi phạm do (1,x,m) và (1,y,n) cùng A=1 nhưng x≠y. • B→C vi phạm do (1,y,n) và (3,y,m) cùng B=y nhưng n≠m. • C→B vi phạm do (1,x,m) và (3,y,m) cùng C=m nhưng x≠y."
@@ -623,8 +623,8 @@ window.EXAMS_DATA = [
         points: 0.5,
         prompt: "Cho bảng customers có 122 dòng, trong đó cột state có 49 dòng khác NULL (18 giá trị khác nhau) và 73 dòng NULL. Chọn TẤT CẢ các phát biểu ĐÚNG trong MySQL:",
         options: [
-          "COUNT(*) trả về 122",
-          "COUNT(state) trả về 49",
+          "COUNT(*) trả về 122 (đếm mọi dòng kể cả NULL)",
+          "COUNT(state) trả về 49 (chỉ đếm dòng khác NULL)",
           "COUNT(DISTINCT state) trả về 19 (tính cả NULL)",
           "COUNT(DISTINCT state) trả về 18 (bỏ qua NULL)"
         ],
@@ -640,9 +640,9 @@ window.EXAMS_DATA = [
         prompt: "Cho quan hệ R(A, B, C, D, E, G) với F = { AB → C, C → D, D → B, BE → G, G → A } (Bài tập 6 Slide 55). Chọn TẤT CẢ các khẳng định ĐÚNG:",
         options: [
           "Thuộc tính E bắt buộc có mặt trong mọi khóa của R",
-          "Các khóa dự tuyển của R là BE, CE và DE",
-          "EG là một khóa dự tuyển của R",
-          "A và G là các thuộc tính không khóa của R"
+          "Các khóa dự tuyển của R bao gồm BE, CE và DE",
+          "Tập thuộc tính EG cũng là một khóa dự tuyển của R",
+          "Hai thuộc tính A và G là thuộc tính không khóa của R"
         ],
         answer: [0, 1, 3],
         explain: "Chỉ E không xuất hiện ở vế phải → E thuộc mọi khóa. Thử: BE⁺ = CE⁺ = DE⁺ = U (đều là khóa!). Còn EG⁺ = {A, E, G} ≠ U nên EG KHÔNG phải khóa! Hợp các khóa là {B, C, D, E} → A và G là thuộc tính không khóa."

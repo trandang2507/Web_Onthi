@@ -109,73 +109,73 @@ window.LECTURES_DATA = [
         unit: "Mục 1 · Khái niệm Quan hệ, Cấp & Thể hiện",
         question: "Cho bảng SINHVIEN(Masv, Ho, Dem, Ten, Ngaysinh, Gioitinh, Malop) hiện đang lưu 40 dòng sinh viên. Cấp (bậc) của quan hệ này là bao nhiêu?",
         options: [
-          "40 (vì có 40 dòng dữ liệu)",
-          "7 (vì có 7 thuộc tính/cột)",
-          "47 (tổng số dòng và số cột)",
-          "1 (vì chỉ có 1 bảng)"
+          "40 (bằng số dòng dữ liệu hiện tại)",
+          "47 (bằng tổng số dòng và số cột)",
+          "1 (bằng số lược đồ quan hệ)",
+          "7 (bằng số thuộc tính của bảng)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Chuẩn rồi! Cấp/Bậc (Degree) của quan hệ là SỐ LƯỢNG CỘT (thuộc tính) của bảng = 7. Còn 40 là số lượng bộ (lực lượng / cardinality) của thể hiện tại thời điểm hiện tại."
       },
       {
         unit: "Mục 1 · Ký hiệu hình thức r(R) & Miền giá trị",
         question: "Theo định nghĩa hình thức của mô hình quan hệ (Slide 12–17 Chương 3.1), phát biểu nào sau đây ĐÚNG?",
         options: [
-          "Một trạng thái quan hệ r(R) là tập con của tích Đề-các các miền giá trị D1 × D2 × ... × Dn, và không chấp nhận các kiểu phức tạp như set, list, array trong 1 ô",
-          "Một ô dữ liệu trong bảng quan hệ được phép lưu mảng (array) hoặc danh sách (list) các số điện thoại",
-          "Lược đồ quan hệ thay đổi liên tục mỗi khi thêm hoặc xóa 1 dòng dữ liệu",
-          "Khóa của quan hệ được xác định hoàn toàn dựa vào dữ liệu mẫu tại 1 thời điểm"
+          "Một trạng thái r(R) là tập con của tích Đề-các D1 × D2 × ... × Dn, không chứa kiểu set/list/array",
+          "Một trạng thái r(R) luôn bằng toàn bộ tích Đề-các D1 × D2 × ... × Dn và cho phép lưu kiểu mảng",
+          "Lược đồ quan hệ R(Ω, F) tự động thay đổi mỗi lần ta thêm mới hoặc xóa bớt một bộ dữ liệu",
+          "Khóa của một lược đồ quan hệ được xác định trực tiếp từ dữ liệu mẫu của thể hiện hiện tại"
         ],
         answer: 0,
-        explain: "Chính xác! Trạng thái r(R) ⊆ D1 × ... × Dn, mỗi ô chỉ chứa 1 giá trị nguyên tố (không dùng set/list/array). Lược đồ là khung cố định, còn dữ liệu thay đổi theo thể hiện r(R)."
+        explain: "Chính xác! Trạng thái r(R) ⊆ D1 × ... × Dn, mỗi ô chỉ chứa 1 giá trị nguyên tố (không dùng set/list/array). Lược đồ là khung cố định và khóa phụ thuộc ngữ nghĩa lược đồ, không phụ thuộc 1 thể hiện."
       },
       {
         unit: "Mục 2 · 4 Đặc trưng của quan hệ",
         question: "Trong 4 đặc trưng bất di bất dịch của một quan hệ, nhận định nào sau đây là ĐÚNG?",
         options: [
-          "Thứ tự các dòng (bộ) là quan trọng, còn thứ tự các giá trị trong một bộ thì không quan trọng",
-          "Thứ tự các dòng (bộ) KHÔNG quan trọng, nhưng thứ tự các giá trị TRONG MỘT BỘ LÀ QUAN TRỌNG, và không có hai bộ nào trùng hệt nhau",
-          "Một quan hệ được phép chứa hai dòng trùng hệt nhau tất cả mọi cột",
-          "Mỗi ô dữ liệu tuyệt đối không được phép nhận giá trị NULL"
+          "Thứ tự các dòng là quan trọng, còn thứ tự các giá trị trong mỗi bộ thì không quan trọng",
+          "Một quan hệ được phép chứa hai bộ trùng hệt nhau nếu chúng nằm ở hai dòng khác nhau",
+          "Thứ tự các dòng không quan trọng, nhưng thứ tự các giá trị trong mỗi bộ lại quan trọng",
+          "Mỗi ô dữ liệu phải là giá trị nguyên tố và tuyệt đối không được nhận giá trị NULL"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Nhớ kỹ nhé em: đổi vị trí 2 dòng thì vẫn là cùng 1 tập hợp (không sao), nhưng tráo vị trí giá trị <Nam, 40000> thành <40000, Nam> trong 1 bộ là sai cột ngay! Và giá trị NULL vẫn được phép ở các cột không phải khóa chính."
       },
       {
         unit: "Mục 3 · 4 Loại ràng buộc toàn vẹn",
         question: "Trong bảng SV_DIEM(<u>Masv, Mamon</u>, Diem), thao tác INSERT(SV_DIEM; 'T4', 'Int1007', 6.0) bị báo lỗi vì vi phạm ràng buộc nào? (Biết bảng MONHOC chỉ có Int1001, Int1002, Int1003)",
         options: [
-          "Ràng buộc miền (vì 6.0 là số thực)",
-          "Ràng buộc toàn vẹn thực thể (vì có giá trị NULL)",
-          "Ràng buộc toàn vẹn tham chiếu (vì 'Int1007' không tồn tại trong bảng MONHOC)",
-          "Không vi phạm ràng buộc nào"
+          "Ràng buộc miền giá trị (Domain constraint)",
+          "Ràng buộc toàn vẹn thực thể (Entity integrity)",
+          "Ràng buộc khóa duy nhất (Key constraint)",
+          "Ràng buộc toàn vẹn tham chiếu (Referential integrity)"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Chuẩn luôn em! 'Int1007' là giá trị khóa ngoại Mamon, mà bảng cha MONHOC chưa hề có mã 'Int1007' nên vi phạm Ràng buộc toàn vẹn tham chiếu (Slide 9 Chương 3.2)."
       },
       {
         unit: "Mục 3 · Siêu khóa — Khóa dự tuyển — Khóa chính",
         question: "Trong bảng NHANVIEN(MANV, CCCD, TENNV, PHG) biết MANV và CCCD đều duy nhất cho mỗi nhân viên. Tập thuộc tính {MANV, TENNV} được gọi là gì?",
         options: [
-          "Khóa chính (Primary key)",
-          "Khóa dự tuyển (Candidate key)",
-          "Siêu khóa (Super key), nhưng KHÔNG phải khóa dự tuyển vì bỏ TENNV đi thì {MANV} vẫn phân biệt được mọi dòng",
-          "Không phải siêu khóa"
+          "Khóa chính phức hợp của quan hệ",
+          "Siêu khóa nhưng không phải khóa dự tuyển",
+          "Khóa dự tuyển tối thiểu của quan hệ",
+          "Tập thuộc tính không phải siêu khóa"
         ],
-        answer: 2,
-        explain: "Tuyệt vời! Khóa dự tuyển phải là siêu khóa TỐI THIỂU (không chứa cột thừa). Ở đây {MANV} và {CCCD} mới là khóa dự tuyển; còn {MANV, TENNV} có thừa TENNV nên chỉ là siêu khóa thôi."
+        answer: 1,
+        explain: "Tuyệt vời! Khóa dự tuyển phải là siêu khóa TỐI THIỂU (không chứa cột thừa). Ở đây {MANV} và {CCCD} mới là khóa dự tuyển; còn {MANV, TENNV} có thừa TENNV nên chỉ là siêu khóa chứ không phải khóa dự tuyển."
       },
       {
         unit: "Mục 3 · 3 Cạm bẫy về Khóa ngoại (FK)",
         question: "Nhận định nào sau đây ĐÚNG về Khóa ngoại (Foreign Key) trong mô hình quan hệ?",
         options: [
-          "Khóa ngoại luôn bắt buộc phải có CÙNG TÊN cột với khóa chính mà nó tham chiếu",
-          "Khóa ngoại tuyệt đối không bao giờ được nhận giá trị NULL",
-          "Khóa ngoại được phép NULL (nếu không thuộc khóa chính), có thể tự tham chiếu khóa chính của chính bảng đó, và chỉ cần cùng miền giá trị (không bắt buộc cùng tên)",
-          "Một cột không thể vừa là khóa ngoại vừa tham gia khóa chính"
+          "Khóa ngoại luôn bắt buộc phải đặt cùng tên cột với khóa chính mà nó tham chiếu",
+          "Khóa ngoại trong mọi trường hợp đều không được phép nhận giá trị NULL",
+          "Một cột không thể vừa là khóa ngoại vừa tham gia vào khóa chính của cùng bảng",
+          "Khóa ngoại được phép khác tên cột với khóa chính và có thể tự trỏ cùng bảng"
         ],
-        answer: 2,
-        explain: "Đúng cả 3 cạm bẫy kinh điển của UET! Ví dụ NHANVIEN.MA_NQL (cho phép NULL cho giám đốc) tự trỏ vào NHANVIEN.MANV dù khác tên cột; và SV_DIEM(Masv, Mamon) có cả 2 cột vừa là PK vừa là FK."
+        answer: 3,
+        explain: "Đúng cả 3 cạm bẫy kinh điển của UET! Khóa ngoại chỉ cần cùng miền giá trị (không bắt buộc cùng tên), được phép NULL nếu không nằm trong PK, có thể tự trỏ cùng bảng (MA_NQL → MANV), và có thể vừa là PK vừa là FK."
       }
     ]
   },
@@ -283,21 +283,21 @@ window.LECTURES_DATA = [
         question: "Một lược đồ ER có 5 kiểu thực thể mạnh, 2 liên kết 1-N, 2 liên kết M-N (không có thuộc tính đa trị). Khi chuyển sang lược đồ quan hệ chuẩn sẽ có bao nhiêu quan hệ?",
         options: [
           "5 quan hệ",
+          "6 quan hệ",
           "7 quan hệ",
-          "9 quan hệ",
-          "6 quan hệ"
+          "9 quan hệ"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Đúng rồi! 5 thực thể mạnh thành 5 bảng + 2 liên kết M-N sinh thêm 2 bảng = 7 bảng. Hai liên kết 1-N chỉ kéo khóa ngoại sang bên N nên không tạo bảng mới. (Đây chính là câu 12 điểm đề thi UET đấy em!)"
       },
       {
         unit: "Mục 1 · Thực thể yếu & Liên kết 1:N",
-        question: "Khi chuyển thực thể yếu THANNHAN (khóa cục bộ TENTN) phụ thuộc vào NHANVIEN(MANV) và liên kết 1:N giữa PHONGBAN(MAPHG) với NHANVIEN(MANV) sang mô hình quan hệ, cách làm nào ĐÚNG?",
+        question: "Khi chuyển thực thể yếu THANNHAN (khóa cục bộ TENTN, xác định bởi NHANVIEN(MANV)) và liên kết 1:N từ PHONGBAN(MAPHG) sang NHANVIEN, cách làm nào ĐÚNG?",
         options: [
-          "THANNHAN có khóa chính là (MANV, TENTN); còn MAPHG được đưa sang bảng NHANVIEN làm khóa ngoại",
-          "THANNHAN chỉ cần khóa chính TENTN; còn MANV được đưa sang bảng PHONGBAN",
-          "Tạo 1 bảng trung gian mới cho liên kết 1:N giữa PHONGBAN và NHANVIEN",
-          "Gộp luôn THANNHAN thành một cột trong bảng NHANVIEN"
+          "THANNHAN có khóa chính (MANV, TENTN); đưa MAPHG làm khóa ngoại ở NHANVIEN",
+          "THANNHAN có khóa chính TENTN; đưa MANV làm khóa ngoại ở bảng PHONGBAN",
+          "THANNHAN có khóa chính (MANV, TENTN); tạo bảng riêng cho liên kết 1:N",
+          "Gộp THANNHAN vào bảng NHANVIEN; đưa MAPHG làm khóa ngoại ở PHONGBAN"
         ],
         answer: 0,
         explain: "Chuẩn 100%! Thực thể yếu luôn ghép (Khóa cha + Khóa cục bộ) làm khóa chính; còn liên kết 1:N cứ nhớ thần chú 'bỏ khóa bên 1 sang bên Nhiều (N)'!"
@@ -306,34 +306,34 @@ window.LECTURES_DATA = [
         unit: "Mục 1 · Thuộc tính phức hợp & Thuộc tính đa trị",
         question: "Thực thể NHANVIEN(MANV) có thuộc tính phức hợp Hoten(Ho, Dem, Ten) và thuộc tính đa trị BANGCAP. Khi chuyển sang lược đồ quan hệ ta xử lý thế nào?",
         options: [
-          "Tách cả Hoten lẫn BANGCAP thành 2 bảng mới riêng biệt",
-          "Đưa các cột đơn Ho, Dem, Ten vào thẳng bảng NHANVIEN; còn BANGCAP bắt buộc tách thành bảng mới BANGCAP(<u>MANV, BANGCAP</u>)",
-          "Giữ nguyên cả Hoten và BANGCAP làm 2 cột trong bảng NHANVIEN",
-          "Chỉ tách Hoten thành bảng mới, còn BANGCAP nối chuỗi lưu trong 1 ô"
+          "Tách cả Hoten và BANGCAP thành hai bảng riêng biệt có khóa ngoại MANV",
+          "Giữ cả Hoten và BANGCAP làm hai cột đơn trực tiếp trong bảng NHANVIEN",
+          "Tách Hoten thành bảng riêng, còn BANGCAP gộp thành chuỗi trong NHANVIEN",
+          "Tách cột Ho, Dem, Ten trong NHANVIEN; lập bảng BANGCAP(<u>MANV, BANGCAP</u>)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Nhớ phân biệt rõ nhé em: thuộc tính PHỨC HỢP chỉ tách thành các cột đơn ngay trong bảng gốc; còn thuộc tính ĐA TRỊ mới bắt buộc tách thành 1 bảng mới với khóa chính (PK gốc, giá trị đa trị)!"
       },
       {
         unit: "Mục 1 · Liên kết đa ngôi (bậc ≥ 3)",
         question: "Một liên kết bậc 3 là CUNGCAP (có thuộc tính SoLuong) nối đồng thời 3 thực thể NCC(MaNCC), THIETBI(MaTB), DEAN(MaDA) được chuyển sang quan hệ như thế nào?",
         options: [
-          "Không tạo bảng mới, chỉ thêm MaNCC và MaTB vào bảng DEAN",
-          "Tạo 3 bảng cặp đôi (NCC–THIETBI, THIETBI–DEAN, NCC–DEAN)",
-          "Tạo 1 bảng mới CUNGCAP(<u>MaNCC, MaTB, MaDA</u>, SoLuong) mang khóa chính của cả 3 thực thể tham gia",
-          "Chỉ lấy 2 trong 3 khóa làm khóa ngoại tùy ý"
+          "Đưa MaNCC, MaTB và SoLuong làm cột bổ sung vào bảng DEAN",
+          "Tách thành 3 bảng cặp đôi NCC–THIETBI, THIETBI–DEAN và NCC–DEAN",
+          "Tạo 1 bảng mới CUNGCAP(<u>MaNCC, MaTB, MaDA</u>, SoLuong) gồm cả 3 khóa",
+          "Tạo 1 bảng mới chỉ cần ghép 2 khóa bất kỳ trong 3 thực thể làm PK"
         ],
         answer: 2,
         explain: "Chính xác (Bước 5)! Mọi liên kết đa ngôi (bậc ≥ 3) đều tạo thành 1 bảng mới gồm khóa chính của TẤT CẢ các thực thể tham gia + thuộc tính của liên kết."
       },
       {
         unit: "Mục 2 · Chuyển đổi EER (8A, 8B, 8C, 8D)",
-        question: "Một mối quan hệ chuyên biệt hóa trong EER có ràng buộc BỘ PHẬN (Partial — có cá thể cha không thuộc lớp con nào) và GIAO NHAU (Overlapping — 1 cá thể có thể thuộc nhiều lớp con). Những phương án nào trong 8A–8D áp dụng được?",
+        question: "Một mối quan hệ chuyên biệt hóa trong EER có ràng buộc BỘ PHẬN (Partial) và GIAO NHAU (Overlapping). Những phương án nào trong 8A–8D áp dụng được?",
         options: [
-          "Chỉ dùng được 8B và 8C",
-          "Dùng được 8A (bảng cha + bảng các con) hoặc 8D (1 bảng + nhiều cột cờ boolean)",
-          "Dùng được cả 4 phương án 8A, 8B, 8C, 8D",
-          "Chỉ dùng được 8C (1 bảng + 1 cột phân loại Loai)"
+          "Phương án 8B và phương án 8C",
+          "Phương án 8A và phương án 8D",
+          "Phương án 8A và phương án 8C",
+          "Cả bốn phương án 8A, 8B, 8C và 8D"
         ],
         answer: 1,
         explain: "Quá chuẩn! 8B đòi hỏi Total (nếu Partial sẽ mất cá thể chỉ thuộc lớp cha); 8C chỉ có 1 cột Loai nên chỉ chịu được Disjoint. Do đó với Partial + Overlapping ta chỉ dùng được 8A (luôn đúng) hoặc 8D (nhiều cột cờ boolean)!"
@@ -342,13 +342,13 @@ window.LECTURES_DATA = [
         unit: "Mục 2 · Kiểu Union (Category)",
         question: "Khi chuyển kiểu Union CHUSOHUU kế thừa từ 3 lớp cha có khóa chính KHÁC NHAU là NGUOI(CMND), CONGTY(MaCT), NGANHANG(MaNH) sang mô hình quan hệ, ta làm gì?",
         options: [
-          "Chế ra một khóa thay thế (surrogate key) ví dụ MaCSH làm khóa chính cho bảng CHUSOHUU, rồi đưa MaCSH làm khóa ngoại vào 3 bảng NGUOI, CONGTY, NGANHANG",
-          "Đưa cả 3 cột CMND, MaCT, MaNH làm khóa chính phức hợp của CHUSOHUU",
-          "Gộp cả 4 bảng NGUOI, CONGTY, NGANHANG, CHUSOHUU thành 1 bảng duy nhất",
-          "Bỏ luôn bảng CHUSOHUU vì không thể chuyển đổi"
+          "Tạo khóa thay thế MaCSH cho bảng CHUSOHUU rồi đưa MaCSH làm FK về 3 bảng cha",
+          "Ghép cả 3 cột (CMND, MaCT, MaNH) làm khóa chính phức hợp cho bảng CHUSOHUU",
+          "Gộp toàn bộ 4 thực thể NGUOI, CONGTY, NGANHANG, CHUSOHUU thành một bảng lớn",
+          "Không tạo bảng CHUSOHUU mà sao chép toàn bộ cột riêng sang cả 3 bảng lớp cha"
         ],
         answer: 0,
-        explain: "Đúng chuẩn Slide 53–54 Chương 3.1! Vì 3 lớp cha không chung 1 khóa nên ta tạo surrogate key MaCSH cho bảng kiểu hợp và trỏ FK từ 3 bảng cha về MaCSH."
+        explain: "Đúng chuẩn Slide 53–54 Chương 3.1! Vì 3 lớp cha không chung 1 khóa nên ta tạo surrogate key MaCSH làm PK cho bảng kiểu hợp CHUSOHUU rồi đưa MaCSH làm khóa ngoại vào 3 bảng cha."
       }
     ]
   },
@@ -433,13 +433,13 @@ window.LECTURES_DATA = [
         unit: "Mục 1 & 2 · Phép Chọn σ và Phép Chiếu π",
         question: "So sánh Phép Chọn (σ) và Phép Chiếu (π) trong Đại số quan hệ, nhận định nào sau đây ĐÚNG?",
         options: [
-          "Phép chọn σ cắt dọc (chọn cột), còn phép chiếu π cắt ngang (lọc dòng)",
-          "Phép chọn σ có tính giao hoán: σ_p1(σ_p2(R)) = σ_p2(σ_p1(R)); còn phép chiếu π tự động loại dòng trùng và KHÔNG có tính giao hoán (π_X(π_Y(R)) = π_X(R) khi X ⊆ Y)",
+          "Phép chọn σ cắt dọc chọn cột, còn phép chiếu π cắt ngang lọc dòng",
           "Phép chiếu π giữ nguyên các dòng trùng lặp giống hệt SELECT trong SQL",
-          "Cả σ và π đều luôn làm tăng số lượng cột của bảng kết quả"
+          "Cả σ và π đều có tính giao hoán và giữ nguyên số lượng cột ban đầu",
+          "Phép chọn σ giao hoán được, còn phép chiếu π tự loại trùng và không giao hoán"
         ],
-        answer: 1,
-        explain: "Chắc kiến thức lắm em! Nhớ: σ = cắt ngang (lọc dòng, giao hoán được); π = cắt dọc (chọn cột, tự loại trùng, không giao hoán — chỉ chiếu chồng được khi tập cột ngoài là tập con của tập cột trong)."
+        answer: 3,
+        explain: "Chắc kiến thức lắm em! Nhớ: σ = cắt ngang (lọc dòng, giao hoán được: σ_p1(σ_p2(R)) = σ_p2(σ_p1(R))); π = cắt dọc (chọn cột, tự loại trùng, không giao hoán — chỉ có π_X(π_Y(R)) = π_X(R) khi X ⊆ Y)."
       },
       {
         unit: "Mục 2 · Phép Đổi tên ρ và Phép gán ←",
@@ -447,8 +447,8 @@ window.LECTURES_DATA = [
         options: [
           "ρ_DS_NV(HO, TEN)(π_(HONV, TENNV)(NHANVIEN))",
           "σ_DS_NV(HO, TEN)(π_(HONV, TENNV)(NHANVIEN))",
-          "π_DS_NV(HO, TEN)(NHANVIEN)",
-          "Chỉ được đổi tên bảng hoặc đổi tên cột, không đổi cùng lúc được"
+          "π_DS_NV(HO, TEN)(π_(HONV, TENNV)(NHANVIEN))",
+          "ρ_(HO, TEN)(ρ_DS_NV(HONV, TENNV)(NHANVIEN))"
         ],
         answer: 0,
         explain: "Đúng rồi! Phép đổi tên ρ có đủ 3 dạng: ρ_S(R) (đổi tên bảng), ρ_(A1,A2)(R) (đổi tên cột), và ρ_S(A1,A2)(R) (đổi cả hai cùng lúc)."
@@ -457,10 +457,10 @@ window.LECTURES_DATA = [
         unit: "Mục 3 · Điều kiện Khả hợp của ∪, ∩, −",
         question: "Hai quan hệ R(A, B) và S(X, Y) muốn thực hiện được phép hợp R ∪ S hoặc phép trừ R − S thì cần điều kiện gì?",
         options: [
-          "Tên cột phải giống hệt nhau (A = X và B = Y)",
-          "Chỉ cần có cùng số lượng dòng",
-          "Có cùng bậc (số cột) và từng cặp cột tương ứng có cùng miền giá trị (Dom(A)=Dom(X), Dom(B)=Dom(Y)); tên cột kết quả lấy theo bảng R",
-          "Không cần điều kiện gì, bảng nào cũng hợp/trừ nhau được"
+          "Phải có cùng bậc và tên cột tương ứng bắt buộc trùng hệt nhau",
+          "Phải có cùng số dòng dữ liệu và cùng khóa chính trên cả hai bảng",
+          "Phải có cùng bậc và từng cặp cột tương ứng có cùng miền giá trị",
+          "Chỉ cần có ít nhất một cột trùng tên để làm cầu nối giữa hai bảng"
         ],
         answer: 2,
         explain: "Chuẩn xác! Tên cột không bắt buộc trùng, chỉ cần cùng bậc và cùng miền giá trị từng cột tương ứng; kết quả mặc định lấy tên cột của bảng đứng trước (R)."
@@ -479,26 +479,26 @@ window.LECTURES_DATA = [
       },
       {
         unit: "Mục 4 · 3 Thao tác cập nhật (INSERT / DELETE / MODIFY)",
-        question: "Trong 3 thao tác cập nhật của mô hình quan hệ, thao tác DELETE(R; f) có đặc điểm nào sau đây?",
+        question: "Trong 3 thao tác cập nhật của mô hình quan hệ, thao tác DELETE(R; f) có thể trực tiếp vi phạm loại ràng buộc toàn vẹn nào?",
         options: [
-          "Có thể vi phạm cả 4 loại ràng buộc giống INSERT",
-          "CHỈ có thể vi phạm ràng buộc toàn vẹn tham chiếu (khi xóa dòng đang được bảng con trỏ tới), với 3 cách xử lý: Loại bỏ, Xóa lan truyền (CASCADE), hoặc Đặt FK thành NULL",
-          "Chỉ có thể vi phạm ràng buộc miền giá trị",
-          "Không bao giờ vi phạm bất kỳ ràng buộc nào"
+          "Cả bốn loại: miền giá trị, khóa, thực thể và tham chiếu",
+          "Chỉ duy nhất ràng buộc miền giá trị và khóa duy nhất",
+          "Chỉ duy nhất ràng buộc toàn vẹn thực thể (NOT NULL)",
+          "Chỉ duy nhất ràng buộc toàn vẹn tham chiếu (khóa ngoại)"
         ],
-        answer: 1,
-        explain: "Rất chắc tay! INSERT và MODIFY trên khóa chính có thể đụng cả 4 ràng buộc; còn DELETE chỉ có thể vi phạm duy nhất Ràng buộc toàn vẹn tham chiếu."
+        answer: 3,
+        explain: "Rất chắc tay! INSERT và MODIFY trên khóa chính có thể đụng cả 4 ràng buộc; còn DELETE CHỈ có thể vi phạm duy nhất Ràng buộc toàn vẹn tham chiếu (với 3 cách xử lý: Loại bỏ, CASCADE, hoặc Đặt NULL)."
       },
       {
         unit: "Mục 4 · Tập đầy đủ các phép toán ĐSQH",
         question: "Tập đầy đủ cơ bản các phép toán Đại số quan hệ (Slide 68 Chương 3.2 — mọi phép khác như ∩, ⋈, ÷ đều biểu diễn được qua tập này) là tập nào?",
         options: [
-          "{ σ, π, ⋈, ÷ }",
           "{ σ, π, ×, −, ∪ }",
-          "{ σ, π, ∩, ∪ }",
-          "{ π, ⋈, ℱ, ⟕ }"
+          "{ σ, π, ⋈, ÷, ∪ }",
+          "{ σ, π, ∩, −, ∪ }",
+          "{ σ, π, ⋈, ℱ, ⟕ }"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Đúng chuẩn Slide 68! Chỉ cần 5 phép {σ, π, ×, −, ∪} là biểu diễn được mọi phép còn lại: R ∩ S = R ∪ S − ((R − S) ∪ (S − R)), R ⋈_c S = σ_c(R × S), và phép chia ÷ cũng quy về {π, ×, −}."
       }
     ]
@@ -578,26 +578,26 @@ window.LECTURES_DATA = [
       },
       {
         unit: "Mục 1 · Nối bằng vs Nối tự nhiên (*)",
-        question: "Muốn nối bảng NHANVIEN(MANV, TENNV, PHG) với PHONGBAN(MAPHG, TENPHG) theo mã phòng, cách viết nào ĐÚNG?",
+        question: "Muốn nối bảng NHANVIEN(MANV, TENNV, PHG) với PHONGBAN(MAPHG, TENPHG) theo mã phòng, biểu thức nào ĐÚNG?",
         options: [
-          "NHANVIEN * PHONGBAN (vì 2 bảng tự hiểu PHG ghép với MAPHG)",
-          "NHANVIEN ⋈_(PHG = MAPHG) PHONGBAN (hoặc đổi tên PHG thành MAPHG trước rồi mới dùng nối tự nhiên *)",
-          "NHANVIEN ∪ PHONGBAN",
-          "NHANVIEN ÷ PHONGBAN"
+          "NHANVIEN * PHONGBAN",
+          "NHANVIEN ⋈_(PHG = MAPHG) PHONGBAN",
+          "NHANVIEN ×_(PHG = MAPHG) PHONGBAN",
+          "NHANVIEN ÷_(PHG = MAPHG) PHONGBAN"
         ],
         answer: 1,
-        explain: "Cảnh giác rất tốt! Nối tự nhiên (*) CHỈ ghép trên các cột CÙNG TÊN; vì PHG và MAPHG khác tên nên nếu viết thẳng NHANVIEN * PHONGBAN nó sẽ biến thành tích Đề-các (ghép bừa mọi cặp)!"
+        explain: "Cảnh giác rất tốt! Nối tự nhiên (*) CHỈ ghép trên các cột CÙNG TÊN; vì PHG và MAPHG khác tên nên nếu viết thẳng NHANVIEN * PHONGBAN nó sẽ biến thành tích Đề-các (ghép bừa mọi cặp) — phải dùng nối có điều kiện ⋈_(PHG = MAPHG) hoặc đổi tên PHG thành MAPHG trước!"
       },
       {
         unit: "Mục 2 · Phép chia ÷ — Bẫy bỏ cột thừa",
-        question: "Cho SV_DIEM(Masv, Mamon, Diem) và MONHOC(Mamon, Tenmon, Sotinchi). Để tìm Masv có điểm TẤT CẢ các môn, tại sao ta phải viết π_(Masv,Mamon)(SV_DIEM) ÷ π_Mamon(MONHOC) chứ không viết SV_DIEM ÷ π_Mamon(MONHOC)?",
+        question: "Cho SV_DIEM(Masv, Mamon, Diem) và MONHOC(Mamon, Tenmon, Sotinchi). Vì sao phải chiếu π_(Masv,Mamon)(SV_DIEM) trước khi chia cho π_Mamon(MONHOC)?",
         options: [
-          "Vì phép chia không chạy được trên bảng 3 cột",
-          "Vì nếu giữ cột Diem, phép chia sẽ đòi hỏi sinh viên phải đạt CÙNG MỘT ĐIỂM SỐ ở tất cả các môn",
-          "Vì bảng MONHOC không có cột Diem nên lỗi cú pháp",
-          "Hai cách viết cho kết quả y hệt nhau"
+          "Vì phép chia chỉ định nghĩa cho quan hệ bị chia có đúng hai cột",
+          "Vì bảng MONHOC không chứa cột Diem nên hệ thống sẽ báo lỗi cú pháp",
+          "Vì giữ cột Diem sẽ đòi hỏi sinh viên đạt cùng một điểm ở mọi môn",
+          "Vì chiếu bớt cột Diem chỉ để rút gọn kết quả, còn ý nghĩa vẫn y hệt"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Chính xác 100%! Khi để cột Diem, Y = {Masv, Diem}, nghĩa là 1 bộ <Masv, Diem> chỉ qua được phép chia nếu sinh viên đó đạt ĐÚNG mức điểm đó ở TẤT CẢ mọi môn."
       },
       {
@@ -605,11 +605,11 @@ window.LECTURES_DATA = [
         question: "Cho bảng R(A, B) gồm 5 bộ: {(a1,b1), (a1,b2), (a2,b1), (a3,b1), (a3,b2)} và S(B) = {(b1), (b2)}. Kết quả của R ÷ S là gì?",
         options: [
           "{ (a1), (a2), (a3) }",
-          "{ (a1), (a3) }",
           "{ (a2) }",
-          "Tập rỗng ∅"
+          "Tập rỗng ∅",
+          "{ (a1), (a3) }"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Tuyệt đỉnh! a1 đi với đủ cả {b1, b2} ✓; a2 chỉ đi với {b1} (thiếu b2) ✗; a3 đi với đủ cả {b1, b2} ✓ ⇒ R ÷ S = {(a1), (a3)}!"
       },
       {
@@ -618,8 +618,8 @@ window.LECTURES_DATA = [
         options: [
           "π_Y(R) − π_Y((S × π_Y(R)) − R)",
           "π_Y(R) ∪ π_Y((S × π_Y(R)) − R)",
-          "(S × π_Y(R)) − R",
-          "π_Y(R) − S"
+          "π_Y(R) − π_Y(R − (S × π_Y(R)))",
+          "π_Y(S × R) − π_Y((S × π_Y(R)))"
         ],
         answer: 0,
         explain: "Nhớ ý nghĩa trực quan để không bao giờ học vẹt: T1 = π_Y(R) là tất cả ứng viên; (S × T1) − R là các cặp bị THIẾU; lấy π_Y(...) ra những ứng viên bị thiếu ít nhất 1 món; lấy T1 − (người bị thiếu) là ra người có ĐỦ TẤT CẢ!"
@@ -674,24 +674,24 @@ window.LECTURES_DATA = [
         question: "Để tính số lượng nhân viên và lương trung bình của TỪNG phòng ban từ NHANVIEN(MANV, TENNV, LUONG, MAPHG), viết thế nào cho đúng chuẩn slide UET?",
         options: [
           "ℱ_(MAPHG, COUNT(MANV), AVG(LUONG))(NHANVIEN)",
-          "MAPHG ℱ_(COUNT(MANV), AVG(LUONG))(NHANVIEN)",
-          "COUNT(MANV) ℱ_(MAPHG)(NHANVIEN)",
-          "σ_(MAPHG)(ℱ_(AVG(LUONG))(NHANVIEN))"
+          "COUNT(MANV), AVG(LUONG) ℱ_(MAPHG)(NHANVIEN)",
+          "σ_(MAPHG)(ℱ_(COUNT(MANV), AVG(LUONG))(NHANVIEN))",
+          "MAPHG ℱ_(COUNT(MANV), AVG(LUONG))(NHANVIEN)"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Đúng rồi! Thuộc tính gom nhóm (MAPHG) luôn viết ở CHỈ SỐ DƯỚI BÊN TRÁI của chữ ℱ, còn các hàm kết hợp viết ở chỉ số dưới bên phải."
       },
       {
         unit: "Mục 1 · Phép ℱ tính trên TOÀN BẢNG (không gom nhóm)",
-        question: "Trong bài toán so sánh lương TB từng phòng với lương TB toàn công ty, bước tính lương trung bình TOÀN CÔNG TY bằng phép ℱ viết thế nào và trả về mấy dòng?",
+        question: "Trong bài toán tính lương trung bình TOÀN CÔNG TY bằng phép ℱ trên NHANVIEN, cách viết và số dòng kết quả đúng là:",
         options: [
-          "Để trống bên trái chữ ℱ: TB_CTY(L_CTY) ← ℱ_(AVG(LUONG))(NHANVIEN) — kết quả trả về đúng 1 dòng, 1 cột",
-          "Ghi ALL bên trái chữ ℱ — kết quả trả về số dòng bằng số nhân viên",
-          "Bắt buộc phải ghi MANV ở bên trái chữ ℱ",
-          "Không thể tính trung bình toàn bảng bằng phép ℱ"
+          "Để trống bên trái chữ ℱ: ℱ_(AVG(LUONG))(NHANVIEN) — trả về đúng 1 dòng",
+          "Ghi ALL ở bên trái chữ ℱ: ALL ℱ_(AVG(LUONG))(NHANVIEN) — trả về 1 dòng",
+          "Ghi MANV ở bên trái chữ ℱ: MANV ℱ_(AVG(LUONG))(NHANVIEN) — trả về 1 dòng",
+          "Để trống bên trái chữ ℱ: ℱ_(AVG(LUONG))(NHANVIEN) — trả về số dòng bằng số NV"
         ],
         answer: 0,
-        explain: "Chuẩn không cần chỉnh! Khi bỏ trống bên trái chữ ℱ, toàn bộ bảng được xem là 1 nhóm duy nhất → trả về đúng 1 dòng chứa giá trị thống kê chung, sau đó nối Theta với bảng nhóm từng phòng để so sánh!"
+        explain: "Chuẩn không cần chỉnh! Khi bỏ trống bên trái chữ ℱ, toàn bộ bảng được xem là 1 nhóm duy nhất → trả về đúng 1 dòng 1 cột chứa giá trị thống kê chung!"
       },
       {
         unit: "Mục 2 · Phép nối ngoài trái (⟕)",
@@ -700,21 +700,21 @@ window.LECTURES_DATA = [
           "π_(TENNV, TENPHG)(NHANVIEN ⋈_(MANV = TRPHG) PHONGBAN)",
           "π_(TENNV, TENPHG)(NHANVIEN ⟕_(MANV = TRPHG) PHONGBAN)",
           "π_(TENNV, TENPHG)(NHANVIEN ⟖_(MANV = TRPHG) PHONGBAN)",
-          "π_(TENNV, TENPHG)(NHANVIEN − PHONGBAN)"
+          "π_(TENNV, TENPHG)(NHANVIEN ⟗_(MANV = TRPHG) PHONGBAN)"
         ],
         answer: 1,
-        explain: "Chính xác! Vì cần giữ TOÀN BỘ bảng NHANVIEN (đặt bên trái), ta dùng nối ngoài trái ⟕. Nếu dùng nối thường ⋈ sẽ vứt mất hết nhân viên không phải trưởng phòng, còn dùng ⟖ lại giữ hết phòng ban thay vì nhân viên!"
+        explain: "Chính xác! Vì cần giữ TOÀN BỘ bảng NHANVIEN (đặt bên trái), ta dùng nối ngoài trái ⟕. Nếu dùng nối thường ⋈ sẽ vứt mất nhân viên không phải trưởng phòng, còn ⟖ hoặc ⟗ lại giữ thêm các phòng ban lẻ!"
       },
       {
         unit: "Mục 2 · Phân biệt ⟕, ⟖ và ⟗",
-        question: "Giả sử bảng phải S có một dòng s0 không khớp với bất kỳ dòng nào ở bảng trái R. Dòng s0 này sẽ xuất hiện (với các cột của R điền NULL) trong kết quả của những phép nối nào?",
+        question: "Giả sử bảng phải S có một dòng s0 không khớp với bất kỳ dòng nào ở bảng trái R. Dòng s0 này sẽ xuất hiện (với các cột của R điền NULL) trong những phép nối nào?",
         options: [
-          "Chỉ trong R ⟕ S",
-          "Trong cả R ⟖ S (nối ngoài phải) và R ⟗ S (nối ngoài đầy đủ)",
-          "Trong cả R ⋈ S và R ⟕ S",
-          "Không xuất hiện trong bất kỳ phép nối ngoài nào"
+          "Chỉ trong phép R ⟕ S và R ⟗ S",
+          "Chỉ trong phép R ⋈ S và R ⟕ S",
+          "Trong cả phép R ⟖ S và R ⟗ S",
+          "Chỉ trong duy nhất phép R ⟗ S"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Rất dễ nhớ: hướng nào mở ngoặc (trái ⟕, phải ⟖, cả hai ⟗) thì giữ trọn bảng ở phía đó! Dòng lẻ của bảng phải S được giữ ở nối ngoài phải ⟖ và nối ngoài đầy đủ ⟗."
       }
     ]
@@ -803,73 +803,73 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
         unit: "Mục 1 · Kiểu số, BOOL & Tiền tệ",
         question: "Nhận định nào ĐÚNG về kiểu dữ liệu số trong MySQL (Slide 11–13 Thực hành 1)?",
         options: [
-          "FLOAT và DOUBLE chính xác tuyệt đối nên nên dùng để lưu tiền tệ",
-          "DECIMAL(M, D) là số dấu phẩy tĩnh chính xác tuyệt đối nên chuyên dùng cho tiền tệ; còn trong kiểu BOOL (= TINYINT(1)), giá trị 0 là false và mọi số khác 0 là true",
-          "INT chiếm 8 byte còn BIGINT chiếm 4 byte",
-          "Trong kiểu BOOL chỉ được nhập duy nhất 0 hoặc 1, nhập số 5 sẽ báo lỗi"
+          "FLOAT và DOUBLE lưu số chính xác tuyệt đối nên chuyên dùng cho tiền tệ",
+          "INT chiếm 8 byte bộ nhớ, còn BIGINT chiếm 4 byte và không có UNSIGNED",
+          "Trong kiểu BOOL chỉ cho phép nhập đúng 0 hoặc 1, nhập số 5 sẽ báo lỗi",
+          "DECIMAL lưu dấu phẩy tĩnh chính xác; trong BOOL số 0 là false, khác 0 là true"
         ],
-        answer: 1,
-        explain: "Chắc kiến thức rồi đấy em! Nhớ kích thước: TINYINT 1B, SMALLINT 2B, MEDIUMINT 3B, INT 4B, BIGINT 8B; FLOAT/DOUBLE xấp xỉ; DECIMAL chính xác tuyệt đối cho tiền tệ!"
+        answer: 3,
+        explain: "Chắc kiến thức rồi đấy em! Nhớ kích thước: TINYINT 1B, SMALLINT 2B, MEDIUMINT 3B, INT 4B, BIGINT 8B; FLOAT/DOUBLE xấp xỉ; DECIMAL chính xác tuyệt đối cho tiền tệ; BOOL = TINYINT(1) (0 = false, khác 0 = true)!"
       },
       {
         unit: "Mục 1 · Bẫy dung lượng CHAR vs VARCHAR",
         question: "Trong MySQL (bộ mã 1 byte/ký tự ở Slide 15 Thực hành 1), khi lưu chuỗi 'ab' vào CHAR(4), lưu 'ab' vào VARCHAR(4), và lưu chuỗi rỗng '' vào VARCHAR(4), số byte tiêu tốn lần lượt là:",
         options: [
-          "2 byte, 2 byte, 0 byte",
           "4 byte, 3 byte, 1 byte",
+          "2 byte, 2 byte, 0 byte",
           "4 byte, 2 byte, 0 byte",
           "5 byte, 3 byte, 1 byte"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Ăn trọn câu bẫy kinh điển! CHAR(4) luôn cố định 4 byte; VARCHAR(4) tốn (độ dài thực + 1 byte lưu độ dài) nên 'ab' tốn 2 + 1 = 3 byte, còn '' tốn 0 + 1 = 1 byte!"
       },
       {
         unit: "Mục 1 · Kiểu ngày giờ (TIMESTAMP vs DATETIME) & ENUM/SET",
         question: "Khẳng định nào sau đây ĐÚNG về TIMESTAMP, DATETIME, ENUM và SET trong MySQL?",
         options: [
-          "TIMESTAMP lưu được năm từ 1000 đến 9999, rộng hơn DATETIME",
-          "TIMESTAMP bị giới hạn đến năm 2038 (1970..2038 theo Unix UTC), còn DATETIME lưu được 1000..9999; ENUM chỉ chọn 1 giá trị trong danh sách, còn SET chọn được 0 đến nhiều giá trị",
-          "ENUM và SET hoàn toàn giống nhau",
-          "Kiểu DATE lưu theo định dạng mặc định DD-MM-YYYY"
+          "TIMESTAMP lưu năm 1000..9999 rộng hơn DATETIME; ENUM chọn được nhiều giá trị",
+          "TIMESTAMP giới hạn 1970..2038, DATETIME 1000..9999; SET chọn được nhiều giá trị",
+          "TIMESTAMP và DATETIME có cùng phạm vi năm; ENUM và SET đều chỉ chọn 1 giá trị",
+          "DATE dùng định dạng DD-MM-YYYY; TIMESTAMP không hỗ trợ độ chính xác phần giây"
         ],
         answer: 1,
-        explain: "Đúng từng chi tiết một! Nhớ thêm: DATE chuẩn MySQL là 'YYYY-MM-DD', và fsp (độ chính xác phần giây của TIME/DATETIME/TIMESTAMP) nằm từ 0 đến 6."
+        explain: "Đúng từng chi tiết một! TIMESTAMP giới hạn đến năm 2038 (Unix UTC), DATETIME 1000..9999; ENUM chọn 1, SET chọn 0..nhiều (max 64); DATE chuẩn 'YYYY-MM-DD', fsp từ 0..6."
       },
       {
         unit: "Mục 1 · File cấu hình & Cờ CLI MySQL",
         question: "Khi kết nối MySQL bằng dòng lệnh: `mysql -u root -p -P 3307`, hai tham số `-p` (chữ thường) và `-P` (chữ HOA) lần lượt có ý nghĩa gì?",
         options: [
-          "-p là cổng port, -P là mật khẩu",
-          "-p là mật khẩu (password), -P là cổng kết nối (port = 3307)",
-          "Cả hai đều dùng để nhập mật khẩu",
-          "-p là tên cơ sở dữ liệu, -P là đường dẫn file my.ini"
+          "-p là cổng kết nối (port), -P là mật khẩu (password)",
+          "-p là tên cơ sở dữ liệu, -P là đường dẫn file my.ini",
+          "-p là mật khẩu (password), -P là cổng kết nối (port)",
+          "-p là tên máy chủ (host), -P là số luồng kết nối"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Chú ý viết hoa/thường trong CLI MySQL nhé (Slide 6 Thực hành 1): `-p` thường là password, `-P` HOA là port! Và file cấu hình trên Windows là `my.ini`, trên Linux/Mac là `my.cnf`."
       },
       {
         unit: "Mục 2 · DDL — ALTER TABLE MODIFY vs CHANGE",
         question: "Trong MySQL, sự khác nhau giữa ALTER TABLE t MODIFY và ALTER TABLE t CHANGE là gì?",
         options: [
-          "MODIFY dùng để đổi tên bảng, CHANGE dùng để đổi tên cột",
-          "MODIFY chỉ đổi kiểu dữ liệu/ràng buộc của cột; CHANGE dùng để đổi TÊN cột và BẮT BUỘC khai báo lại kiểu dữ liệu",
-          "Hai câu lệnh hoàn toàn giống hệt nhau, chỉ khác tên",
-          "CHANGE chỉ dùng được để xóa khóa ngoại"
+          "MODIFY dùng để đổi tên bảng, còn CHANGE dùng để đổi tên cột và kiểu dữ liệu",
+          "MODIFY chỉ đổi kiểu dữ liệu/ràng buộc, còn CHANGE đổi tên cột và phải ghi lại kiểu",
+          "MODIFY bắt buộc đổi đồng thời tên cột và kiểu, còn CHANGE chỉ đổi tên không cần kiểu",
+          "Hai câu lệnh có cú pháp hoàn toàn giống nhau, chỉ khác tên gọi theo phiên bản MySQL"
         ],
         answer: 1,
         explain: "Chuẩn luôn em! Ghi nhớ: CHANGE old_name new_name data_type — rất nhiều bạn quên khai báo lại data_type sau new_name nên bị lỗi cú pháp (Slide 3 Thực hành 2)."
       },
       {
         unit: "Mục 2 · DML & 3 Bẫy thực hành (DROP vs DELETE, 1451, LAST_INSERT_ID)",
-        question: "Nhận định nào sau đây ĐÚNG về DELETE, DROP TABLE, mã lỗi 1451 và LAST_INSERT_ID() trong MySQL?",
+        question: "Khi 1 câu lệnh INSERT chèn đồng thời 3 dòng mới vào cột AUTO_INCREMENT (sinh ID 11, 12, 13), kết quả hàm LAST_INSERT_ID() trả về là gì?",
         options: [
-          "DELETE FROM t xóa luôn cả cấu trúc bảng giống hệt DROP TABLE t",
-          "Khi 1 lệnh INSERT chèn đồng thời 3 dòng mới vào cột AUTO_INCREMENT (nhận ID 11, 12, 13), LAST_INSERT_ID() trả về 13",
-          "Lỗi ERROR 1451 xảy ra khi xóa dòng ở bảng cha đang bị khóa ngoại bảng con tham chiếu (mặc định không có ON DELETE CASCADE), còn LAST_INSERT_ID() khi chèn nhiều dòng trả về ID của dòng ĐẦU TIÊN (11)",
-          "UPDATE hoặc DELETE quên mệnh đề WHERE sẽ luôn bị MySQL báo lỗi cú pháp"
+          "Trả về 11 (ID của dòng đầu tiên)",
+          "Trả về 13 (ID của dòng cuối cùng)",
+          "Trả về 3 (tổng số dòng vừa chèn)",
+          "Trả về NULL (do chèn nhiều dòng)"
         ],
-        answer: 2,
-        explain: "Xuất sắc! Nhớ đủ bộ 3 bẫy này: (1) DELETE xóa dữ liệu, DROP xóa cả bảng; (2) ERROR 1451 = vướng FK khi xóa/sửa bảng cha; (3) LAST_INSERT_ID() trả về ID dòng ĐẦU TIÊN của câu INSERT nhiều dòng!"
+        answer: 0,
+        explain: "Xuất sắc! Slide 50 Thực hành 2 nhấn mạnh: khi 1 câu INSERT chèn nhiều dòng, LAST_INSERT_ID() trả về ID của dòng ĐẦU TIÊN (11). Nhớ thêm: DELETE giữ vỏ bảng còn DROP xóa cả bảng, và xóa dòng cha đang bị FK trỏ sẽ gặp ERROR 1451!"
       }
     ]
   },
@@ -995,72 +995,72 @@ GROUP BY MONTH(orderDate);</pre>
         question: "Câu lệnh nào sau đây BỊ LỖI khi chạy trong MySQL?",
         options: [
           "SELECT customerName AS Ten FROM customers ORDER BY Ten;",
-          "SELECT customerName AS Ten FROM customers WHERE CHAR_LENGTH(Ten) > 10;",
           "SELECT customerName AS Ten FROM customers WHERE CHAR_LENGTH(customerName) > 10;",
+          "SELECT customerName AS Ten FROM customers WHERE CHAR_LENGTH(Ten) > 10;",
           "SELECT country, COUNT(*) AS sl FROM customers GROUP BY country HAVING sl > 5;"
         ],
-        answer: 1,
-        explain: "Quá chuẩn! Câu B lỗi Unknown column 'Ten' vì WHERE chạy TRƯỚC SELECT nên chưa hề biết bí danh Ten là gì (Slide 42–43 Thực hành 2)."
+        answer: 2,
+        explain: "Quá chuẩn! Câu C lỗi Unknown column 'Ten' vì WHERE chạy TRƯỚC SELECT nên chưa hề biết bí danh Ten là gì (Slide 42–43 Thực hành 2)."
       },
       {
         unit: "Mục 1 · Thứ tự thực thi 1→7 & Ưu tiên AND/OR",
-        question: "Thứ tự thực thi thực sự bên trong MySQL của một câu SELECT là gì, và tại sao điều kiện `SUM(amount) > 10000` phải đặt ở HAVING chứ không đặt ở WHERE?",
+        question: "Thứ tự thực thi thực sự bên trong MySQL của các mệnh đề truy vấn SELECT là gì?",
         options: [
-          "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT",
-          "FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT; vì WHERE lọc từng dòng TRƯỚC khi GROUP BY gom nhóm nên chưa có giá trị SUM()",
-          "FROM → GROUP BY → WHERE → SELECT → HAVING → LIMIT → ORDER BY",
-          "WHERE và HAVING hoàn toàn thay thế nhau được khi lọc hàm nhóm"
+          "SELECT → FROM/JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT",
+          "FROM/JOIN → GROUP BY → WHERE → HAVING → SELECT → ORDER BY → LIMIT",
+          "FROM/JOIN → WHERE → SELECT → GROUP BY → HAVING → ORDER BY → LIMIT",
+          "FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT"
         ],
-        answer: 1,
-        explain: "Ghi lòng tạc dạ thứ tự 1→7 này nhé em! Và nhớ thêm: trong WHERE, phép AND ưu tiên hơn OR — hễ viết chung AND và OR là phải đóng ngoặc tròn cẩn thận!"
+        answer: 3,
+        explain: "Ghi lòng tạc dạ thứ tự 1→7 này nhé em! Vì WHERE chạy trước GROUP BY nên không dùng được SUM/COUNT; và WHERE chạy trước SELECT nên không dùng được bí danh AS!"
       },
       {
         unit: "Mục 2 · Bẫy NULL (IS NULL, CONCAT_WS, NOT IN)",
-        question: "Tại sao câu lệnh `SELECT employeeNumber FROM employees WHERE employeeNumber NOT IN (SELECT reportsTo FROM employees);` lại trả về 0 DÒNG dù có nhiều nhân viên không phải sếp?",
+        question: "Vì sao câu lệnh `SELECT employeeNumber FROM employees WHERE employeeNumber NOT IN (SELECT reportsTo FROM employees);` trả về 0 DÒNG dù có nhiều nhân viên không phải sếp?",
         options: [
-          "Vì MySQL không hỗ trợ toán tử NOT IN",
-          "Vì trong cột reportsTo có chứa giá trị NULL (sếp tổng không báo cáo ai), làm phép so sánh `x != NULL` luôn ra UNKNOWN nên NOT IN trả về rỗng — cần dùng NOT EXISTS hoặc thêm WHERE reportsTo IS NOT NULL",
-          "Vì subquery không được truy vấn vào cùng bảng với truy vấn ngoài",
-          "Vì thiếu ORDER BY ở cuối câu lệnh"
+          "Vì truy vấn con không được phép tham chiếu tới cùng bảng với truy vấn ngoài",
+          "Vì cột reportsTo chứa NULL khiến phép so sánh NOT IN đánh giá ra UNKNOWN",
+          "Vì MySQL bắt buộc mệnh đề NOT IN phải đi kèm với từ khóa DISTINCT bên trong",
+          "Vì toán tử NOT IN chỉ so sánh được kiểu chuỗi, không so sánh được số nguyên"
         ],
         answer: 1,
-        explain: "Đúng bẫy chết người ở Slide Thực hành 4! Nhớ kèm 2 bẫy NULL khác: kiểm tra rỗng phải viết IS NULL (không dùng = NULL), và nối chuỗi an toàn khi có NULL phải dùng CONCAT_WS thay vì CONCAT!"
+        explain: "Đúng bẫy chết người ở Slide Thực hành 4! Khi subquery có NULL (sếp tổng có reportsTo = NULL), `x NOT IN (..., NULL)` luôn trả về UNKNOWN ⇒ 0 dòng! Cần dùng NOT EXISTS, LEFT JOIN ... IS NULL, hoặc thêm WHERE reportsTo IS NOT NULL."
       },
       {
         unit: "Mục 2 · Lỗi Subquery 1248 / 1242 & Vị trí SUBSTRING / LIMIT",
-        question: "Nhận định nào sau đây ĐÚNG về các bẫy cú pháp trong MySQL?",
+        question: "Nhận định nào sau đây ĐÚNG về các bẫy cú pháp và hàm trong MySQL?",
         options: [
-          "Bảng dẫn xuất trong FROM (SELECT ...) không cần đặt bí danh",
-          "Subquery đặt trong FROM bắt buộc có bí danh (quên sẽ gặp lỗi 1248); subquery trong SELECT phải trả về tối đa 1 dòng 1 cột (nhiều dòng sẽ gặp lỗi 1242); SUBSTRING đánh chỉ số từ 1 còn LIMIT offset từ 0",
-          "Hàm REPLACE không phân biệt chữ hoa chữ thường giống LIKE",
-          "SUBSTRING('UET', 0, 2) trả về 'UE'"
+          "Subquery trong FROM bắt buộc có bí danh; thiếu bí danh sẽ gặp lỗi 1248",
+          "Subquery trong SELECT trả về nhiều dòng vẫn chạy và tự lấy dòng đầu tiên",
+          "Hàm REPLACE() mặc định không phân biệt chữ hoa/thường giống toán tử LIKE",
+          "Hàm SUBSTRING('UET', 0, 2) tính từ vị trí 0 nên trả về kết quả là 'UE'"
         ],
-        answer: 1,
-        explain: "Chuẩn xác tuyệt đối! Học thuộc bộ ba đối lập này để không dính bẫy trắc nghiệm: LIKE không phân biệt hoa/thường vs REPLACE CÓ phân biệt; SUBSTRING từ 1 vs LIMIT từ 0; lỗi 1248 (thiếu alias FROM) vs lỗi 1242 (subquery > 1 dòng)!"
+        answer: 0,
+        explain: "Chuẩn xác tuyệt đối! Nhớ trọn bộ: thiếu alias bảng dẫn xuất trong FROM → lỗi 1248; subquery trong SELECT > 1 dòng → lỗi 1242; REPLACE CÓ phân biệt hoa/thường (khác LIKE); SUBSTRING tính từ 1 còn LIMIT offset từ 0!"
       },
       {
         unit: "Mục 3 · Mẫu tìm MAX/MIN chống mất đồng hạng",
-        question: "Để tìm TẤT CẢ các văn phòng (officeCode) có số nhân viên ĐÔNG NHẤT, tại sao cách dùng `ORDER BY COUNT(*) DESC LIMIT 1` có thể làm mất điểm trong bài tự luận?",
+        question: "Để tìm TẤT CẢ các văn phòng (officeCode) có số nhân viên ĐÔNG NHẤT, vì sao cách dùng `ORDER BY COUNT(*) DESC LIMIT 1` dễ làm mất điểm tự luận?",
         options: [
-          "Vì MySQL không cho phép dùng LIMIT kèm ORDER BY",
-          "Vì nếu có 2 văn phòng cùng đạt số nhân viên cao nhất (đồng hạng), LIMIT 1 sẽ cắt bỏ mất các văn phòng còn lại — nên phải dùng HAVING COUNT(*) = (SELECT MAX(cnt) FROM (...) AS t) hoặc >= ALL",
-          "Vì COUNT(*) không chạy được với GROUP BY",
-          "Vì LIMIT 1 luôn trả về dòng nhỏ nhất"
+          "Vì MySQL không cho phép kết hợp mệnh đề LIMIT với hàm nhóm COUNT(*)",
+          "Vì LIMIT 1 chạy trước ORDER BY nên luôn lấy ngẫu nhiên văn phòng đầu bảng",
+          "Vì nếu có nhiều văn phòng cùng đạt số nhân viên cao nhất, LIMIT 1 bỏ sót đồng hạng",
+          "Vì ORDER BY không thể sắp xếp theo biểu thức COUNT(*) nếu chưa đặt bí danh"
         ],
-        answer: 1,
-        explain: "Tuyệt vời! Chỉ dùng LIMIT 1 khi đề nói rõ 'lấy 1 kết quả' hoặc 'Top N'; còn hễ đề nói 'lớn nhất / nhiều nhất' thì dùng HAVING = (SELECT MAX...) hoặc >= ALL để ăn trọn điểm kể cả khi có đồng hạng!"
+        answer: 2,
+        explain: "Tuyệt vời! Chỉ dùng LIMIT 1 khi đề nói rõ 'lấy 1 kết quả' hoặc 'Top N'; còn hễ đề nói 'lớn nhất / nhiều nhất' thì dùng HAVING COUNT(*) = (SELECT MAX(cnt) FROM (...) AS t) hoặc >= ALL để bắt đủ mọi đồng hạng!"
       },
       {
         unit: "Mục 3 · Mẫu đếm có điều kiện trên 1 dòng",
-        question: "Trong Mẫu 4 (đếm số đơn đã giao trong từng tháng), tại sao phải viết `SUM(IF(status = 'Shipped', 1, 0))` mà KHÔNG được viết `COUNT(IF(status = 'Shipped', 1, 0))`?",
+        question: "Trong Mẫu 4 (đếm số đơn đã giao trong từng tháng), vì sao dùng `SUM(IF(status = 'Shipped', 1, 0))` mà KHÔNG dùng `COUNT(IF(status = 'Shipped', 1, 0))`?",
         options: [
-          "Vì COUNT không nhận hàm IF bên trong",
-          "Vì COUNT đếm MỌI giá trị khác NULL (nên nó đếm luôn cả số 0 → ra tổng mọi đơn hàng!), muốn dùng COUNT thì nhánh sai phải là NULL: COUNT(IF(status = 'Shipped', 1, NULL))",
-          "Vì SUM chạy nhanh hơn COUNT 10 lần",
-          "Hai cách viết cho kết quả giống hệt nhau"
+          "Vì hàm COUNT trong MySQL không chấp nhận biểu thức điều kiện IF bên trong",
+          "Vì COUNT tính cả giá trị 0 (chỉ bỏ qua NULL) nên sẽ đếm toàn bộ số đơn hàng",
+          "Vì COUNT luôn bỏ qua các giá trị trùng lặp bằng 1 nên kết quả tối đa chỉ bằng 1",
+          "Vì hai cách viết cho kết quả giống nhau nhưng SUM chạy nhanh hơn COUNT"
         ],
         answer: 1,
-        explain: "Bẫy kinh điển của Thực hành 2–3 đấy em! SUM cộng dồn 1 và 0 nên ra đúng số đơn khớp; còn COUNT chỉ bỏ qua NULL nên nếu viết số 0 vào nhánh else là nó đếm sạch mọi dòng!"
+        explain: "Bẫy kinh điển của Thực hành 2–3 đấy em! SUM cộng dồn 1 và 0 nên ra đúng số đơn khớp; còn COUNT chỉ bỏ qua NULL nên nếu viết số 0 vào nhánh else là nó đếm sạch mọi dòng (muốn dùng COUNT phải viết NULL thay cho 0)!"
       }
     ]
   },
@@ -1129,48 +1129,48 @@ GROUP BY MONTH(orderDate);</pre>
     minichecks: [
       {
         unit: "Mục 1 · 3 Dị thường cập nhật (Sửa / Xóa / Chèn)",
-        question: "Trong bảng gộp NHANVIEN_PHONG(Manv, Ho, Ten, Donvi, Maql), việc xóa dòng của nhân viên cuối cùng thuộc phòng Hành chính làm mất luôn toàn bộ thông tin về phòng Hành chính (tên phòng, mã quản lý) là ví dụ của dị thường nào?",
+        question: "Trong bảng gộp NHANVIEN_PHONG(Manv, Ho, Ten, Donvi, Maql), việc xóa dòng của nhân viên cuối cùng thuộc phòng Hành chính làm mất luôn toàn bộ thông tin về phòng Hành chính là ví dụ của dị thường nào?",
         options: [
           "Dị thường Sửa (Modification Anomaly)",
-          "Dị thường Xóa (Deletion Anomaly)",
           "Dị thường Chèn (Insertion Anomaly)",
-          "Không phải dị thường cập nhật"
+          "Dị thường Xóa (Deletion Anomaly)",
+          "Dị thường Kết nối (Join Anomaly)"
         ],
-        answer: 1,
+        answer: 2,
         explain: "Chính xác! Xóa 1 thực thể mà làm bay màu luôn thông tin của thực thể khác gọi là Dị thường Xóa (Deletion Anomaly). Còn không thêm được phòng mới khi chưa có nhân viên là Dị thường Chèn; phải sửa 500 dòng dễ lệch là Dị thường Sửa."
       },
       {
         unit: "Mục 1 · 4 Nguyên tắc thiết kế lược đồ tốt",
         question: "Theo Slide 9 Chương 4, đâu KHÔNG PHẢI là một trong 4 nguyên tắc thiết kế lược đồ quan hệ tốt?",
         options: [
-          "Mỗi lược đồ quan hệ tương ứng rõ ràng với một kiểu thực thể hoặc một mối liên kết",
-          "Tránh dư thừa dữ liệu và tránh 3 dị thường cập nhật (sửa, xóa, chèn)",
-          "Nên gộp tất cả các bảng trong hệ thống vào chung một bảng duy nhất để khỏi phải viết JOIN",
-          "Tránh các thuộc tính sinh nhiều giá trị NULL, và đảm bảo nối bảng dựa trên khóa chính/khóa ngoại để không sinh ra bộ giả"
+          "Mỗi lược đồ quan hệ ứng với một kiểu thực thể hoặc một mối liên kết",
+          "Tránh dư thừa dữ liệu và tránh ba loại dị thường sửa, xóa, chèn",
+          "Tránh thiết kế các thuộc tính phát sinh quá nhiều giá trị NULL",
+          "Gộp mọi thực thể liên quan vào một bảng duy nhất để tránh JOIN"
         ],
-        answer: 2,
-        explain: "Đúng rồi! Gộp bừa nhiều thực thể vào 1 bảng vi phạm thẳng Nguyên tắc 1 & 2 (gây dư thừa và 3 dị thường cập nhật). Nhớ thêm: 2 nguyên nhân sinh dư thừa là (1) phụ thuộc lẫn nhau giữa các thuộc tính và (2) thuộc tính đa trị."
+        answer: 3,
+        explain: "Đúng rồi! Gộp bừa nhiều thực thể vào 1 bảng vi phạm thẳng Nguyên tắc 1 & 2 (gây dư thừa và 3 dị thường cập nhật). Nguyên tắc thứ 4 là nối bảng dựa trên khóa chính/khóa ngoại để không sinh ra bộ giả."
       },
       {
         unit: "Mục 2 · Bản chất ngữ nghĩa của Phụ thuộc hàm",
         question: "Nhận định sau ĐÚNG hay SAI: 'Nếu nhìn vào bảng dữ liệu hiện tại của lớp CNTT thấy không có 2 sinh viên nào trùng Tên, ta kết luận có phụ thuộc hàm Ten → Masv'?",
         options: [
-          "Đúng, vì mọi dòng hiện tại đều thỏa t1[Ten] = t2[Ten] ⇒ t1[Masv] = t2[Masv]",
-          "Sai, vì phụ thuộc hàm là tính chất ngữ nghĩa (về bản chất có thể có 2 sinh viên trùng tên nhưng khác mã SV), không được suy đoán từ 1 thể hiện cụ thể"
+          "Đúng, vì mọi dòng dữ liệu hiện tại đều thỏa t1[Ten] = t2[Ten] ⇒ t1[Masv] = t2[Masv]",
+          "Sai, vì phụ thuộc hàm là tính chất ngữ nghĩa lược đồ, không suy đoán từ 1 thể hiện"
         ],
         answer: 1,
         explain: "Chuẩn không cần chỉnh! Một thể hiện cụ thể chỉ giúp em BÁC BỎ (chỉ ra vi phạm) một phụ thuộc hàm, tuyệt đối không đủ để khẳng định phụ thuộc hàm đó đúng với lược đồ."
       },
       {
         unit: "Mục 2 · Kiểm tra vi phạm PTH trên bảng dữ liệu (Slide 22)",
-        question: "Trên bảng thể hiện 6 dòng Slide 22: #1(10,b1,c1), #2(10,b2,c2), #3(11,b4,c1), #4(12,b3,c4), #5(13,b1,c1), #6(14,b3,c4). Vì sao phụ thuộc hàm C → B bị chứng minh là VI PHẠM trên bảng này?",
+        question: "Trên bảng thể hiện 6 dòng Slide 22: #1(10,b1,c1), #2(10,b2,c2), #3(11,b4,c1), #4(12,b3,c4), #5(13,b1,c1), #6(14,b3,c4). Cặp dòng nào chứng minh C → B bị VI PHẠM?",
         options: [
-          "Vì dòng #1 và dòng #2 có cùng A = 10 nhưng khác B",
-          "Vì dòng #1 (10, b1, c1) và dòng #3 (11, b4, c1) có CÙNG giá trị C = c1 nhưng khác giá trị B (b1 ≠ b4)",
-          "Vì có 6 dòng dữ liệu nên không thể có phụ thuộc hàm nào thỏa",
-          "Thực ra C → B không bị vi phạm"
+          "Cặp dòng #1 và #3 (cùng C = c1 nhưng b1 ≠ b4)",
+          "Cặp dòng #1 và #2 (cùng A = 10 nhưng b1 ≠ b2)",
+          "Cặp dòng #1 và #5 (cùng C = c1 và cùng B = b1)",
+          "Cặp dòng #4 và #6 (cùng C = c4 và cùng B = b3)"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Bắt lỗi chuẩn từng dòng một! Để bác bỏ X → Y trên thể hiện bảng, em chỉ cần chỉ đúng 2 dòng có cùng X nhưng khác Y — ở đây là #1 và #3 (cùng c1 nhưng b1 ≠ b4)."
       },
       {
@@ -1178,11 +1178,11 @@ GROUP BY MONTH(orderDate);</pre>
         question: "Giả sử lược đồ R chắc chắn có phụ thuộc hàm X → Y. Nếu trong một thể hiện hợp lệ r(R) có hai bộ t1 và t2 thỏa mãn t1[Y] ≠ t2[Y], ta suy ra được điều gì về t1[X] và t2[X]?",
         options: [
           "Chắc chắn t1[X] = t2[X]",
-          "Chắc chắn t1[X] ≠ t2[X]",
-          "Không suy ra được gì cả",
-          "Một trong hai giá trị t1[X] hoặc t2[X] phải bằng NULL"
+          "Không suy ra được quan hệ giữa t1[X] và t2[X]",
+          "Một trong hai giá trị t1[X] hoặc t2[X] là NULL",
+          "Chắc chắn t1[X] ≠ t2[X]"
         ],
-        answer: 1,
+        answer: 3,
         explain: "Đỉnh quá! Đây là mệnh đề phản đảo trực tiếp của định nghĩa: vì t1[X] = t2[X] ⇒ t1[Y] = t2[Y], nên nếu thấy t1[Y] ≠ t2[Y] thì BẮT BUỘC t1[X] ≠ t2[X]!"
       }
     ]
@@ -1264,10 +1264,10 @@ GROUP BY MONTH(orderDate);</pre>
         unit: "Mục 1 · 6 Quy tắc Armstrong & Lỗi cấm tách vế trái",
         question: "Quy tắc suy diễn nào sau đây là SAI (không tồn tại trong hệ tiên đề Armstrong)?",
         options: [
-          "Từ X → YZ suy ra X → Y và X → Z (quy tắc Chiếu/Tách vế phải)",
+          "Từ X → YZ suy ra X → Y và X → Z (quy tắc Tách)",
           "Từ X → Y và X → Z suy ra X → YZ (quy tắc Hợp)",
           "Từ XY → Z suy ra X → Z và Y → Z (tách vế trái)",
-          "Nếu Y ⊆ X thì X → Y (quy tắc Phản xạ)"
+          "Từ Y ⊆ X suy ra X → Y (quy tắc Phản xạ)"
         ],
         answer: 2,
         explain: "Cảnh giác cực chuẩn! CẤM TUYỆT ĐỐI tách vế trái: từ (Masv, Mamon) → Diem KHÔNG suy ra được Masv → Diem! Em chỉ được tách vế PHẢI thôi nhé."
@@ -1278,59 +1278,59 @@ GROUP BY MONTH(orderDate);</pre>
         options: [
           "Quy tắc Phản xạ (Reflexivity)",
           "Quy tắc Tăng trưởng (Augmentation)",
-          "Quy tắc Tựa bắc cầu (Pseudotransitivity)",
-          "Quy tắc Hợp (Union)"
+          "Quy tắc Hợp tách (Union / Project)",
+          "Quy tắc Tựa bắc cầu (Pseudotransitivity)"
         ],
-        answer: 2,
+        answer: 3,
         explain: "Đúng rồi! Thay Y ở vế trái của WY → Z bằng X (vì đã có X → Y) để thu WX → Z chính là quy tắc Tựa bắc cầu (Quy tắc số 6)."
       },
       {
         unit: "Mục 2 · Tính bao đóng X⁺ (Bài tập Slide 35)",
         question: "Cho R(A,B,C,D,E,G,H) và F = {A → B, BC → D, D → E, AE → G, G → H}. Tính bao đóng (BC)⁺ và cho biết F có suy diễn ra BC → G không?",
         options: [
+          "(BC)⁺ = {B, C, D, E} ⇒ Không suy diễn ra BC → G",
           "(BC)⁺ = {B, C, D, E, G, H} ⇒ Có suy diễn ra BC → G",
-          "(BC)⁺ = {B, C, D, E} ⇒ Không suy diễn ra BC → G (vì thiếu A để dùng AE → G)",
           "(BC)⁺ = {A, B, C, D, E} ⇒ Không suy diễn ra BC → G",
-          "(BC)⁺ = {B, C} ⇒ Không suy diễn ra BC → G"
+          "(BC)⁺ = {B, C, D, G} ⇒ Có suy diễn ra BC → G"
         ],
-        answer: 1,
+        answer: 0,
         explain: "Đỉnh quá! Từ BC → có D → có E → dừng tại {B, C, D, E}. Muốn kích hoạt AE → G cần có cả A và E, nhưng túi không có A nên không nhặt được G! (Slide 35 Chương 4)."
       },
       {
         unit: "Mục 2 · Cơ chế nhiều vòng lặp của thuật toán X⁺",
-        question: "Trong ví dụ Slide 30 với F = {A → D, E → H, AB → DE, CE → G} khi tính {ABC}⁺, tại sao kết thúc vòng lặp 1 (đã đi qua E → H lúc đầu vòng) ta vẫn PHẢI quét lại vòng lặp 2?",
+        question: "Trong ví dụ Slide 30 với F = {A → D, E → H, AB → DE, CE → G} khi tính {ABC}⁺, vì sao kết thúc vòng lặp 1 ta vẫn phải quét tiếp vòng lặp 2?",
         options: [
-          "Vì thuật toán luôn cố định chạy đúng 2 vòng",
-          "Vì ở giữa vòng 1 túi mới nhặt thêm được E (nhờ AB → DE), nên sang vòng 2 khi quay lại xét E → H ta mới đủ điều kiện nhặt thêm H!",
-          "Vì vòng 1 chỉ xét các phụ thuộc hàm có 1 chữ ở vế trái",
-          "Thực ra dừng ngay ở cuối vòng 1 cũng đủ ra H"
+          "Vì thuật toán tìm bao đóng luôn cố định chạy đủ đúng 2 vòng lặp",
+          "Vì vòng 1 có thêm thuộc tính mới (E) nên cần quét lại để xét E → H",
+          "Vì vòng 1 chỉ duyệt các phụ thuộc hàm có đúng 1 chữ cái ở vế trái",
+          "Vì vòng 2 dùng để loại bỏ các thuộc tính trùng lặp phát sinh ở vòng 1"
         ],
         answer: 1,
-        explain: "Hiểu bản chất thuật toán rồi đấy em! Chỉ được DỪNG khi đi trọn 1 vòng mà túi X⁺ KHÔNG thêm được bất kỳ thuộc tính mới nào — rất nhiều bạn quên quét lại vòng 2 nên sót H!"
+        explain: "Hiểu bản chất thuật toán rồi đấy em! Chỉ được DỪNG khi đi trọn 1 vòng mà túi X⁺ KHÔNG thêm được bất kỳ thuộc tính mới nào — giữa vòng 1 mới nhặt được E từ AB → DE nên sang vòng 2 mới kích hoạt được E → H để lấy H!"
       },
       {
         unit: "Mục 2 · 3 Ứng dụng mạnh nhất của Bao đóng X⁺",
-        question: "Để chứng minh hai tập phụ thuộc hàm E và F TƯƠNG ĐƯƠNG nhau (E⁺ = F⁺) bằng thuật toán bao đóng mà không cần liệt kê toàn bộ F⁺, ta phải kiểm tra điều kiện nào?",
+        question: "Để chứng minh hai tập phụ thuộc hàm E và F TƯƠNG ĐƯƠNG nhau (E⁺ = F⁺) bằng thuật toán bao đóng, ta phải kiểm tra điều kiện nào?",
         options: [
-          "Chỉ cần đếm xem E và F có cùng số lượng phụ thuộc hàm hay không",
-          "Chỉ cần kiểm tra 1 chiều: mọi X → Y ∈ E đều có Y ⊆ X⁺_F",
-          "Kiểm tra ĐỦ CẢ 2 CHIỀU: mọi X → Y ∈ E đều có Y ⊆ X⁺_F (F phủ E) VÀ mọi U → V ∈ F đều có V ⊆ U⁺_E (E phủ F)",
-          "Chỉ cần kiểm tra xem các thuộc tính ở vế trái của E và F có giống nhau không"
+          "Chỉ cần đếm xem E và F có cùng số lượng phụ thuộc hàm tối giản",
+          "Chỉ cần kiểm tra 1 chiều: mọi X → Y ∈ E đều thỏa Y ⊆ X⁺_F",
+          "Kiểm tra cả 2 chiều: mọi PTH của E thuộc F⁺ và mọi PTH của F thuộc E⁺",
+          "Chỉ cần kiểm tra mọi thuộc tính xuất hiện ở vế trái của E và F trùng nhau"
         ],
         answer: 2,
-        explain: "Chuẩn xác! Thiếu 1 chiều chỉ mới chứng minh được E⁺ ⊆ F⁺ (hoặc ngược lại); muốn chứng minh E⁺ = F⁺ bắt buộc kiểm đủ cả 2 chiều!"
+        explain: "Chuẩn xác! Thiếu 1 chiều chỉ mới chứng minh được E⁺ ⊆ F⁺ (hoặc ngược lại); muốn chứng minh E⁺ = F⁺ bắt buộc kiểm đủ cả 2 chiều: F phủ E VÀ E phủ F!"
       },
       {
         unit: "Mục 2 · Phân biệt F⁺ vs X⁺_F & Định lý Armstrong",
         question: "Khẳng định nào sau đây ĐÚNG về bao đóng F⁺, bao đóng X⁺_F và hệ tiên đề Armstrong (Slide 20, 23, 26 Chương 4)?",
         options: [
-          "F⁺ là tập các thuộc tính, còn X⁺_F là tập các phụ thuộc hàm",
-          "F⁺ là tập tất cả các PHỤ THUỘC HÀM suy diễn được từ F; X⁺_F là tập tất cả các THUỘC TÍNH xác định bởi X; và 3 tiên đề Armstrong có tính Đúng (sound) & Đầy đủ (complete)",
-          "3 tiên đề gốc của Armstrong chưa đầy đủ, bắt buộc phải bổ sung thêm 3 quy tắc mở rộng mới chứng minh được hết F⁺",
-          "Phụ thuộc hàm X → Y với Y ⊆ X gọi là phụ thuộc hàm không tầm thường"
+          "F⁺ là tập các thuộc tính, còn X⁺_F là tập các phụ thuộc hàm suy diễn được",
+          "3 tiên đề gốc Armstrong chưa đầy đủ nếu thiếu 3 quy tắc mở rộng đi kèm",
+          "Phụ thuộc hàm X → Y với Y ⊆ X được gọi là phụ thuộc hàm không tầm thường",
+          "F⁺ là tập các phụ thuộc hàm suy ra từ F, còn X⁺_F là tập các thuộc tính"
         ],
-        answer: 1,
-        explain: "Gọn đẹp không tì vết! Nhớ: 3 quy tắc mở rộng (Chiếu, Hợp, Tựa bắc cầu) chỉ để tính cho NHANH thôi, còn bản thân 3 tiên đề gốc Armstrong đã Đúng & Đầy đủ rồi!"
+        answer: 3,
+        explain: "Gọn đẹp không tì vết! F⁺ là tập mọi PTH suy dẫn được từ F; X⁺_F là tập mọi thuộc tính A sao cho X → A ∈ F⁺; 3 tiên đề gốc Armstrong đã Đúng (sound) & Đầy đủ (complete); và X → Y với Y ⊆ X là PTH tầm thường!"
       }
     ]
   },
@@ -1391,63 +1391,63 @@ GROUP BY MONTH(orderDate);</pre>
     minichecks: [
       {
         unit: "Mục 1 · Thuật toán tìm Phủ tối thiểu Fmin (Bước 2 — Rút gọn vế trái)",
-        question: "Trong Bước 2 tìm phủ tối thiểu Fmin, với phụ thuộc hàm XY → B (đã tách vế phải còn 1 chữ), làm sao kiểm tra xem thuộc tính Y ở vế trái có THỪA hay không?",
+        question: "Trong Bước 2 tìm phủ tối thiểu Fmin, với phụ thuộc hàm XY → B (vế phải 1 chữ), làm sao kiểm tra xem thuộc tính Y ở vế trái có THỪA hay không?",
         options: [
-          "Tính bao đóng Y⁺ theo tập hiện tại, nếu B ∈ Y⁺ thì bỏ Y",
-          "Tính bao đóng X⁺ theo tập hiện tại; nếu B ∈ X⁺ (tức một mình X đã đủ xác định B) thì Y thừa ⇒ thay XY → B bằng X → B",
-          "Chỉ cần xem Y có xuất hiện ở vế phải của mũi tên khác không là xóa ngay Y",
-          "Xóa luôn cả X lẫn Y"
+          "Tính bao đóng X⁺ theo tập hiện tại; nếu B ∈ X⁺ thì bỏ Y",
+          "Tính bao đóng Y⁺ theo tập hiện tại; nếu B ∈ Y⁺ thì bỏ Y",
+          "Tính bao đóng B⁺ theo tập hiện tại; nếu Y ∈ B⁺ thì bỏ Y",
+          "Kiểm tra xem Y có xuất hiện ở vế phải khác không rồi bỏ Y"
         ],
-        answer: 1,
-        explain: "Chuẩn từng milimet! Muốn bỏ thử chữ Y đi thì phải tính bao đóng của PHẦN CÒN LẠI (X⁺) xem có suy ra được B không; nếu có thì Y hoàn toàn thừa!"
+        answer: 0,
+        explain: "Chuẩn từng milimet! Muốn bỏ thử chữ Y đi thì phải tính bao đóng của PHẦN CÒN LẠI (X⁺) xem có suy ra được B không; nếu B ∈ X⁺ thì Y thừa ⇒ thay XY → B bằng X → B!"
       },
       {
         unit: "Mục 1 · Thứ tự bước & Tính không duy nhất của Fmin",
         question: "Nhận định nào sau đây ĐÚNG về phủ tối thiểu Fmin của một tập phụ thuộc hàm F?",
         options: [
-          "Mọi tập F luôn chỉ có DUY NHẤT một phủ tối thiểu Fmin",
-          "Có thể đổi Bước 3 (bỏ PTH thừa) làm trước Bước 2 (rút gọn vế trái) mà không ảnh hưởng kết quả",
-          "Phải giữ đúng thứ tự B1 (tách vế phải) → B2 (rút gọn vế trái) → B3 (bỏ PTH thừa); và một tập F có thể có NHIỀU phủ tối thiểu khác nhau (nhưng tất cả đều tương đương nhau)",
-          "Trong phủ tối thiểu Fmin, vế phải có thể chứa nhiều thuộc tính cùng lúc"
+          "Mọi tập phụ thuộc hàm F luôn chỉ tồn tại duy nhất một phủ tối thiểu Fmin",
+          "Có thể đảo Bước 3 (bỏ PTH thừa) trước Bước 2 (rút vế trái) mà không sai",
+          "Một tập F có thể có nhiều phủ tối thiểu khác nhau nhưng đều tương đương nhau",
+          "Trong phủ tối thiểu Fmin, mỗi phụ thuộc hàm được giữ nhiều thuộc tính ở vế phải"
         ],
         answer: 2,
-        explain: "Rất chắc lý thuyết! Nhớ kỹ 2 bẫy trắc nghiệm Slide 50: (1) Không đổi thứ tự B2–B3, và (2) Fmin KHÔNG nhất thiết duy nhất tùy thứ tự xóa ở Bước 3!"
+        explain: "Rất chắc lý thuyết! Nhớ kỹ 2 bẫy trắc nghiệm Slide 50: (1) Bắt buộc theo thứ tự B1 → B2 → B3 (cấm đảo B2–B3), và (2) Fmin KHÔNG nhất thiết duy nhất tùy thứ tự xóa ở Bước 3, nhưng mọi Fmin đều có cùng F⁺!"
       },
       {
         unit: "Mục 2 · Mẹo Chia 3 rổ — Xác định tập Nguồn (Bài tập 6 Slide 55)",
-        question: "Cho R(A, B, C, D, E, G) và F = {AB → C, C → D, D → B, BE → G, G → A} (Bài tập 6 Slide 55). Thuộc tính nào BẮT BUỘC có mặt trong mọi khóa của R?",
+        question: "Cho R(A, B, C, D, E, G) và F = {AB → C, C → D, D → B, BE → G, G → A} (Bài tập 6 Slide 55). Tập Nguồn (các thuộc tính BẮT BUỘC có trong mọi khóa của R) là:",
         options: [
-          "Chỉ có A và B",
-          "Chỉ có E (vì E không xuất hiện ở vế phải của bất kỳ phụ thuộc hàm nào)",
-          "Cả A, B và E",
-          "Không có thuộc tính nào bắt buộc"
+          "{ A, B }",
+          "{ E }",
+          "{ A, B, E }",
+          "{ G, E }"
         ],
         answer: 1,
-        explain: "Đỉnh lắm em! Vế phải của F chứa {C, D, B, G, A}, chỉ duy nhất chữ E không bao giờ ở vế phải → E là tập Nguồn, nên MỌI khóa của R đều phải chứa E! (Bấm sang Tab 2 chọn Bài tập 6 để kiểm tra: 3 khóa duy nhất là BE, CE, DE; EG⁺ = {A,E,G} nên EG KHÔNG phải khóa!)"
+        explain: "Đỉnh lắm em! Vế phải của F chứa {C, D, B, G, A}, chỉ duy nhất chữ E không bao giờ ở vế phải → E là tập Nguồn, nên MỌI khóa của R đều phải chứa E! (3 khóa duy nhất là BE, CE, DE; EG⁺ = {A,E,G} nên EG KHÔNG phải khóa!)"
       },
       {
         unit: "Mục 2 · Mẹo Chia 3 rổ — Trường hợp N⁺ = U (Khóa duy nhất)",
         question: "Cho lược đồ R(A, B, C, D, E) với F = { A → B, B → C, D → E }. Tập Nguồn N và tất cả các khóa dự tuyển của R là:",
         options: [
-          "N = {A, D}; vì (AD)⁺ = {A, B, C, D, E} = U nên R có KHÓA DUY NHẤT là AD",
-          "N = {A, B, D}; R có 2 khóa là AD và BD",
-          "N = {C, E}; khóa duy nhất là CE",
-          "R có khóa duy nhất là ABCDE"
+          "N = {A, B, D}; có 2 khóa dự tuyển là AD và BD",
+          "N = {C, E}; có khóa dự tuyển duy nhất là CE",
+          "N = {A, D}; có 2 khóa dự tuyển là AD và AE",
+          "N = {A, D}; có khóa dự tuyển duy nhất là AD"
         ],
-        answer: 0,
-        explain: "Nhẩm 5 giây ra ngay đáp án! Vế phải có {B, C, E} ⇒ không ở vế phải là {A, D} = tập Nguồn N. Tính ngay (AD)⁺ = A→B→C và D→E ⇒ ra trọn {A,B,C,D,E} = U ⇒ AD là khóa DUY NHẤT, không cần thử thêm tổ hợp nào nữa!"
+        answer: 3,
+        explain: "Nhẩm 5 giây ra ngay đáp án! Vế phải có {B, C, E} ⇒ không ở vế phải là {A, D} = tập Nguồn N. Tính ngay (AD)⁺ = A→B→C và D→E ⇒ ra trọn {A,B,C,D,E} = U ⇒ AD là khóa DUY NHẤT!"
       },
       {
         unit: "Mục 2 · Thuộc tính khóa vs Thuộc tính không khóa",
         question: "Giả sử lược đồ R(A, B, C, D) có 2 khóa dự tuyển là AB và AC, và người thiết kế chọn AB làm khóa chính. Khi đó thuộc tính C được gọi là gì?",
         options: [
-          "Thuộc tính không khóa (vì C không nằm trong khóa chính AB)",
-          "Thuộc tính khóa (Prime attribute — vì C có mặt trong ít nhất một khóa dự tuyển là AC)",
-          "Khóa ngoại của R",
-          "Thuộc tính cô lập"
+          "Thuộc tính khóa (Prime attribute)",
+          "Thuộc tính không khóa (Non-prime)",
+          "Thuộc tính khóa ngoại (Foreign key)",
+          "Thuộc tính cô lập (Isolated)"
         ],
-        answer: 1,
-        explain: "Cực kỳ quan trọng cho bài 2NF/3NF sau này đấy em! Thuộc tính khóa là thuộc tính xuất hiện trong BẤT KỲ khóa dự tuyển nào (không chỉ riêng khóa chính!). Ở đây thuộc tính khóa = {A, B, C}, không khóa chỉ còn {D}."
+        answer: 0,
+        explain: "Cực kỳ quan trọng cho bài 2NF/3NF sau này đấy em! Thuộc tính khóa là thuộc tính xuất hiện trong BẤT KỲ khóa dự tuyển nào (không chỉ riêng khóa chính!). Ở đây C ∈ khóa dự tuyển AC nên C LÀ thuộc tính khóa; chỉ D không khóa."
       }
     ]
   },
@@ -1540,12 +1540,12 @@ GROUP BY MONTH(orderDate);</pre>
     minichecks: [
       {
         unit: "Mục 1 · Nhận diện vi phạm 2NF (Phụ thuộc bộ phận)",
-        question: "Bảng DIEMTHI(<u>MaSV, MaMon</u>, TenMon, Diem) đã ở 1NF, có khóa duy nhất là (MaSV, MaMon) và có phụ thuộc hàm MaMon → TenMon. Bảng này bị vi phạm ngay từ dạng chuẩn nào?",
+        question: "Bảng DIEMTHI(<u>MaSV, MaMon</u>, TenMon, Diem) đã ở 1NF, có khóa duy nhất là (MaSV, MaMon) và có phụ thuộc hàm MaMon → TenMon. Dạng chuẩn CAO NHẤT mà bảng đạt được là:",
         options: [
-          "Vi phạm 2NF (vì thuộc tính không khóa TenMon phụ thuộc bộ phận vào 1 phần khóa là MaMon)",
-          "Đạt 2NF, chỉ vi phạm 3NF",
-          "Đạt 3NF, chỉ vi phạm BCNF",
-          "Đạt BCNF"
+          "Chỉ đạt 1NF (vi phạm 2NF)",
+          "Đạt 2NF (vi phạm 3NF)",
+          "Đạt 3NF (vi phạm BCNF)",
+          "Đạt chuẩn cao nhất BCNF"
         ],
         answer: 0,
         explain: "Chuẩn luôn! TenMon là thuộc tính không khóa mà lại chỉ phụ thuộc vào MaMon (tập con thực sự của khóa phức hợp (MaSV, MaMon)) ⇒ vi phạm 2NF ngay lập tức (cao nhất chỉ đạt 1NF)! Cách sửa: tách MON(<u>MaMon</u>, TenMon) ra bảng riêng."
@@ -1554,10 +1554,10 @@ GROUP BY MONTH(orderDate);</pre>
         unit: "Mục 1 · Nhận diện vi phạm 3NF (Phụ thuộc bắc cầu)",
         question: "Bảng NHANVIEN(<u>MaNV</u>, TenNV, MaPhong, TenPhong) có khóa duy nhất là MaNV, với F = { MaNV → TenNV, MaPhong ; MaPhong → TenPhong }. Dạng chuẩn CAO NHẤT mà bảng đạt được là:",
         options: [
-          "1NF (vi phạm 2NF)",
-          "2NF (đạt 2NF nhưng vi phạm 3NF do phụ thuộc bắc cầu MaNV → MaPhong → TenPhong)",
-          "3NF (không đạt BCNF)",
-          "BCNF"
+          "Chỉ đạt 1NF (vi phạm 2NF)",
+          "Đạt 2NF (vi phạm 3NF)",
+          "Đạt 3NF (vi phạm BCNF)",
+          "Đạt chuẩn cao nhất BCNF"
         ],
         answer: 1,
         explain: "Chính xác! Vì khóa duy nhất MaNV chỉ có 1 cột nên chắc chắn đạt 2NF; nhưng MaPhong → TenPhong có vế trái không phải siêu khóa và vế phải TenPhong là không khóa ⇒ vi phạm 3NF! Vậy cao nhất là 2NF."
@@ -1566,10 +1566,10 @@ GROUP BY MONTH(orderDate);</pre>
         unit: "Mục 1 · Phân biệt 3NF vs BCNF (Bài tập 13 Slide 88)",
         question: "Cho quan hệ LICHHOC(MaSV, MonHoc, MaGV, Diem) với F = { (MaSV, MonHoc) → MaGV, Diem ; MaGV → MonHoc } (Bài tập 13 Slide 88). Dạng chuẩn CAO NHẤT mà LICHHOC đạt được là gì?",
         options: [
-          "1NF (vi phạm 2NF)",
-          "2NF (vi phạm 3NF)",
-          "3NF (không đạt BCNF)",
-          "BCNF"
+          "Chỉ đạt 1NF (vi phạm 2NF)",
+          "Đạt 2NF (vi phạm 3NF)",
+          "Đạt 3NF (vi phạm BCNF)",
+          "Đạt chuẩn cao nhất BCNF"
         ],
         answer: 2,
         explain: "Xuất sắc! Các khóa dự tuyển là (MaSV, MonHoc) và (MaSV, MaGV) → Thuộc tính khóa là {MaSV, MonHoc, MaGV}. Xét MaGV → MonHoc: MaGV không phải siêu khóa (nên KHÔNG đạt BCNF), nhưng vế phải MonHoc LÀ thuộc tính khóa (nên vẫn ĐẠT 3NF)!"
@@ -1578,13 +1578,13 @@ GROUP BY MONTH(orderDate);</pre>
         unit: "Mục 2 · Mẹo 10 giây — Khóa chỉ có 1 thuộc tính",
         question: "Nếu một lược đồ quan hệ ở dạng chuẩn 1NF có TẤT CẢ các khóa dự tuyển đều chỉ gồm ĐÚNG 1 thuộc tính, ta kết luận chắc chắn điều gì?",
         options: [
-          "Lược đồ đó chắc chắn đạt BCNF",
-          "Lược đồ đó chắc chắn đạt ít nhất 2NF (vì khóa 1 cột không có tập con thực sự khác rỗng nên không thể có phụ thuộc bộ phận!)",
-          "Lược đồ đó chắc chắn đạt 3NF",
-          "Lược đồ đó không thể đạt 2NF"
+          "Lược đồ đó chắc chắn đạt ít nhất BCNF",
+          "Lược đồ đó chắc chắn đạt ít nhất 3NF",
+          "Lược đồ đó chắc chắn không thể đạt 2NF",
+          "Lược đồ đó chắc chắn đạt ít nhất 2NF"
         ],
-        answer: 1,
-        explain: "Mẹo cực nhanh trong phòng thi! Khóa chỉ có 1 cột thì làm gì có 'một phần khóa' để vi phạm 2NF — nên qua ngay 2NF, em chỉ cần kiểm tra 3NF và BCNF thôi!"
+        answer: 3,
+        explain: "Mẹo cực nhanh trong phòng thi! Khóa chỉ có 1 cột thì không có tập con thực sự khác rỗng nên không thể có phụ thuộc bộ phận → chắc chắn đạt ít nhất 2NF, em chỉ cần kiểm tra 3NF và BCNF thôi!"
       },
       {
         unit: "Mục 2 · Mẹo 10 giây — Quan hệ 2 thuộc tính",
@@ -1593,34 +1593,34 @@ GROUP BY MONTH(orderDate);</pre>
           "Chỉ chắc chắn đạt 1NF",
           "Chỉ chắc chắn đạt 2NF",
           "Chỉ chắc chắn đạt 3NF",
-          "Luôn đạt BCNF!"
+          "Luôn chắc chắn đạt BCNF"
         ],
         answer: 3,
         explain: "Đúng tuyệt đối! Với 2 cột A và B, mọi PTH không tầm thường chỉ có thể là A → B hoặc B → A; hễ cái nào có mặt thì vế trái của nó lập tức là khóa của R ⇒ vế trái luôn là siêu khóa ⇒ luôn đạt BCNF!"
       },
       {
         unit: "Mục 3 · Điều kiện Kết nối không mất thông tin (Lossless Join)",
-        question: "Khi tách lược đồ quan hệ R thành hai lược đồ con R1 và R2 (với R1 ∪ R2 = R), điều kiện nào đảm bảo phép tách là KẾT NỐI KHÔNG MẤT THÔNG TIN (không sinh ra bộ giả khi nối lại)?",
+        question: "Khi tách lược đồ quan hệ R thành hai lược đồ con R1 và R2 (với R1 ∪ R2 = R), điều kiện nào đảm bảo phép tách là KẾT NỐI KHÔNG MẤT THÔNG TIN?",
         options: [
-          "R1 ∩ R2 = ∅ (không có cột chung nào)",
-          "Chỉ cần R1 ∩ R2 ≠ ∅ (có ít nhất 1 cột chung bất kỳ là đủ)",
-          "(R1 ∩ R2) → R1 HOẶC (R1 ∩ R2) → R2 suy diễn được từ F⁺ (tức phần giao chung phải là siêu khóa của ít nhất một trong hai bảng con)",
-          "Cả R1 và R2 phải có cùng số lượng thuộc tính"
+          "R1 ∩ R2 = ∅ (hai lược đồ con hoàn toàn rời nhau)",
+          "Chỉ cần R1 ∩ R2 ≠ ∅ (có ít nhất một cột chung bất kỳ)",
+          "(R1 ∩ R2) → R1 hoặc (R1 ∩ R2) → R2 suy diễn được từ F⁺",
+          "R1 và R2 có cùng số thuộc tính và chung khóa ngoại"
         ],
         answer: 2,
-        explain: "Chuẩn Định lý Heath (Slide 59 & 69 Chương 4)! Ví dụ Slide 59 tách bừa theo cột chung Diadiem (không là khóa của bên nào) sẽ đẻ ra hàng loạt bộ giả sai sự thật khi nối lại!"
+        explain: "Chuẩn Định lý Heath (Slide 59 & 69 Chương 4)! Phần giao chung phải là siêu khóa của ít nhất một bảng con; nếu tách bừa theo cột chung không phải khóa (như Diadiem ở Slide 59) sẽ đẻ ra bộ giả!"
       },
       {
         unit: "Mục 3 · So sánh 3NF vs BCNF & Phi chuẩn hóa (Denormalization)",
         question: "Nhận định nào sau đây ĐÚNG khi so sánh tách về 3NF, tách về BCNF và Phi chuẩn hóa trong thực tế?",
         options: [
-          "Tách về BCNF luôn đảm bảo đồng thời cả Kết nối không mất thông tin và Bảo toàn phụ thuộc hàm",
-          "Tách về 3NF luôn đảm bảo cả Kết nối không mất thông tin VÀ Bảo toàn phụ thuộc hàm; tách về BCNF luôn không mất thông tin nhưng có thể mất bảo toàn PTH; còn Phi chuẩn hóa là chấp nhận dư thừa nhẹ để giảm JOIN và tăng tốc độ đọc",
-          "Mọi lược đồ đạt 3NF thì chắc chắn đạt BCNF",
-          "Phi chuẩn hóa giúp loại bỏ hoàn toàn các dị thường sửa, xóa, chèn"
+          "Tách về BCNF luôn bảo toàn cả thông tin nối lẫn mọi phụ thuộc hàm",
+          "Tách về 3NF luôn không mất thông tin và bảo toàn mọi phụ thuộc hàm",
+          "Mọi lược đồ đã đạt chuẩn 3NF thì hiển nhiên đạt luôn dạng chuẩn BCNF",
+          "Phi chuẩn hóa giúp loại bỏ hoàn toàn các dị thường sửa, xóa và chèn"
         ],
         answer: 1,
-        explain: "Ôn trọn ý kết thúc Chương 4 rồi em! Thuộc lòng 3 câu này là ăn chắc toàn bộ câu hỏi lý thuyết tổng kết chuẩn hóa trong đề thi UET."
+        explain: "Ôn trọn ý kết thúc Chương 4 rồi em! Tách về 3NF luôn đạt cả 2 tính chất; tách về BCNF luôn không mất thông tin nhưng có thể mất bảo toàn PTH; còn Phi chuẩn hóa là chấp nhận dư thừa có kiểm soát để giảm JOIN và tăng tốc độ đọc!"
       }
     ]
   }
