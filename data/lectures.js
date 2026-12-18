@@ -27,6 +27,15 @@ window.LECTURES_DATA = [
             <li><strong>Kiểu/tập giá trị hợp lệ của 1 cột</strong> → gọi là <strong>Miền giá trị (Domain)</strong>, ký hiệu <code class="inline-code">Dom(A)</code>. Ví dụ: <code class="inline-code">Dom(Diem) = 0..10</code>.</li>
             <li><strong>Khung rỗng gồm Tên bảng + Tên các cột</strong> → gọi là <strong>Lược đồ quan hệ (Schema)</strong>, viết là <code class="inline-code">NHANVIEN(MANV, TENNV, LUONG, PHG)</code>. Dữ liệu bên trong tại 1 thời điểm gọi là <strong>Thể hiện / Trạng thái quan hệ r(R)</strong>.</li>
           </ul>
+          <div class="table-wrap" style="margin:0.5rem 0 0;">
+            <table class="uet-table" style="font-size:0.86rem;">
+              <thead><tr><th><u>Masv</u> (Thuộc tính 1)</th><th>Ho (Thuộc tính 2)</th><th>Ten (Thuộc tính 3)</th><th>Diem (Miền: 0..10)</th></tr></thead>
+              <tbody>
+                <tr><td>T1</td><td>Trần</td><td>An</td><td>8.5 &nbsp;<em>← Đây là 1 Bộ (t1), có t1[Ten] = 'An'</em></td></tr>
+                <tr><td>T2</td><td>Lê</td><td>Bình</td><td>9.0 &nbsp;<em>← Bảng có 4 cột (bậc = 4), 2 dòng (thể hiện r)</em></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -36,7 +45,7 @@ window.LECTURES_DATA = [
           <li><strong>Thứ tự các dòng (bộ) KHÔNG quan trọng:</strong> Em xếp bạn An lên dòng 1 hay dòng 5 thì vẫn là lớp đó.</li>
           <li><strong>Thứ tự các giá trị TRONG MỘT BỘ LÀ QUAN TRỌNG:</strong> <code class="inline-code">&lt;Nam, 40000&gt;</code> khác hoàn toàn <code class="inline-code">&lt;40000, Nam&gt;</code> (lẫn cột Giới tính với cột Lương là sai!).</li>
           <li><strong>Mỗi ô chỉ chứa 1 giá trị nguyên tố (đơn) hoặc NULL:</strong> Không được nhét 1 danh sách/mảng như <code class="inline-code">["Cử nhân", "Thạc sĩ"]</code> vào chung 1 ô!</li>
-          <li><strong>KHÔNG có hai dòng nào trùng y hệt nhau:</strong> Vì quan hệ là một <em>tập hợp (set)</em> các bộ.</li>
+          <li><strong>KHÔNG có hai dòng nào trùng y hệt nhau:</strong> Vì quan hệ là một <em>tập hợp (set)</em> các bộ — ví dụ không được có 2 dòng cùng ghi hệt nhau <code class="inline-code">&lt;T1, Trần, An, 8.5&gt;</code> trong cùng bảng.</li>
         </ol>
       </div>
 
@@ -88,18 +97,18 @@ window.LECTURES_DATA = [
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ 3 Cạm bẫy kinh điển của UET về Khóa ngoại (FK)</div>
           <ol>
-            <li><strong>Khóa ngoại ĐƯỢC PHÉP nhận giá trị NULL</strong> (trừ khi nó đồng thời nằm trong Khóa chính!).</li>
-            <li>Một thuộc tính <strong>vừa có thể tham gia khóa chính, vừa là khóa ngoại</strong> (ví dụ <code class="inline-code">SV_DIEM(<u>Masv, Mamon</u>, Diem)</code>).</li>
-            <li>Khóa ngoại <strong>có thể tham chiếu đến chính khóa chính của CÙNG bảng đó</strong> (ví dụ <code class="inline-code">NHANVIEN.MA_NQL</code> trỏ tới <code class="inline-code">NHANVIEN.MANV</code>), và <strong>nhiều FK có thể trỏ tới cùng 1 PK</strong>. FK <strong>không bắt buộc cùng tên</strong> với PK nó tham chiếu, chỉ cần cùng miền giá trị!</li>
+            <li><strong>Khóa ngoại ĐƯỢC PHÉP nhận giá trị NULL</strong> (trừ khi nó đồng thời nằm trong Khóa chính!). <em>Ví dụ:</em> Giám đốc <code class="inline-code">('NV01', 'An', MA_NQL = NULL)</code> không có sếp trên nên khóa ngoại <code class="inline-code">MA_NQL</code> bằng <code class="inline-code">NULL</code> hoàn toàn hợp lệ!</li>
+            <li>Một thuộc tính <strong>vừa có thể tham gia khóa chính, vừa là khóa ngoại</strong> (<em>ví dụ:</em> <code class="inline-code">SV_DIEM(<u>Masv, Mamon</u>, Diem)</code> có cả <code class="inline-code">Masv</code> và <code class="inline-code">Mamon</code> vừa là PK vừa là FK).</li>
+            <li>Khóa ngoại <strong>có thể tham chiếu đến chính khóa chính của CÙNG bảng đó</strong> (<em>ví dụ:</em> <code class="inline-code">NHANVIEN.MA_NQL → NHANVIEN.MANV</code>), và <strong>nhiều FK có thể trỏ tới cùng 1 PK</strong> dù <strong>khác tên cột</strong> (<em>ví dụ:</em> <code class="inline-code">PHONGBAN.TRPHG</code> và <code class="inline-code">PHANCONG.MA_NVIEN</code> đều trỏ về <code class="inline-code">NHANVIEN.MANV</code>, chỉ cần cùng kiểu/miền giá trị!).</li>
           </ol>
         </div>
 
         <div class="callout callout-def">
           <div class="callout-title">📐 Ký hiệu hình thức hay gặp trong Trắc nghiệm (Slide 12–17, 23 Chương 3.1)</div>
           <ul style="margin:0.25rem 0 0;">
-            <li>Lược đồ có ràng buộc ký hiệu <code class="inline-code">R(Ω, F)</code> (<strong>Ω</strong>: tập thuộc tính, <strong>F</strong>: tập ràng buộc). Giá trị tại cột A của bộ t viết <code class="inline-code">t.A</code> hoặc <code class="inline-code">t[A]</code>.</li>
-            <li>Một trạng thái <code class="inline-code">r(R)</code> là <strong>tập con</strong> của tích Đề-các các miền giá trị: <code class="inline-code">r(R) ⊆ D<sub>1</sub> × D<sub>2</sub> × ... × D<sub>n</sub></code> (với <code class="inline-code">D<sub>i</sub> = Dom(A<sub>i</sub>)</code>). Các kiểu phức tạp <strong>set, list, array KHÔNG được chấp nhận</strong>.</li>
-            <li><strong>Khóa là đặc trưng của LƯỢC ĐỒ</strong> (xây dựng dựa trên ngữ nghĩa), <strong>KHÔNG</strong> phụ thuộc vào thể hiện dữ liệu tại một thời điểm!</li>
+            <li>Lược đồ có ràng buộc ký hiệu <code class="inline-code">R(Ω, F)</code>. <em>Ví dụ:</em> <code class="inline-code">Ω = {Masv, Ten, Diem}</code>, <code class="inline-code">F = {Masv là PK, 0 ≤ Diem ≤ 10}</code>; giá trị cột <code class="inline-code">Ten</code> của dòng <code class="inline-code">t1</code> viết <code class="inline-code">t1.Ten</code> hoặc <code class="inline-code">t1[Ten] = 'An'</code>.</li>
+            <li>Một trạng thái <code class="inline-code">r(R)</code> là <strong>tập con</strong> của tích Đề-các các miền giá trị: <code class="inline-code">r(R) ⊆ D<sub>1</sub> × D<sub>2</sub> × ... × D<sub>n</sub></code>. <em>Ví dụ:</em> nếu <code class="inline-code">Dom(GT) = {Nam, Nu}</code>, <code class="inline-code">Dom(Lop) = {K68, K69}</code> thì 1 bảng chỉ chứa vài cặp hợp lệ như <code class="inline-code">{(Nam, K68), (Nu, K69)}</code> chứ không phải mọi tổ hợp, và không chấp nhận kiểu <strong>set, list, array</strong>.</li>
+            <li><strong>Khóa là đặc trưng của LƯỢC ĐỒ</strong> (theo ngữ nghĩa), <strong>KHÔNG</strong> phụ thuộc 1 thể hiện cụ thể! <em>Ví dụ:</em> lớp hiện có 2 bạn tên An và Bình (không trùng tên), nhưng <code class="inline-code">Ten</code> vẫn <strong>KHÔNG</strong> phải khóa vì mai tuyển thêm 1 bạn tên An nữa là trùng ngay!</li>
           </ul>
         </div>
       </div>
@@ -197,36 +206,38 @@ window.LECTURES_DATA = [
 
         <div class="step-box">
           <span class="step-num">Bước 1</span> <strong>Thực thể mạnh (hình chữ nhật đơn):</strong><br/>
-          Mỗi thực thể mạnh → <strong>1 bảng</strong> cùng tên, mang theo các thuộc tính đơn. (Thuộc tính phức hợp như <code class="inline-code">Hoten(Ho, Dem, Ten)</code> thì tách thành các cột đơn <code class="inline-code">Ho, Dem, Ten</code>; <strong>chưa lấy</strong> thuộc tính đa trị!).
+          Mỗi thực thể mạnh → <strong>1 bảng</strong> cùng tên, mang theo các thuộc tính đơn. Thuộc tính phức hợp tách thành cột đơn; <strong>chưa lấy</strong> thuộc tính đa trị.<br/>
+          <em>Ví dụ:</em> Thực thể <code class="inline-code">NHANVIEN</code> có khóa <code class="inline-code">MANV</code> và thuộc tính phức hợp <code class="inline-code">Hoten(Ho, Dem, Ten)</code> → <code class="inline-code">NHANVIEN(<span class="pk">MANV</span>, Ho, Dem, Ten, Luong)</code>.
         </div>
         <div class="step-box">
           <span class="step-num">Bước 2</span> <strong>Thực thể yếu (hình chữ nhật nét đôi, ví dụ THANNHAN):</strong><br/>
           Tạo <strong>1 bảng</strong> cùng tên → mượn thêm <strong>khóa chính của thực thể mạnh xác định nó</strong> → Khóa chính của bảng yếu = <strong>(Khóa cha + Khóa cục bộ)</strong>.<br/>
-          Ví dụ: <code class="inline-code">THANNHAN(<span class="pk">MANV, TENTN</span>, GT, NS, QUANHE)</code>.
+          <em>Ví dụ:</em> <code class="inline-code">THANNHAN(<span class="pk">MANV, TENTN</span>, GT, NS, QUANHE)</code>.
         </div>
         <div class="step-box">
           <span class="step-num">Bước 3</span> <strong>Mối liên kết (hình thoi):</strong>
           <ul>
-            <li><strong>Liên kết 1 : 1</strong> → KHÔNG tạo bảng mới. Đem khóa chính của bảng này bỏ sang bảng kia làm khóa ngoại (ưu tiên bỏ sang bên tham gia toàn bộ <code class="inline-code">(1,1)</code> để ít bị NULL!). Đem luôn thuộc tính của liên kết sang đó. (Nếu cả 2 bên đều toàn bộ có thể gộp thành 1 bảng).</li>
-            <li><strong>Liên kết 1 : N</strong> → KHÔNG tạo bảng mới. Nhớ câu thần chú của cô: <strong>"Bỏ khóa bên 1 sang bên Nhiều (N)"</strong>! Ví dụ 1 Phòng ban có N Nhân viên → nhét <code class="inline-code">MAPHG</code> sang bảng <code class="inline-code">NHANVIEN</code>.</li>
-            <li><strong>Liên kết N : M</strong> → <strong>BẮT BUỘC tạo 1 bảng mới!</strong> Khóa chính là <strong>cặp khóa chính của 2 bảng</strong> cộng thêm thuộc tính riêng của liên kết (nếu có). Ví dụ: <code class="inline-code">PHANCONG(<span class="pk">MANV, MADA</span>, THOIGIAN)</code>.</li>
+            <li><strong>Liên kết 1 : 1</strong> → KHÔNG tạo bảng mới. Đem khóa chính của bảng này bỏ sang bảng kia làm khóa ngoại (ưu tiên bỏ sang bên tham gia toàn bộ <code class="inline-code">(1,1)</code> để ít bị NULL!) + thuộc tính liên kết.<br/>
+            <em>Ví dụ:</em> <code class="inline-code">NHANVIEN</code> làm trưởng phòng <code class="inline-code">PHONGBAN</code> (mỗi phòng <strong>bắt buộc</strong> có 1 trưởng phòng, còn không phải NV nào cũng làm trưởng phòng) → bỏ <code class="inline-code">TRPHG</code> và <code class="inline-code">NGAYNHANCHUC</code> sang <code class="inline-code">PHONGBAN(<span class="pk">MAPHG</span>, TENPHG, <span class="fk">TRPHG</span>, NGAYNHANCHUC)</code>!</li>
+            <li><strong>Liên kết 1 : N</strong> → KHÔNG tạo bảng mới. Nhớ câu thần chú của cô: <strong>"Bỏ khóa bên 1 sang bên Nhiều (N)"</strong>! <em>Ví dụ:</em> 1 Phòng ban có N Nhân viên → nhét <code class="inline-code">MAPHG</code> sang bảng <code class="inline-code">NHANVIEN(<span class="pk">MANV</span>, TENNV, <span class="fk">MAPHG</span>)</code>.</li>
+            <li><strong>Liên kết N : M</strong> → <strong>BẮT BUỘC tạo 1 bảng mới!</strong> Khóa chính là <strong>cặp khóa chính của 2 bảng</strong> + thuộc tính riêng của liên kết. <em>Ví dụ:</em> <code class="inline-code">PHANCONG(<span class="pk">MANV, MADA</span>, THOIGIAN)</code>.</li>
           </ul>
         </div>
         <div class="step-box">
           <span class="step-num">Bước 4</span> <strong>Thuộc tính đa trị (hình bầu dục nét đôi, ví dụ BANGCAP, DIADIEM):</strong><br/>
-          <strong>BẮT BUỘC tạo 1 bảng mới!</strong> Gồm (Khóa chính bảng gốc + Thuộc tính đa trị), và cả hai hợp lại thành Khóa chính.<br/>
-          Ví dụ: <code class="inline-code">BANGCAP(<span class="pk">MANV, BANGCAP</span>)</code>.
+          <strong>BẮT BUỘC tạo 1 bảng mới!</strong> Gồm (Khóa chính bảng gốc + Thuộc tính đa trị), cả hai hợp lại thành Khóa chính.<br/>
+          <em>Ví dụ:</em> <code class="inline-code">BANGCAP(<span class="pk">MANV, BANGCAP</span>)</code> (1 NV có 2 bằng thì lưu 2 dòng: <code class="inline-code">(NV1, 'Cử nhân')</code>, <code class="inline-code">(NV1, 'Thạc sĩ')</code>).
         </div>
         <div class="step-box">
           <span class="step-num">Bước 5</span> <strong>Liên kết đa ngôi (từ 3 thực thể trở lên nối vào 1 hình thoi):</strong><br/>
           <strong>Tạo 1 bảng mới!</strong> Gồm khóa chính của TẤT CẢ các thực thể tham gia + thuộc tính liên kết.<br/>
-          Ví dụ: <code class="inline-code">CUNGCAP(<span class="pk">MANCC, MATB, MADA</span>, SOLUONG)</code>.
+          <em>Ví dụ:</em> <code class="inline-code">CUNGCAP(<span class="pk">MANCC, MATB, MADA</span>, SOLUONG)</code>.
         </div>
 
         <div class="callout callout-tip">
           <div class="callout-title">⚡ Công thức nhẩm nhanh số quan hệ trong trắc nghiệm UET</div>
           <p style="margin:0;"><strong>Tổng số quan hệ = (Số thực thể mạnh + Số thực thể yếu) + (Số liên kết N:M) + (Số thuộc tính đa trị) + (Số liên kết đa ngôi)</strong>.<br/>
-          Chú ý: Liên kết <strong>1:1</strong> và <strong>1:N</strong> KHÔNG làm tăng số lượng bảng!</p>
+          <em>Ví dụ (câu 12đ UET):</em> 5 thực thể mạnh + 2 liên kết 1:N (0 bảng mới) + 2 liên kết M:N (+2 bảng) = <strong>5 + 0 + 2 = 7 quan hệ</strong>!</p>
         </div>
       </div>
 
@@ -453,13 +464,14 @@ window.LECTURES_DATA = [
           </li>
           <li style="margin-top:0.75rem;"><strong>Phép Chiếu π (Projection) — CẮT DỌC (chọn cột):</strong><br/>
             Ký hiệu: <code class="inline-code">π<sub>cột1, cột2</sub>(R)</code>. Chỉ lấy những <strong>cột</strong> liệt kê, và <strong>TỰ ĐỘNG LOẠI BỎ CÁC DÒNG TRÙNG LẶP</strong>!<br/>
-            Ví dụ: Lấy họ tên nhân viên phòng 4:<br/>
+            <em>Ví dụ:</em> Bảng <code class="inline-code">NHANVIEN</code> có 3 dòng với cột <code class="inline-code">PHG</code> lần lượt là <code class="inline-code">{4, 4, 5}</code> → <code class="inline-code">π<sub>PHG</sub>(NHANVIEN)</code> chỉ còn đúng <strong>2 dòng</strong> <code class="inline-code">{4, 5}</code> (tự xóa bớt số 4 trùng!).<br/>
             <div class="ra-box">π<sub>HONV, TENNV</sub>(σ<sub>PHG=4</sub>(NHANVIEN))</div>
             <em>Mẹo nhớ:</em> Chữ <strong>π</strong> (pi) giống 2 cái cột đứng song song → nhớ ngay đến <strong>cắt cột</strong>!
           </li>
           <li style="margin-top:0.75rem;"><strong>Phép Đổi tên ρ (Rho) &amp; Phép gán ←:</strong><br/>
-            Khi làm bài tự luận dài, cô khuyên các em <strong>hãy tách từng bước B1, B2, B3 bằng mũi tên gán ←</strong> thay vì viết lồng 6 dấu ngoặc dễ sai sót!<br/>
-            <div class="ra-box">NV_P4 ← σ<sub>PHG=4</sub>(NHANVIEN)<br/>KQ ← ρ<sub>(HO, TEN)</sub>(π<sub>HONV, TENNV</sub>(NV_P4))</div>
+            Có 3 dạng đổi tên: đổi tên bảng <code class="inline-code">ρ<sub>NV4</sub>(R)</code> · đổi tên cột <code class="inline-code">ρ<sub>(HO, TEN)</sub>(R)</code> · đổi cả hai <code class="inline-code">ρ<sub>KQ(HO, TEN)</sub>(R)</code>.<br/>
+            <em>Ví dụ tách bước khi làm bài thi:</em>
+            <div class="ra-box">NV_P4 ← σ<sub>PHG=4</sub>(NHANVIEN)<br/>KQ ← ρ<sub>DS(HO, TEN)</sub>(π<sub>HONV, TENNV</sub>(NV_P4))</div>
           </li>
         </ul>
       </div>
@@ -471,6 +483,14 @@ window.LECTURES_DATA = [
           <li>Có <strong>cùng bậc</strong> (cùng số lượng cột).</li>
           <li>Từng cặp cột tương ứng có <strong>cùng miền giá trị</strong> (<code class="inline-code">Dom(A<sub>i</sub>) = Dom(B<sub>i</sub>)</code>). Tên cột không bắt buộc giống nhau — kết quả sẽ lấy tên cột của bảng đầu tiên (R).</li>
         </ol>
+
+        <div class="step-box">
+          <strong>🔎 Ví dụ 2 bảng mini nhìn phát hiểu ngay ∪, ∩, − (và vì sao − không giao hoán!):</strong><br/>
+          Cho <code class="inline-code">R(Ma, Ten) = { (1, An), (2, Bình) }</code> và <code class="inline-code">S(ID, HoTen) = { (2, Bình), (3, Chi) }</code> (khả hợp vì cùng 2 cột: số &amp; chuỗi, dù tên cột khác nhau!):<br/>
+          • <strong>Hợp <code class="inline-code">R ∪ S</code>:</strong> <code class="inline-code">{ (1, An), (2, Bình), (3, Chi) }</code> (tự gộp dòng <code class="inline-code">(2, Bình)</code> trùng, cột lấy tên <code class="inline-code">Ma, Ten</code> của bảng đầu R).<br/>
+          • <strong>Giao <code class="inline-code">R ∩ S</code>:</strong> <code class="inline-code">{ (2, Bình) }</code> (phần xuất hiện ở cả hai bảng).<br/>
+          • <strong>Trừ <code class="inline-code">R − S</code>:</strong> <code class="inline-code">{ (1, An) }</code>, khác hẳn <strong><code class="inline-code">S − R</code></strong> = <code class="inline-code">{ (3, Chi) }</code> ⇒ chứng tỏ phép trừ <strong>KHÔNG giao hoán</strong>!
+        </div>
 
         <div class="callout callout-tip">
           <div class="callout-title">🎯 Mẫu bài thi tự luận ăn điểm tuyệt đối với Phép Trừ (−) và Giao (∩)</div>
@@ -488,15 +508,14 @@ window.LECTURES_DATA = [
       <div class="lesson-section">
         <h3>4. 3 Thao tác cập nhật, Tính chất đại số &amp; Tập đầy đủ (Hay ra Trắc nghiệm!)</h3>
         <ul>
-          <li><strong><code class="inline-code">INSERT(R; t)</code>:</strong> Có thể vi phạm <strong>cả 4 ràng buộc</strong> (Miền, Khóa, Toàn vẹn thực thể, Tham chiếu) → xử lý: <strong>Loại bỏ</strong>.</li>
-          <li><strong><code class="inline-code">DELETE(R; f)</code>:</strong> <strong>Chỉ có thể vi phạm Ràng buộc tham chiếu</strong> (khi xóa bộ đang bị bảng con trỏ tới) → 3 cách xử lý: (1) Loại bỏ phép xóa, (2) Xóa lan truyền (<code class="inline-code">CASCADE</code>), (3) Đặt FK về <code class="inline-code">NULL</code>.</li>
-          <li><strong><code class="inline-code">MODIFY(R; f; &lt;a<sub>i</sub>=v<sub>i</sub>&gt;)</code>:</strong> Sửa cột thường → vi phạm Miền; sửa <strong>Khóa chính</strong> (= <code class="inline-code">{xóa, chèn}</code>) → Miền, Khóa, Thực thể, Tham chiếu; sửa <strong>FK</strong> → Tham chiếu.</li>
+          <li><strong><code class="inline-code">INSERT(R; t)</code>:</strong> Có thể vi phạm <strong>cả 4 ràng buộc</strong> → xử lý: <strong>Loại bỏ</strong>. <em>Ví dụ:</em> chèn <code class="inline-code">('T1', 'An')</code> trùng PK đã có (vi phạm Khóa), hoặc chèn <code class="inline-code">(NULL, 'An')</code> (vi phạm Thực thể), hoặc chèn <code class="inline-code">Mamon = 'Int9999'</code> chưa có ở bảng cha (vi phạm Tham chiếu).</li>
+          <li><strong><code class="inline-code">DELETE(R; f)</code>:</strong> <strong>Chỉ có thể vi phạm Ràng buộc tham chiếu</strong> → 3 cách xử lý: (1) Loại bỏ phép xóa, (2) Xóa lan truyền (<code class="inline-code">CASCADE</code>), (3) Đặt FK về <code class="inline-code">NULL</code>. <em>Ví dụ:</em> xóa sinh viên <code class="inline-code">'T1'</code> ở bảng <code class="inline-code">SINHVIEN</code> trong khi bảng <code class="inline-code">SV_DIEM</code> vẫn còn điểm của <code class="inline-code">'T1'</code>!</li>
+          <li><strong><code class="inline-code">MODIFY(R; f; &lt;a<sub>i</sub>=v<sub>i</sub>&gt;)</code>:</strong> Sửa cột thường → vi phạm Miền (vd sửa <code class="inline-code">Diem = 15</code>); sửa <strong>Khóa chính</strong> (= <code class="inline-code">{xóa, chèn}</code>) → đụng cả 4 ràng buộc (vd đổi <code class="inline-code">Masv</code> từ <code class="inline-code">'T1'</code> sang <code class="inline-code">'T9'</code> khi <code class="inline-code">SV_DIEM</code> đang trỏ <code class="inline-code">'T1'</code>); sửa <strong>FK</strong> → Tham chiếu.</li>
           <li><strong>Tính chất cần thuộc (Slide 26, 31, 36, 42):</strong>
-            <code class="inline-code">∪, ∩</code> có tính giao hoán &amp; kết hợp; <code class="inline-code">−</code> <strong>không</strong> giao hoán ·
-            <code class="inline-code">π<sub>X</sub>(π<sub>Y</sub>(R)) = π<sub>X</sub>(R)</code> khi <code class="inline-code">X ⊆ Y</code> (phép chiếu <strong>không</strong> giao hoán!) ·
-            Đổi tên có 3 dạng: <code class="inline-code">ρ<sub>S</sub>(R)</code> (đổi bảng), <code class="inline-code">ρ<sub>(X,C,D)</sub>(R)</code> (đổi cột), <code class="inline-code">ρ<sub>S(X,C,D)</sub>(R)</code> (đổi cả hai).
+            <code class="inline-code">∪, ∩</code> giao hoán &amp; kết hợp; <code class="inline-code">−</code> <strong>không</strong> giao hoán ·
+            <code class="inline-code">π<sub>X</sub>(π<sub>Y</sub>(R)) = π<sub>X</sub>(R)</code> khi <code class="inline-code">X ⊆ Y</code> (phép chiếu <strong>không</strong> giao hoán! <em>Ví dụ:</em> <code class="inline-code">π<sub>Ten</sub>(π<sub>Ho,Ten</sub>(NV)) = π<sub>Ten</sub>(NV)</code> hợp lệ, nhưng đảo thành <code class="inline-code">π<sub>Ho,Ten</sub>(π<sub>Ten</sub>(NV))</code> sẽ LỖI vì mất cột <code class="inline-code">Ho</code> rồi!).
           </li>
-          <li><strong>Tập đầy đủ các phép toán ĐSQH (Slide 68):</strong> <code class="inline-code">{σ, π, ×, −, ∪}</code> (ví dụ <code class="inline-code">R ∩ S = R ∪ S − ((R − S) ∪ (S − R))</code> và <code class="inline-code">R ⋈<sub>c</sub> S = σ<sub>c</sub>(R × S)</code>).</li>
+          <li><strong>Tập đầy đủ các phép toán ĐSQH (Slide 68):</strong> <code class="inline-code">{σ, π, ×, −, ∪}</code>. <em>Ví dụ cách dựng phép khác từ 5 phép này:</em> <code class="inline-code">R ∩ S = R − (R − S)</code> (hoặc <code class="inline-code">R ∪ S − ((R − S) ∪ (S − R))</code>), và <code class="inline-code">R ⋈<sub>c</sub> S = σ<sub>c</sub>(R × S)</code>.</li>
         </ul>
       </div>
     `,
@@ -590,14 +609,53 @@ window.LECTURES_DATA = [
           <div class="callout-title">💡 Hình dung như ghép cặp khiêu vũ</div>
           <ul>
             <li><strong>Tích Đề-các <code class="inline-code">R × S</code>:</strong> Ghép BỪA tất cả mọi dòng của R với mọi dòng của S. Nếu R có 3 dòng, S có 2 dòng → ra <code class="inline-code">3 × 2 = 6</code> dòng.</li>
-            <li><strong>Phép Nối Theta <code class="inline-code">R ⋈<sub>f</sub> S</code>:</strong> Chính là <strong>Tích Đề-các + Phép Chọn</strong> (<code class="inline-code">σ<sub>f</sub>(R × S)</code>)! Chỉ ghép những cặp dòng thỏa điều kiện nối <code class="inline-code">f</code>. Các dòng có thuộc tính nối là <code class="inline-code">NULL</code> sẽ <strong>không xuất hiện</strong>.</li>
-            <li><strong>Nối bằng (Equi-join):</strong> Là nối Theta mà điều kiện chỉ dùng dấu <code class="inline-code">=</code>. Kết quả vẫn giữ CẢ 2 cột nối (ví dụ cả <code class="inline-code">SINHVIEN.Masv</code> và <code class="inline-code">SV_DIEM.Masv</code>).</li>
+            <li><strong>Phép Nối Theta <code class="inline-code">R ⋈<sub>f</sub> S</code>:</strong> Chính là <strong>Tích Đề-các + Phép Chọn</strong> (<code class="inline-code">σ<sub>f</sub>(R × S)</code>)! Chỉ ghép những cặp dòng thỏa điều kiện nối <code class="inline-code">f</code> (dùng <code class="inline-code">=, &lt;, &gt;, ≤, ≥, ≠</code>). Các dòng có thuộc tính nối là <code class="inline-code">NULL</code> sẽ <strong>không xuất hiện</strong>.</li>
+            <li><strong>Nối bằng (Equi-join):</strong> Là nối Theta mà điều kiện chỉ dùng dấu <code class="inline-code">=</code>. Kết quả vẫn giữ <strong>CẢ 2 cột nối</strong> (ví dụ cả <code class="inline-code">SV.Masv</code> và <code class="inline-code">DIEM.Masv</code>).</li>
             <li><strong>Nối tự nhiên (Natural join — ký hiệu <code class="inline-code">R * S</code> hoặc <code class="inline-code">R ⋈ S</code>):</strong> Là nối bằng trên các cột <strong>cùng tên</strong>, sau đó <strong>gạch bỏ bớt 1 cột trùng lặp</strong> cho gọn!</li>
           </ul>
         </div>
+
+        <div class="step-box">
+          <strong>🔎 Nhìn tận mắt cả 4 phép toán trên cùng 2 bảng mini (3 dòng × 2 dòng):</strong><br/>
+          Cho <code class="inline-code">SV(Masv, Ten) = { (T1, An), (T2, Bình), (T3, Chi) }</code> và <code class="inline-code">DIEM(Masv, Mon, Diem) = { (T1, CSDL, 9), (T2, TRR, 7) }</code> (Chi chưa có điểm):
+          <div class="table-wrap" style="margin:0.45rem 0;">
+            <table class="uet-table" style="font-size:0.85rem;">
+              <thead>
+                <tr><th>Phép toán</th><th>Số dòng · Số cột</th><th>Kết quả thực tế thu được</th><th>Điểm khác biệt cần nhớ</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Tích Đề-các</strong><br/><code class="inline-code">SV × DIEM</code></td>
+                  <td>3×2 = <strong>6 dòng</strong><br/>2+3 = <strong>5 cột</strong></td>
+                  <td>(T1, An, T1, CSDL, 9) · (T1, An, T2, TRR, 7)<br/>(T2, Bình, T1, CSDL, 9) · (T2, Bình, T2, TRR, 7)<br/>(T3, Chi, T1, CSDL, 9) · (T3, Chi, T2, TRR, 7)</td>
+                  <td>Ghép bừa hết (An dính luôn cả điểm của Bình!).</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Nối Theta</strong><br/><code class="inline-code">SV ⋈<sub>SV.Masv=DIEM.Masv ∧ Diem≥8</sub> DIEM</code></td>
+                  <td><strong>1 dòng</strong><br/><strong>5 cột</strong></td>
+                  <td>(T1, An, T1, CSDL, 9)</td>
+                  <td>Điều kiện tổng quát (có <code class="inline-code">≥</code>); Bình (7đ) và Chi (không khớp) đều bị loại.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Nối bằng (Equi-join)</strong><br/><code class="inline-code">SV ⋈<sub>SV.Masv=DIEM.Masv</sub> DIEM</code></td>
+                  <td><strong>2 dòng</strong><br/><strong>5 cột</strong></td>
+                  <td>(<strong>T1</strong>, An, <strong>T1</strong>, CSDL, 9)<br/>(<strong>T2</strong>, Bình, <strong>T2</strong>, TRR, 7)</td>
+                  <td>Chỉ dùng dấu <code class="inline-code">=</code>; <strong>vẫn giữ lặp CẢ 2 cột</strong> <code class="inline-code">SV.Masv</code> và <code class="inline-code">DIEM.Masv</code>!</td>
+                </tr>
+                <tr style="background:#ECFDF5;">
+                  <td><strong>4. Nối tự nhiên (*)</strong><br/><code class="inline-code">SV * DIEM</code></td>
+                  <td><strong>2 dòng</strong><br/>5−1 = <strong>4 cột</strong></td>
+                  <td>(<strong>T1</strong>, An, CSDL, 9)<br/>(<strong>T2</strong>, Bình, TRR, 7)</td>
+                  <td>Tự ghép theo cột cùng tên <code class="inline-code">Masv</code> rồi <strong>gạch bỏ bớt 1 cột <code class="inline-code">Masv</code> thừa</strong>!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Cẩn thận khi dùng Nối tự nhiên (*)</div>
-          <p style="margin:0;">Nếu 2 bảng có cột khóa ngoại <strong>khác tên</strong> (ví dụ <code class="inline-code">NHANVIEN.PHG</code> và <code class="inline-code">PHONGBAN.MAPHG</code>) thì KHÔNG được viết <code class="inline-code">NHANVIEN * PHONGBAN</code> luôn! Em phải dùng nối có điều kiện <code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code> hoặc đổi tên <code class="inline-code">PHG</code> thành <code class="inline-code">MAPHG</code> trước rồi mới <code class="inline-code">*</code>.</p>
+          <p style="margin:0;">Nếu 2 bảng có cột khóa ngoại <strong>khác tên</strong> — <em>ví dụ:</em> <code class="inline-code">NHANVIEN(MANV, PHG)</code> và <code class="inline-code">PHONGBAN(MAPHG, TENPHG)</code> không có cột nào trùng tên — thì viết thẳng <code class="inline-code">NHANVIEN * PHONGBAN</code> sẽ biến thành <strong>Tích Đề-các</strong> (ghép bừa mọi NV với mọi phòng)! Phải viết <code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code> hoặc đổi tên <code class="inline-code">PHG</code> thành <code class="inline-code">MAPHG</code> trước rồi mới <code class="inline-code">*</code>.</p>
         </div>
       </div>
 
@@ -652,6 +710,13 @@ window.LECTURES_DATA = [
         T1 = π<sub>Y</sub>(R) &nbsp; (Tất cả ứng viên)<br/>
         T2 = π<sub>Y</sub>((S × T1) − R) &nbsp; (Những ứng viên bị THIẾU ít nhất 1 phần tử của S)<br/>
         T = T1 − T2 &nbsp; (Lấy tất cả trừ đi những người bị thiếu!)</div>
+        <div class="step-box" style="margin-top:0.5rem;">
+          <strong>🔎 Thử lắp số vào công thức 3 dòng trên:</strong> Cho <code class="inline-code">R = {(NV1,DA1), (NV1,DA2), (NV2,DA1)}</code> và <code class="inline-code">S = {DA1, DA2}</code>:<br/>
+          • <code class="inline-code">T1 = π<sub>Manv</sub>(R) = { NV1, NV2 }</code>.<br/>
+          • <code class="inline-code">S × T1</code> tạo đủ 4 cặp chuẩn: <code class="inline-code">(NV1,DA1), (NV1,DA2), (NV2,DA1), (NV2,DA2)</code>.<br/>
+          • Trừ đi <code class="inline-code">R</code> còn đúng cặp bị thiếu <code class="inline-code">(NV2, DA2)</code> ⇒ <code class="inline-code">T2 = { NV2 }</code>.<br/>
+          • Cuối cùng <code class="inline-code">T = T1 − T2 = { NV1, NV2 } − { NV2 } = <strong>{ NV1 }</strong></code>!
+        </div>
       </div>
     `,
     minichecks: [
@@ -734,6 +799,12 @@ window.LECTURES_DATA = [
           <li><strong>Bên trái chữ ℱ (G1, G2...):</strong> Cột dùng để chia nhóm (tương ứng <code class="inline-code">GROUP BY</code> trong SQL). Nếu <strong>bỏ trống bên trái</strong> → tính chung cho cả bảng!</li>
           <li><strong>Bên phải chữ ℱ:</strong> Các hàm thống kê cần tính (nhớ dùng <code class="inline-code">ρ</code> đặt tên cho cột kết quả để bước sau còn so sánh được!).</li>
         </ul>
+        <div class="step-box">
+          <strong>🔎 Ví dụ số liệu 3 dòng nhìn rõ ℱ toàn bảng vs ℱ có gom nhóm:</strong><br/>
+          Cho <code class="inline-code">NHANVIEN = { (NV1, P1, 10), (NV2, P1, 20), (NV3, P2, 15) }</code>:<br/>
+          • <strong>Không ghi bên trái (toàn bảng):</strong> <code class="inline-code">ℱ<sub>COUNT(MANV), SUM(LUONG), AVG(LUONG), MIN(LUONG), MAX(LUONG)</sub>(NHANVIEN)</code> → ra đúng <strong>1 dòng</strong>: <code class="inline-code">(3, 45, 15, 10, 20)</code>.<br/>
+          • <strong>Ghi <code class="inline-code">MAPHG</code> bên trái (gom nhóm theo phòng):</strong> <code class="inline-code"><sub>MAPHG</sub>ℱ<sub>COUNT(MANV), AVG(LUONG)</sub>(NHANVIEN)</code> → ra <strong>2 dòng</strong>: <code class="inline-code">(P1, 2, 15)</code> và <code class="inline-code">(P2, 1, 15)</code>!
+        </div>
         <div class="step-box">
           <strong>Ví dụ kinh điển (Slide 90 — rất hay thi):</strong> Đưa ra tên các phòng ban có <strong>lương trung bình cao hơn lương trung bình toàn công ty</strong>.<br/>
           <span class="step-num">B1</span> Lương TB toàn công ty (bên trái ℱ để trống):<br/>
@@ -847,29 +918,29 @@ window.LECTURES_DATA = [
               <tr>
                 <td><strong>Số nguyên chính xác</strong></td>
                 <td><code class="inline-code">BOOL</code> (= <code class="inline-code">TINYINT(1)</code>, 1B), <code class="inline-code">TINYINT</code> (1B), <code class="inline-code">SMALLINT</code> (2B), <code class="inline-code">MEDIUMINT</code> (3B), <code class="inline-code">INT</code> (4B), <code class="inline-code">BIGINT</code> (8B).</td>
-                <td>Trong <code class="inline-code">BOOL</code>: <strong>0 là false, mọi số khác 0 là true</strong>. Có phân biệt <code class="inline-code">SIGNED</code> và <code class="inline-code">UNSIGNED</code>.</td>
+                <td>Trong <code class="inline-code">BOOL</code>: <strong>0 là false, mọi số khác 0 là true</strong> (vd: cột <code class="inline-code">isActive BOOL</code> gán <code class="inline-code">5</code> vẫn là <code class="inline-code">true</code>, <code class="inline-code">0</code> là <code class="inline-code">false</code>). Có <code class="inline-code">SIGNED</code> / <code class="inline-code">UNSIGNED</code> (vd: tuổi dùng <code class="inline-code">TINYINT UNSIGNED</code> 0..255 gọn hơn <code class="inline-code">INT</code> 4B).</td>
               </tr>
               <tr>
                 <td><strong>Số thực / Tiền tệ</strong></td>
                 <td><code class="inline-code">FLOAT</code> (4B, ~7 số), <code class="inline-code">DOUBLE</code> (8B, ~15 số), <code class="inline-code">DECIMAL(M, D)</code> (tối đa 65 chữ số, 30 sau dấu phẩy).</td>
-                <td><code class="inline-code">FLOAT/DOUBLE</code> là số <strong>xấp xỉ</strong>; lưu <strong>tiền tệ/tài chính</strong> PHẢI dùng <code class="inline-code">DECIMAL</code> (chính xác tuyệt đối).</td>
+                <td><code class="inline-code">FLOAT/DOUBLE</code> là số <strong>xấp xỉ</strong>; lưu <strong>tiền tệ/tài chính</strong> PHẢI dùng <code class="inline-code">DECIMAL</code>. <em>Ví dụ:</em> lưu giá <code class="inline-code">125000.50</code> dùng <code class="inline-code">DECIMAL(10, 2)</code> chính xác từng xu (tổng 10 chữ số, 2 số lẻ), không dùng <code class="inline-code">FLOAT</code> kẻo lệch làm tròn.</td>
               </tr>
               <tr>
                 <td><strong>Chuỗi ký tự</strong></td>
                 <td><code class="inline-code">CHAR(n)</code> (cố định, max 255) · <code class="inline-code">VARCHAR(n)</code> (biến đổi, max 65,535) · <code class="inline-code">TEXT</code> (65,535 ký tự) · <code class="inline-code">BLOB</code> (nhị phân/ảnh) · <code class="inline-code">ENUM</code> (chọn 1) · <code class="inline-code">SET</code> (chọn 0..nhiều, max 64).</td>
-                <td><strong>Bẫy dung lượng (Slide 15 TH1):</strong> Lưu <code class="inline-code">'ab'</code> vào <code class="inline-code">CHAR(4)</code> tốn <strong>4 byte</strong> (luôn cố định); vào <code class="inline-code">VARCHAR(4)</code> tốn <strong>3 byte</strong> (2 + 1 byte độ dài); lưu chuỗi rỗng <code class="inline-code">''</code> vào <code class="inline-code">VARCHAR(4)</code> tốn <strong>1 byte</strong>!</td>
+                <td><strong>Bẫy dung lượng (Slide 15 TH1):</strong> Lưu <code class="inline-code">'ab'</code> vào <code class="inline-code">CHAR(4)</code> tốn <strong>4 byte</strong>; vào <code class="inline-code">VARCHAR(4)</code> tốn <strong>3 byte</strong> (2 + 1 byte độ dài); lưu <code class="inline-code">''</code> vào <code class="inline-code">VARCHAR(4)</code> tốn <strong>1 byte</strong>!<br/><em>Ví dụ ENUM vs SET:</em> <code class="inline-code">ENUM('Nam','Nu')</code> chỉ chọn 1 giá trị (<code class="inline-code">'Nam'</code>), còn <code class="inline-code">SET('Doc','Boi','Code')</code> lưu được nhiều giá trị cùng lúc như <code class="inline-code">'Doc,Code'</code>.</td>
               </tr>
               <tr>
                 <td><strong>Ngày giờ</strong></td>
                 <td><code class="inline-code">DATE</code> (<code class="inline-code">YYYY-MM-DD</code>) · <code class="inline-code">TIMESTAMP(fsp)</code> (Unix UTC: <strong>1970..2038</strong>) · <code class="inline-code">DATETIME(fsp)</code> (1000..9999) · <code class="inline-code">TIME(fsp)</code> (<code class="inline-code">-838:59:59..838:59:59</code>) · <code class="inline-code">YEAR</code> (1901..2155 &amp; 0000).</td>
-                <td><code class="inline-code">TIMESTAMP</code> bị giới hạn đến năm <strong>2038</strong> (dựa trên Unix timestamp); <code class="inline-code">DATETIME</code> rộng hơn. <code class="inline-code">fsp</code> (độ chính xác phần giây) từ 0 đến 6.</td>
+                <td><code class="inline-code">TIMESTAMP</code> bị giới hạn đến năm <strong>2038</strong>; <code class="inline-code">DATETIME</code> rộng hơn; <code class="inline-code">fsp</code> từ 0..6.<br/><em>Ví dụ:</em> lưu <code class="inline-code">'2045-01-01 00:00:00'</code> vào <code class="inline-code">TIMESTAMP</code> bị báo lỗi tràn năm 2038, còn <code class="inline-code">DATETIME</code> lưu bình thường; <code class="inline-code">DATE</code> viết chuẩn <code class="inline-code">'2026-05-20'</code>.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="callout callout-def">
           <div class="callout-title">📌 Cấu hình &amp; CLI MySQL (Slide 3–6 TH1)</div>
-          <p style="margin:0;">File cấu hình: <code class="inline-code">my.ini</code> (Windows) / <code class="inline-code">my.cnf</code> (Linux, Mac) với các tùy chọn <code class="inline-code">port, basedir, datadir</code>. Kết nối dòng lệnh chú ý: <code class="inline-code">-p</code> (<strong>chữ thường</strong> = mật khẩu) khác <code class="inline-code">-P</code> (<strong>chữ HOA</strong> = cổng port)! Lệnh tạo/chọn/xóa DB: <code class="inline-code">CREATE DATABASE</code>, <code class="inline-code">SHOW DATABASES</code>, <code class="inline-code">USE db</code>, <code class="inline-code">DROP DATABASE</code>.</p>
+          <p style="margin:0;">File cấu hình: <code class="inline-code">my.ini</code> (Windows) / <code class="inline-code">my.cnf</code> (Linux, Mac) với các tùy chọn <code class="inline-code">port, basedir, datadir</code>. Kết nối dòng lệnh chú ý: <code class="inline-code">-p</code> (<strong>chữ thường</strong> = mật khẩu) khác <code class="inline-code">-P</code> (<strong>chữ HOA</strong> = cổng port)! <em>Ví dụ:</em> <code class="inline-code">mysql -u root -p -P 3307</code> (đăng nhập user <code class="inline-code">root</code>, hỏi mật khẩu, qua cổng <code class="inline-code">3307</code>). Lệnh tạo/chọn/xóa DB: <code class="inline-code">CREATE DATABASE uet_db;</code>, <code class="inline-code">SHOW DATABASES;</code>, <code class="inline-code">USE uet_db;</code>, <code class="inline-code">DROP DATABASE uet_db;</code>.</p>
         </div>
       </div>
 
@@ -899,9 +970,9 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ 3 Bẫy thực hành cực hay gặp</div>
           <ol>
-            <li><strong><code class="inline-code">DROP TABLE</code> vs <code class="inline-code">DELETE FROM</code>:</strong> <code class="inline-code">DELETE</code> chỉ xóa dữ liệu (giữ vỏ bảng); <code class="inline-code">DROP TABLE</code> xóa sạch cả cấu trúc lẫn dữ liệu (không hoàn tác) và bị chặn nếu bảng con còn khóa ngoại trỏ tới.</li>
-            <li><strong>Lỗi <code class="inline-code">ERROR 1451</code>:</strong> Xóa dòng ở bảng cha đang bị bảng con tham chiếu mà FK để mặc định (không có <code class="inline-code">ON DELETE CASCADE</code> / <code class="inline-code">SET NULL</code>).</li>
-            <li><strong><code class="inline-code">LAST_INSERT_ID()</code> (Slide 50 TH2):</strong> Khi 1 câu <code class="inline-code">INSERT</code> chèn <strong>nhiều dòng</strong> vào cột <code class="inline-code">AUTO_INCREMENT</code>, nó trả về ID của <strong>dòng ĐẦU TIÊN</strong> (không phải dòng cuối!).</li>
+            <li><strong><code class="inline-code">DROP TABLE</code> vs <code class="inline-code">DELETE FROM</code>:</strong> <code class="inline-code">DELETE</code> chỉ xóa dữ liệu (giữ vỏ bảng); <code class="inline-code">DROP TABLE</code> xóa sạch cả cấu trúc lẫn dữ liệu và bị chặn nếu bảng con còn khóa ngoại trỏ tới.<br/><em>Ví dụ:</em> <code class="inline-code">DELETE FROM orders;</code> làm bảng còn 0 dòng nhưng vẫn <code class="inline-code">INSERT</code> lại được; còn <code class="inline-code">DROP TABLE orders;</code> xóa bay luôn cả cái bảng.</li>
+            <li><strong>Lỗi <code class="inline-code">ERROR 1451</code>:</strong> Xóa dòng ở bảng cha đang bị bảng con tham chiếu mà FK để mặc định (không có <code class="inline-code">ON DELETE CASCADE</code> / <code class="inline-code">SET NULL</code>).<br/><em>Ví dụ:</em> chạy <code class="inline-code">DELETE FROM productlines WHERE productLine = 'Classic Cars';</code> khi bảng <code class="inline-code">products</code> vẫn còn xe thuộc dòng này → lập tức dính <code class="inline-code">ERROR 1451</code>!</li>
+            <li><strong><code class="inline-code">LAST_INSERT_ID()</code> (Slide 50 TH2):</strong> Khi 1 câu <code class="inline-code">INSERT</code> chèn <strong>nhiều dòng</strong> vào cột <code class="inline-code">AUTO_INCREMENT</code>, nó trả về ID của <strong>dòng ĐẦU TIÊN</strong> (không phải dòng cuối!).<br/><em>Ví dụ:</em> <code class="inline-code">INSERT INTO t(name) VALUES ('A'), ('B'), ('C');</code> sinh ID <code class="inline-code">11, 12, 13</code> → gọi <code class="inline-code">SELECT LAST_INSERT_ID();</code> trả về <strong><code class="inline-code">11</code></strong>!</li>
           </ol>
         </div>
       </div>
@@ -1001,9 +1072,9 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
         </div>
         <p>Chỉ cần nhớ thứ tự chạy 1→7 trên, em lập tức giải thích được <strong>3 câu bẫy kinh điển</strong>:</p>
         <ol>
-          <li><strong>Tại sao <code class="inline-code">WHERE</code> KHÔNG dùng được bí danh <code class="inline-code">AS</code>?</strong> Vì <code class="inline-code">WHERE</code> (bước 2) chạy <em>trước</em> <code class="inline-code">SELECT</code> (bước 5), lúc đó bí danh chưa ra đời! Nhưng <code class="inline-code">ORDER BY</code> (bước 6) chạy <em>sau</em> <code class="inline-code">SELECT</code> nên dùng bí danh thoải mái! (Riêng MySQL ưu ái cho dùng bí danh cả trong <code class="inline-code">GROUP BY</code> và <code class="inline-code">HAVING</code>).</li>
-          <li><strong>Tại sao <code class="inline-code">WHERE</code> KHÔNG dùng được <code class="inline-code">SUM(), COUNT(), AVG()</code>?</strong> Vì <code class="inline-code">WHERE</code> lọc từng dòng <em>trước khi</em> <code class="inline-code">GROUP BY</code> chia nhóm! Muốn lọc trên kết quả hàm nhóm, <strong>bắt buộc dùng <code class="inline-code">HAVING</code></strong>.</li>
-          <li><strong>Thứ tự ưu tiên logic:</strong> <code class="inline-code">AND</code> ưu tiên hơn <code class="inline-code">OR</code>. Khi viết <code class="inline-code">WHERE jobTitle = 'Sales Rep' AND (officeCode = '1' OR officeCode = '4')</code> mà quên ngoặc tròn là ra sai kết quả ngay!</li>
+          <li><strong>Tại sao <code class="inline-code">WHERE</code> KHÔNG dùng được bí danh <code class="inline-code">AS</code>?</strong> Vì <code class="inline-code">WHERE</code> (bước 2) chạy <em>trước</em> <code class="inline-code">SELECT</code> (bước 5), lúc đó bí danh chưa ra đời! Nhưng <code class="inline-code">ORDER BY</code> (bước 6) chạy <em>sau</em> <code class="inline-code">SELECT</code> nên dùng bí danh thoải mái! (Riêng MySQL ưu ái cho dùng bí danh cả trong <code class="inline-code">GROUP BY</code> và <code class="inline-code">HAVING</code>).<br/><em>Ví dụ:</em> <code class="inline-code">SELECT customerName AS Ten FROM customers WHERE Ten = 'Mini';</code> → <strong>LỖI</strong> <code class="inline-code">Unknown column 'Ten'</code>, nhưng đổi thành <code class="inline-code">... ORDER BY Ten;</code> thì chạy ngon!</li>
+          <li><strong>Tại sao <code class="inline-code">WHERE</code> KHÔNG dùng được <code class="inline-code">SUM(), COUNT(), AVG()</code>?</strong> Vì <code class="inline-code">WHERE</code> lọc từng dòng <em>trước khi</em> <code class="inline-code">GROUP BY</code> chia nhóm! Muốn lọc trên kết quả hàm nhóm, <strong>bắt buộc dùng <code class="inline-code">HAVING</code></strong>.<br/><em>Ví dụ:</em> <code class="inline-code">SELECT customerNumber FROM payments WHERE SUM(amount) &gt; 1000;</code> → <strong>LỖI</strong>; phải viết <code class="inline-code">... GROUP BY customerNumber HAVING SUM(amount) &gt; 1000;</code>.</li>
+          <li><strong>Thứ tự ưu tiên logic:</strong> <code class="inline-code">AND</code> ưu tiên hơn <code class="inline-code">OR</code>. Khi viết <code class="inline-code">WHERE jobTitle = 'Sales Rep' AND (officeCode = '1' OR officeCode = '4')</code> mà quên ngoặc tròn → MySQL hiểu thành <code class="inline-code">(jobTitle = 'Sales Rep' AND officeCode = '1') OR officeCode = '4'</code>, kéo nhầm luôn cả Giám đốc ở văn phòng 4!</li>
         </ol>
       </div>
 
@@ -1027,12 +1098,12 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
               <tr>
                 <td><strong>Đếm NULL</strong></td>
                 <td>Tưởng <code class="inline-code">COUNT(state)</code> bằng <code class="inline-code">COUNT(*)</code></td>
-                <td><code class="inline-code">COUNT(*)</code> đếm mọi dòng; <code class="inline-code">COUNT(col)</code> <strong>bỏ qua NULL</strong>; <code class="inline-code">COUNT(DISTINCT col)</code> bỏ trùng &amp; bỏ NULL.</td>
+                <td><code class="inline-code">COUNT(*)</code> đếm mọi dòng; <code class="inline-code">COUNT(col)</code> <strong>bỏ qua NULL</strong>; <code class="inline-code">COUNT(DISTINCT col)</code> bỏ trùng &amp; bỏ NULL.<br/><em>Ví dụ:</em> 3 dòng có <code class="inline-code">state = ('CA', NULL, 'CA')</code> ⇒ <code class="inline-code">COUNT(*) = 3</code>, <code class="inline-code">COUNT(state) = 2</code>, <code class="inline-code">COUNT(DISTINCT state) = 1</code>.</td>
               </tr>
               <tr>
                 <td><strong>Nối chuỗi NULL</strong></td>
                 <td><code class="inline-code">CONCAT(addr1, ', ', addr2)</code> → nếu <code class="inline-code">addr2</code> NULL thì cả chuỗi thành NULL!</td>
-                <td>Dùng <code class="inline-code">CONCAT_WS(', ', addr1, addr2)</code> (tự bỏ qua NULL).</td>
+                <td>Dùng <code class="inline-code">CONCAT_WS(', ', addr1, addr2)</code> (tự bỏ qua NULL).<br/><em>Ví dụ:</em> <code class="inline-code">CONCAT('12 Xuân Thủy', ', ', NULL)</code> ra <code class="inline-code">NULL</code>, còn <code class="inline-code">CONCAT_WS(', ', '12 Xuân Thủy', NULL)</code> ra <code class="inline-code">'12 Xuân Thủy'</code>.</td>
               </tr>
               <tr>
                 <td><strong>NOT IN dính NULL</strong></td>
@@ -1042,17 +1113,17 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
               <tr>
                 <td><strong>Subquery trong FROM</strong></td>
                 <td>Quên đặt bí danh cho bảng dẫn xuất → báo lỗi 1248.</td>
-                <td>Bắt buộc viết <code class="inline-code">FROM (SELECT ...) AS ten_bang_tam</code>.</td>
+                <td>Bắt buộc viết <code class="inline-code">FROM (SELECT ...) AS ten_bang_tam</code>.<br/><em>Ví dụ:</em> <code class="inline-code">SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM orders GROUP BY customerNumber) AS t;</code> (thiếu <code class="inline-code">AS t</code> là dính lỗi 1248 ngay).</td>
               </tr>
               <tr>
                 <td><strong>Subquery trong SELECT</strong></td>
                 <td>Trả về nhiều hơn 1 dòng → báo lỗi 1242!</td>
-                <td>Phải trả về đúng <strong>1 dòng, 1 cột</strong> (dùng <code class="inline-code">SUM/COUNT/GROUP_CONCAT</code> hoặc chuyển sang <code class="inline-code">JOIN</code>).</td>
+                <td>Phải trả về đúng <strong>1 dòng, 1 cột</strong>.<br/><em>Ví dụ đúng:</em> <code class="inline-code">SELECT c.customerName, (SELECT COUNT(*) FROM orders o WHERE o.customerNumber = c.customerNumber) AS soDon FROM customers c;</code></td>
               </tr>
               <tr>
                 <td><strong>Hoa/thường &amp; Vị trí</strong></td>
                 <td>Tưởng <code class="inline-code">LIKE</code> và <code class="inline-code">REPLACE</code> giống nhau; tưởng <code class="inline-code">SUBSTRING</code> đếm từ 0.</td>
-                <td><code class="inline-code">LIKE</code> mặc định <strong>không</strong> phân biệt hoa thường; <code class="inline-code">REPLACE</code> <strong>CÓ</strong> phân biệt hoa thường! <code class="inline-code">SUBSTRING</code> tính từ <strong>1</strong>, còn <code class="inline-code">LIMIT S, N</code> tính vị trí S từ <strong>0</strong>.</td>
+                <td><code class="inline-code">LIKE</code> mặc định <strong>không</strong> phân biệt hoa thường; <code class="inline-code">REPLACE</code> <strong>CÓ</strong> phân biệt hoa thường! <code class="inline-code">SUBSTRING</code> tính từ <strong>1</strong>, còn <code class="inline-code">LIMIT S, N</code> tính vị trí S từ <strong>0</strong>.<br/><em>Ví dụ:</em> <code class="inline-code">'Classic' LIKE 'classic'</code> → <code class="inline-code">1</code> (Đúng), nhưng <code class="inline-code">REPLACE('Classic', 'classic', 'Old')</code> vẫn ra <code class="inline-code">'Classic'</code>! <code class="inline-code">SUBSTRING('UET', 1, 2)</code> → <code class="inline-code">'UE'</code>; <code class="inline-code">LIMIT 10, 5</code> bỏ 10 dòng đầu, lấy dòng 11..15.</td>
               </tr>
             </tbody>
           </table>
@@ -1187,12 +1258,12 @@ GROUP BY MONTH(orderDate);</pre>
         <div class="callout callout-def">
           <div class="callout-title">📌 4 Nguyên tắc thiết kế lược đồ (Slide 9 Chương 4 — Hay hỏi Trắc nghiệm Chọn nhiều!)</div>
           <ol style="margin:0.25rem 0 0;">
-            <li><strong>Nguyên tắc 1:</strong> Rõ ràng về ý nghĩa (quan hệ, thuộc tính) — mỗi lược đồ tương ứng với <strong>một kiểu thực thể hoặc một liên kết</strong>.</li>
-            <li><strong>Nguyên tắc 2:</strong> Tránh dư thừa và <strong>3 dị thường cập nhật</strong> (sửa, xóa, chèn).</li>
-            <li><strong>Nguyên tắc 3:</strong> Tránh đặt các thuộc tính có <strong>nhiều giá trị NULL</strong>.</li>
-            <li><strong>Nguyên tắc 4:</strong> Các quan hệ nối với điều kiện bằng nên dựa trên <strong>khóa chính / khóa ngoại</strong> để <strong>không sinh ra các bộ "giả"</strong>.</li>
+            <li><strong>Nguyên tắc 1:</strong> Rõ ràng về ý nghĩa (quan hệ, thuộc tính) — mỗi lược đồ tương ứng với <strong>một kiểu thực thể hoặc một liên kết</strong>. <em>Ví dụ:</em> tách riêng bảng <code class="inline-code">NHANVIEN</code> và bảng <code class="inline-code">PHONGBAN</code>, không trộn chung 2 thực thể vào 1 bảng.</li>
+            <li><strong>Nguyên tắc 2:</strong> Tránh dư thừa và <strong>3 dị thường cập nhật</strong> (sửa, xóa, chèn) — xem ngay ví dụ bảng gộp <code class="inline-code">NHANVIEN_PHONG</code> bên dưới.</li>
+            <li><strong>Nguyên tắc 3:</strong> Tránh đặt các thuộc tính có <strong>nhiều giá trị NULL</strong>. <em>Ví dụ:</em> không nhét cột <code class="inline-code">DeTaiTienSi</code> vào bảng 1.000 công nhân khi chỉ có 5 người học tiến sĩ (tạo ra 995 ô <code class="inline-code">NULL</code> lãng phí).</li>
+            <li><strong>Nguyên tắc 4:</strong> Các quan hệ nối với điều kiện bằng nên dựa trên <strong>khóa chính / khóa ngoại</strong> để <strong>không sinh ra các bộ "giả"</strong>. <em>Ví dụ:</em> nối <code class="inline-code">NHANVIEN</code> với <code class="inline-code">PHONGBAN</code> theo <code class="inline-code">MAPHG</code> (PK–FK), không nối qua cột <code class="inline-code">DiaDiem</code>.</li>
           </ol>
-          <p style="margin:0.4rem 0 0;font-size:0.9rem;"><em>Ghi nhớ thêm (Slide 2, 7):</em> Lược đồ tốt xét ở <strong>2 mức</strong> (mức khái niệm/logic &amp; mức cài đặt). Dư thừa sinh ra do <strong>(1) phụ thuộc lẫn nhau giữa các thuộc tính</strong> (vd Điểm → TB → Xếp loại; Mã phòng → Tên phòng) và <strong>(2) thuộc tính đa trị trong ER</strong>.</p>
+          <p style="margin:0.4rem 0 0;font-size:0.9rem;"><em>Ghi nhớ thêm (Slide 2, 7):</em> Lược đồ tốt xét ở <strong>2 mức</strong> (mức khái niệm/logic &amp; mức cài đặt). Dư thừa sinh ra do <strong>(1) phụ thuộc lẫn nhau giữa các thuộc tính</strong> (vd: <code class="inline-code">Điểm → TB → Xếp loại</code>; <code class="inline-code">Mã phòng → Tên phòng</code>) và <strong>(2) thuộc tính đa trị trong ER</strong> (vd: 1 nhân viên có 3 bằng cấp mà lưu chung bảng chính sẽ lặp lại Họ tên, Lương 3 dòng).</p>
         </div>
         <div class="callout callout-analogy">
           <div class="callout-title">💡 Ví dụ bảng NHANVIEN_PHONG (Slide 4 &amp; 8 Chương 4)</div>
@@ -1221,8 +1292,9 @@ GROUP BY MONTH(orderDate);</pre>
 
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Câu hỏi bẫy 100% hay ra trong Trắc nghiệm Đúng/Sai!</div>
-          <p><strong>"Phụ thuộc hàm là tính chất NGỮ NGHĨA của lược đồ (do nghiệp vụ quy định lúc thiết kế), KHÔNG được suy đoán chỉ từ một bảng dữ liệu ví dụ!"</strong></p>
-          <p style="margin-bottom:0;"><em>Nhưng cẩn thận chiều ngược lại:</em> Từ một bảng dữ liệu cụ thể (như Slide 22), em <strong>CÓ THỂ CHỨNG MINH một phụ thuộc hàm bị VI PHẠM (SAI)</strong> bằng cách chỉ ra <strong>2 dòng có cùng X nhưng khác Y</strong>!</p>
+          <p><strong>"Phụ thuộc hàm là tính chất NGỮ NGHĨA của lược đồ (do nghiệp vụ quy định lúc thiết kế), KHÔNG được suy đoán chỉ từ một bảng dữ liệu ví dụ!"</strong><br/>
+          <em>Ví dụ:</em> Thấy danh sách lớp hiện tại chỉ có 3 bạn tên <code class="inline-code">'An', 'Bình', 'Chi'</code> không trùng ai <strong>KHÔNG</strong> được kết luận <code class="inline-code">Ten → Masv</code>, vì kỳ sau hoàn toàn có thể có 2 bạn cùng tên <code class="inline-code">'An'</code>!</p>
+          <p style="margin-bottom:0;"><em>Nhưng cẩn thận chiều ngược lại:</em> Từ một bảng dữ liệu cụ thể (như Slide 22 ngay bên dưới), em <strong>CÓ THỂ CHỨNG MINH một phụ thuộc hàm bị VI PHẠM (SAI)</strong> bằng cách chỉ ra <strong>2 dòng có cùng X nhưng khác Y</strong>!</p>
         </div>
 
         <div class="step-box">
@@ -1312,12 +1384,12 @@ GROUP BY MONTH(orderDate);</pre>
               <tr><th>STT</th><th>Tên quy tắc</th><th>Công thức</th><th>Hiểu nhanh trong 3 giây</th></tr>
             </thead>
             <tbody>
-              <tr><td>1 (Gốc)</td><td><strong>Phản xạ</strong></td><td>Nếu <code class="inline-code">X ⊇ Y</code> thì <code class="inline-code">X → Y</code></td><td>Cả gói to thì hiển nhiên biết từng món bên trong (ví dụ <code class="inline-code">AB → A</code>).</td></tr>
-              <tr><td>2 (Gốc)</td><td><strong>Tăng (Tăng trưởng)</strong></td><td><code class="inline-code">X → Y ⊨ XZ → YZ</code></td><td>Cộng thêm cùng 1 biến Z vào cả hai vế.</td></tr>
-              <tr><td>3 (Gốc)</td><td><strong>Bắc cầu</strong></td><td><code class="inline-code">X → Y, Y → Z ⊨ X → Z</code></td><td>Như nối cầu: biết X ra Y, biết Y ra Z ⇒ biết X ra Z.</td></tr>
-              <tr><td>4 (Mở rộng)</td><td><strong>Chiếu (Tách)</strong></td><td><code class="inline-code">X → YZ ⊨ X → Y</code> và <code class="inline-code">X → Z</code></td><td>Được phép tách vế PHẢI ra từng chữ cái một! (CẤM tách vế TRÁI!)</td></tr>
-              <tr><td>5 (Mở rộng)</td><td><strong>Hợp</strong></td><td><code class="inline-code">X → Y, X → Z ⊨ X → YZ</code></td><td>Cùng vế trái thì gộp vế phải lại.</td></tr>
-              <tr><td>6 (Mở rộng)</td><td><strong>Tựa bắc cầu</strong></td><td><code class="inline-code">X → Y, WY → Z ⊨ WX → Z</code></td><td>Thay Y ở vế trái bằng X (vì X đã đẻ ra Y).</td></tr>
+              <tr><td>1 (Gốc)</td><td><strong>Phản xạ</strong></td><td>Nếu <code class="inline-code">X ⊇ Y</code> thì <code class="inline-code">X → Y</code></td><td>Cả gói to thì hiển nhiên biết từng món bên trong. <em>VD:</em> <code class="inline-code">AB → A</code> hay <code class="inline-code">(MaSV, MaMon) → MaSV</code>.</td></tr>
+              <tr><td>2 (Gốc)</td><td><strong>Tăng (Tăng trưởng)</strong></td><td><code class="inline-code">X → Y ⊨ XZ → YZ</code></td><td>Cộng thêm cùng 1 biến Z vào cả hai vế. <em>VD:</em> có <code class="inline-code">MaSV → HoTen</code> ⇒ thêm <code class="inline-code">MaMon</code> được <code class="inline-code">(MaSV, MaMon) → (HoTen, MaMon)</code>.</td></tr>
+              <tr><td>3 (Gốc)</td><td><strong>Bắc cầu</strong></td><td><code class="inline-code">X → Y, Y → Z ⊨ X → Z</code></td><td>Như nối cầu: biết X ra Y, biết Y ra Z ⇒ biết X ra Z. <em>VD:</em> <code class="inline-code">MaSV → MaLop</code> và <code class="inline-code">MaLop → Khoa</code> ⇒ <code class="inline-code">MaSV → Khoa</code>.</td></tr>
+              <tr><td>4 (Mở rộng)</td><td><strong>Chiếu (Tách)</strong></td><td><code class="inline-code">X → YZ ⊨ X → Y</code> và <code class="inline-code">X → Z</code></td><td>Được phép tách vế PHẢI ra từng chữ cái một! (CẤM tách vế TRÁI!). <em>VD:</em> <code class="inline-code">MaSV → HoTen, NS</code> ⇒ <code class="inline-code">MaSV → HoTen</code> và <code class="inline-code">MaSV → NS</code>.</td></tr>
+              <tr><td>5 (Mở rộng)</td><td><strong>Hợp</strong></td><td><code class="inline-code">X → Y, X → Z ⊨ X → YZ</code></td><td>Cùng vế trái thì gộp vế phải lại. <em>VD:</em> <code class="inline-code">MaSV → HoTen</code> và <code class="inline-code">MaSV → NS</code> ⇒ <code class="inline-code">MaSV → HoTen, NS</code>.</td></tr>
+              <tr><td>6 (Mở rộng)</td><td><strong>Tựa bắc cầu</strong></td><td><code class="inline-code">X → Y, WY → Z ⊨ WX → Z</code></td><td>Thay Y ở vế trái bằng X (vì X đã đẻ ra Y). <em>VD:</em> <code class="inline-code">A → B</code> và <code class="inline-code">BC → D</code> ⇒ thay B bằng A được <code class="inline-code">AC → D</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1351,18 +1423,18 @@ GROUP BY MONTH(orderDate);</pre>
         <div class="callout callout-tip">
           <div class="callout-title">🎯 3 ứng dụng siêu mạnh của Bao đóng X⁺</div>
           <ol>
-            <li><strong>Kiểm tra <code class="inline-code">F ⊨ X → Y</code>?</strong> Chỉ cần tính <code class="inline-code">X⁺<sub>F</sub></code>, xem <code class="inline-code">Y</code> có nằm gọn trong <code class="inline-code">X⁺<sub>F</sub></code> không! (Bổ đề 3).</li>
-            <li><strong>Kiểm tra hai tập E và F có tương đương không (<code class="inline-code">E⁺ = F⁺</code>)?</strong> Kiểm tra 2 chiều: mọi <code class="inline-code">X → Y ∈ E</code> có <code class="inline-code">Y ⊆ X⁺<sub>F</sub></code> (F phủ E) VÀ mọi <code class="inline-code">U → V ∈ F</code> có <code class="inline-code">V ⊆ U⁺<sub>E</sub></code> (E phủ F).</li>
-            <li><strong>Kiểm tra K có phải Siêu khóa không?</strong> Xem <code class="inline-code">K⁺<sub>F</sub></code> có bằng toàn bộ tập thuộc tính <code class="inline-code">U</code> không!</li>
+            <li><strong>Kiểm tra <code class="inline-code">F ⊨ X → Y</code>?</strong> Chỉ cần tính <code class="inline-code">X⁺<sub>F</sub></code>, xem <code class="inline-code">Y</code> có nằm gọn trong <code class="inline-code">X⁺<sub>F</sub></code> không! (Bổ đề 3). <em>Ví dụ:</em> ở bài trên, vì <code class="inline-code">G ∈ {ABC}⁺</code> nên suy diễn ngay được <code class="inline-code">F ⊨ ABC → G</code>!</li>
+            <li><strong>Kiểm tra hai tập E và F có tương đương không (<code class="inline-code">E⁺ = F⁺</code>)?</strong> Kiểm tra 2 chiều: mọi <code class="inline-code">X → Y ∈ E</code> có <code class="inline-code">Y ⊆ X⁺<sub>F</sub></code> (F phủ E) VÀ mọi <code class="inline-code">U → V ∈ F</code> có <code class="inline-code">V ⊆ U⁺<sub>E</sub></code> (E phủ F). <em>Ví dụ:</em> <code class="inline-code">E = {A → B, B → C}</code> và <code class="inline-code">F = {A → B, A → C, B → C}</code> tương đương nhau vì <code class="inline-code">A⁺<sub>E</sub> = {A,B,C}</code> chứa C (E phủ F) và mọi mũi tên của E đều có sẵn trong F (F phủ E).</li>
+            <li><strong>Kiểm tra K có phải Siêu khóa không?</strong> Xem <code class="inline-code">K⁺<sub>F</sub></code> có bằng toàn bộ tập thuộc tính <code class="inline-code">U</code> không! <em>Ví dụ:</em> ở bài trên, với <code class="inline-code">U = {A,B,C,D,E,G,H}</code>, vì <code class="inline-code">{ABC}⁺ = U</code> nên <code class="inline-code">ABC</code> là một siêu khóa!</li>
           </ol>
         </div>
 
         <div class="callout callout-def">
           <div class="callout-title">📌 3 định lý / phân biệt hay ra Trắc nghiệm Đúng/Sai (Slide 20, 23, 26)</div>
           <ul style="margin:0.2rem 0 0;">
-            <li><strong>Định lý 1 (Slide 20):</strong> Hệ tiên đề Armstrong (3 quy tắc gốc) có tính <strong>ĐÚNG (sound)</strong> và <strong>ĐẦY ĐỦ (complete)</strong> — tức mọi PTH suy diễn được từ F đều chứng minh được chỉ bằng 3 tiên đề này.</li>
-            <li><strong>Phân biệt <code class="inline-code">F⁺</code> vs <code class="inline-code">X⁺<sub>F</sub></code>:</strong> <code class="inline-code">F⁺</code> là tập tất cả các <strong>phụ thuộc hàm</strong> suy dẫn được từ F; còn <code class="inline-code">X⁺<sub>F</sub></code> là tập tất cả các <strong>thuộc tính</strong> <code class="inline-code">A ∈ U</code> sao cho <code class="inline-code">X → A ∈ F⁺</code>.</li>
-            <li><strong>Phụ thuộc hàm tầm thường (hiển nhiên):</strong> <code class="inline-code">X → Y</code> với <code class="inline-code">Y ⊆ X</code> (luôn đúng theo quy tắc Phản xạ).</li>
+            <li><strong>Định lý 1 (Slide 20):</strong> Hệ tiên đề Armstrong (3 quy tắc gốc) có tính <strong>ĐÚNG (sound)</strong> và <strong>ĐẦY ĐỦ (complete)</strong> — mọi PTH suy diễn được từ F đều chứng minh được chỉ bằng 3 tiên đề này. <em>Ví dụ:</em> quy tắc Hợp (<code class="inline-code">X→Y, X→Z ⊨ X→YZ</code>) chứng minh được ngay từ Tăng + Bắc cầu: <code class="inline-code">X→Y ⊨ X→XY</code> và <code class="inline-code">X→Z ⊨ XY→YZ</code> ⇒ <code class="inline-code">X→YZ</code>.</li>
+            <li><strong>Phân biệt <code class="inline-code">F⁺</code> vs <code class="inline-code">X⁺<sub>F</sub></code>:</strong> <code class="inline-code">F⁺</code> là tập tất cả các <strong>phụ thuộc hàm</strong> suy dẫn được từ F; còn <code class="inline-code">X⁺<sub>F</sub></code> là tập tất cả các <strong>thuộc tính</strong> <code class="inline-code">A ∈ U</code> sao cho <code class="inline-code">X → A ∈ F⁺</code>.<br/><em>Ví dụ:</em> với <code class="inline-code">R(A, B)</code> và <code class="inline-code">F = { A → B }</code>: <code class="inline-code">F⁺</code> là tập các mũi tên <code class="inline-code">{ A→A, B→B, A→B, AB→A, AB→B, AB→AB... }</code>, còn <code class="inline-code">A⁺<sub>F</sub> = { A, B }</code> chỉ là tập chữ cái thuộc tính!</li>
+            <li><strong>Phụ thuộc hàm tầm thường (hiển nhiên):</strong> <code class="inline-code">X → Y</code> với <code class="inline-code">Y ⊆ X</code> (luôn đúng theo quy tắc Phản xạ). <em>Ví dụ:</em> <code class="inline-code">AB → A</code>, <code class="inline-code">A → A</code> là tầm thường; còn <code class="inline-code">A → B</code> là không tầm thường.</li>
           </ul>
         </div>
       </div>
@@ -1459,15 +1531,18 @@ GROUP BY MONTH(orderDate);</pre>
         </div>
         <div class="step-box">
           <span class="step-num">Bước 2</span> <strong>Rút gọn vế TRÁI (chỉ xét các mũi tên có ≥ 2 chữ ở vế trái):</strong><br/>
-          Với <code class="inline-code">XY → B</code>, muốn biết chữ <strong>Y</strong> có thừa không: thử <strong>tính <code class="inline-code">X⁺</code> theo tập hiện tại</strong> — nếu <code class="inline-code">B ∈ X⁺</code> thì chứng tỏ một mình X đã đủ ra B rồi ⇒ <strong>bỏ Y đi</strong>, thay bằng <code class="inline-code">X → B</code>!
+          Với <code class="inline-code">XY → B</code>, muốn biết chữ <strong>Y</strong> có thừa không: thử <strong>tính <code class="inline-code">X⁺</code> theo tập hiện tại</strong> — nếu <code class="inline-code">B ∈ X⁺</code> thì chứng tỏ một mình X đã đủ ra B rồi ⇒ <strong>bỏ Y đi</strong>, thay bằng <code class="inline-code">X → B</code>!<br/>
+          <em>Ví dụ nhanh:</em> có <code class="inline-code">{ A → B, AB → D }</code> → bỏ thử B khỏi <code class="inline-code">AB → D</code>, thấy <code class="inline-code">A⁺ = {A, B, D}</code> có D ⇒ rút thành <code class="inline-code">A → D</code>.
         </div>
         <div class="step-box">
           <span class="step-num">Bước 3</span> <strong>Bỏ các phụ thuộc hàm thừa:</strong><br/>
-          Với từng mũi tên <code class="inline-code">X → A</code>, thử <strong>tạm che (xóa) nó đi</strong>, rồi tính <code class="inline-code">X⁺</code> trên các mũi tên <em>còn lại</em>. Nếu vẫn ra được <code class="inline-code">A</code> thì mũi tên đó thừa ⇒ <strong>xóa hẳn nó khỏi tập</strong>!
+          Với từng mũi tên <code class="inline-code">X → A</code>, thử <strong>tạm che (xóa) nó đi</strong>, rồi tính <code class="inline-code">X⁺</code> trên các mũi tên <em>còn lại</em>. Nếu vẫn ra được <code class="inline-code">A</code> thì mũi tên đó thừa ⇒ <strong>xóa hẳn nó khỏi tập</strong>!<br/>
+          <em>Ví dụ nhanh:</em> trong <code class="inline-code">{ A → B, B → C, A → C }</code>, che <code class="inline-code">A → C</code> đi thấy <code class="inline-code">A → B → C</code> vẫn ra C ⇒ xóa <code class="inline-code">A → C</code>.
         </div>
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Lưu ý thi Trắc nghiệm (Slide 50 Chương 4)</div>
-          <p style="margin:0;"><strong>Một tập phụ thuộc hàm F có thể có NHIỀU phủ tối thiểu khác nhau</strong> (tùy thứ tự em xét xóa mũi tên nào trước ở Bước 3)!</p>
+          <p style="margin:0;"><strong>Một tập phụ thuộc hàm F có thể có NHIỀU phủ tối thiểu khác nhau</strong> (tùy thứ tự em xét xóa mũi tên nào trước ở Bước 3)!<br/>
+          <em>Ví dụ:</em> Cho <code class="inline-code">F = { A → B, B → A, A → C, B → C }</code> — nếu xóa <code class="inline-code">B → C</code> trước thì ra <code class="inline-code">F1 = { A → B, B → A, A → C }</code>; nếu xóa <code class="inline-code">A → C</code> trước lại ra <code class="inline-code">F2 = { A → B, B → A, B → C }</code>. Cả hai đều là <code class="inline-code">F<sub>min</sub></code> hợp lệ và tương đương nhau!</p>
         </div>
 
         <div class="step-box">
@@ -1490,23 +1565,25 @@ GROUP BY MONTH(orderDate);</pre>
         <p>Thuật toán trong Slide 53 chỉ tìm ra <em>1 khóa</em>. Nhưng đề thi UET (như Slide 55, 71, 80) luôn hỏi: <strong>"Tìm TẤT CẢ các khóa"</strong> và <strong>"Xác định thuộc tính khóa / không khóa"</strong>! Cô chỉ em mẹo 3 bước siêu dễ nhớ:</p>
         <div class="step-box">
           <span class="step-num">B1</span> <strong>Tìm tập NGUỒN (N):</strong> Gồm các thuộc tính <strong>KHÔNG xuất hiện ở vế phải</strong> nào cả (tức chỉ nằm ở vế trái, hoặc đứng cô đơn không xuất hiện trong F).<br/>
-          👉 <em>Định lý vàng (Slide 54):</em> <strong>MỌI khóa đều BẮT BUỘC phải chứa toàn bộ tập N!</strong>
+          👉 <em>Định lý vàng (Slide 54):</em> <strong>MỌI khóa đều BẮT BUỘC phải chứa toàn bộ tập N!</strong><br/>
+          <em>Ví dụ thuộc tính cô lập (rất hay quên!):</em> Cho <code class="inline-code">R(A, B, C)</code> và <code class="inline-code">F = { A → B }</code> → chữ <code class="inline-code">C</code> không xuất hiện trong F (nên cũng không có ở vế phải!) ⇒ <code class="inline-code">N = {A, C}</code> ⇒ khóa duy nhất là <strong><code class="inline-code">AC</code></strong>!
         </div>
         <div class="step-box">
           <span class="step-num">B2</span> <strong>Tìm tập TRUNG GIAN (L):</strong> Gồm các thuộc tính xuất hiện ở <strong>CẢ vế trái VÀ vế phải</strong>.<br/>
-          (Những thuộc tính chỉ nằm ở vế phải mà không nằm ở vế trái sẽ KHÔNG BAO GIỜ có mặt trong bất kỳ khóa tối thiểu nào — vứt sang 1 bên cho đỡ rối!).
+          (Những thuộc tính chỉ nằm ở vế phải mà không nằm ở vế trái sẽ KHÔNG BAO GIỜ có mặt trong bất kỳ khóa tối thiểu nào — vd: trong <code class="inline-code">R(A,B,C), F = { A → B, B → C }</code> thì <code class="inline-code">C</code> chỉ ở vế phải nên vứt sang 1 bên cho đỡ rối!).
         </div>
         <div class="step-box">
           <span class="step-num">B3</span> <strong>Kiểm tra:</strong>
           <ul>
-            <li>Tính thử <code class="inline-code">N⁺</code>. Nếu <code class="inline-code">N⁺ = U</code> (hết cả bảng) → <strong>CHÚC MỪNG! N là khóa DUY NHẤT</strong>, dừng ngay!</li>
+            <li>Tính thử <code class="inline-code">N⁺</code>. Nếu <code class="inline-code">N⁺ = U</code> (hết cả bảng) → <strong>CHÚC MỪNG! N là khóa DUY NHẤT</strong>, dừng ngay! <em>(VD: <code class="inline-code">R(A,B,C,D,E), F = { A → B, B → C, D → E }</code> có <code class="inline-code">N = {A, D}</code> và <code class="inline-code">(AD)⁺ = U</code> ⇒ khóa duy nhất là <code class="inline-code">AD</code>!)</em></li>
             <li>Nếu <code class="inline-code">N⁺ ≠ U</code> → Ghép dần tập <code class="inline-code">N</code> với từng tập con của <code class="inline-code">L</code> (từ 1 chữ, rồi 2 chữ...), hễ cái nào có bao đóng bằng <code class="inline-code">U</code> và không chứa khóa nhỏ hơn đã tìm thấy thì đó là 1 <strong>Khóa dự tuyển</strong>!</li>
           </ul>
         </div>
         <div class="callout callout-def">
           <div class="callout-title">📌 Thuộc tính khóa vs Thuộc tính không khóa</div>
           <p style="margin:0;">• <strong>Thuộc tính khóa (Prime attribute):</strong> Là thuộc tính có mặt trong <strong>ÍT NHẤT MỘT</strong> khóa dự tuyển (không nhất thiết chỉ khóa chính!).<br/>
-          • <strong>Thuộc tính không khóa:</strong> Không nằm trong bất kỳ khóa nào.</p>
+          • <strong>Thuộc tính không khóa:</strong> Không nằm trong bất kỳ khóa nào.<br/>
+          <em>Ví dụ:</em> Nếu <code class="inline-code">R(A, B, C, D)</code> có 2 khóa dự tuyển là <code class="inline-code">AB</code> và <code class="inline-code">AC</code>, dù em chọn <code class="inline-code">AB</code> làm khóa chính thì <strong><code class="inline-code">C</code> vẫn là thuộc tính khóa</strong> (vì nằm trong <code class="inline-code">AC</code>); chỉ <code class="inline-code">D</code> là không khóa!</p>
         </div>
 
         <div class="step-box">
@@ -1619,26 +1696,26 @@ GROUP BY MONTH(orderDate);</pre>
               <tr>
                 <td><strong>1NF</strong></td>
                 <td>Mọi ô đều là giá trị <strong>nguyên tố, đơn trị</strong>.</td>
-                <td>Có thuộc tính phức hợp (<code class="inline-code">Hoten</code>) hoặc đa trị/nhóm lặp (<code class="inline-code">Diadiem</code> chứa nhiều nơi).</td>
-                <td>Tách phức hợp thành cột đơn; tách đa trị/lặp thành bảng mới.</td>
+                <td>Có thuộc tính phức hợp (<code class="inline-code">Hoten</code>) hoặc đa trị/nhóm lặp (vd: ô <code class="inline-code">Diadiem = 'Hà Nội, Đà Nẵng'</code>).</td>
+                <td>Tách phức hợp thành cột đơn (<code class="inline-code">Ho, Dem, Ten</code>); tách đa trị thành bảng mới <code class="inline-code">PHONG_DIADIEM(MaPhg, DiaDiem)</code>.</td>
               </tr>
               <tr>
                 <td><strong>2NF</strong></td>
                 <td>Đạt 1NF + Mọi thuộc tính <strong>không khóa</strong> phụ thuộc hàm <strong>đầy đủ</strong> vào khóa.</td>
-                <td>Khóa có ≥ 2 cột (ví dụ <code class="inline-code">AB</code>) nhưng có thuộc tính không khóa chỉ phụ thuộc vào 1 phần khóa (ví dụ <code class="inline-code">A → E</code> hoặc <code class="inline-code">B → C</code>).</td>
-                <td>Tách phần phụ thuộc bộ phận ra bảng riêng <code class="inline-code">R1(<u>A</u>, E)</code>, bỏ <code class="inline-code">E</code> khỏi bảng gốc.</td>
+                <td>Khóa có ≥ 2 cột nhưng có cột không khóa chỉ phụ thuộc 1 phần khóa (vd: <code class="inline-code">DANGKY(<u>MaSV, MaMon</u>, TenMon, Diem)</code> có <code class="inline-code">MaMon → TenMon</code>).</td>
+                <td>Tách phần phụ thuộc bộ phận ra bảng riêng <code class="inline-code">MON(<u>MaMon</u>, TenMon)</code>, bỏ <code class="inline-code">TenMon</code> khỏi bảng gốc.</td>
               </tr>
               <tr>
                 <td><strong>3NF</strong></td>
                 <td>Đạt 2NF + Không có thuộc tính không khóa phụ thuộc <strong>bắc cầu</strong> vào khóa.<br/><em>Định nghĩa tương đương (Slide 75):</em> Mọi <code class="inline-code">X → Y</code> không tầm thường thì <strong>(X là siêu khóa) HOẶC (Y là thuộc tính khóa)</strong>.</td>
-                <td>Tồn tại <code class="inline-code">X → Y</code> mà <strong>X KHÔNG phải siêu khóa</strong> VÀ <strong>Y KHÔNG phải thuộc tính khóa</strong> (thường là <em>không khóa → không khóa</em>, ví dụ <code class="inline-code">Madv → Tendv</code>).</td>
-                <td>Tách <code class="inline-code">R1(<u>X</u>, Y)</code> thành bảng riêng, xóa <code class="inline-code">Y</code> khỏi bảng gốc (giữ lại <code class="inline-code">X</code> làm khóa ngoại!).</td>
+                <td>Tồn tại <code class="inline-code">X → Y</code> mà <strong>X KHÔNG phải siêu khóa</strong> VÀ <strong>Y KHÔNG phải thuộc tính khóa</strong> (vd: <code class="inline-code">NHANVIEN(<u>MaNV</u>, TenNV, MaDV, TenDV)</code> có <code class="inline-code">MaNV → MaDV → TenDV</code>).</td>
+                <td>Tách <code class="inline-code">DONVI(<u>MaDV</u>, TenDV)</code> thành bảng riêng, xóa <code class="inline-code">TenDV</code> khỏi bảng gốc (giữ lại <code class="inline-code">MaDV</code> làm khóa ngoại!).</td>
               </tr>
               <tr>
                 <td><strong>BCNF</strong></td>
                 <td>Mọi <code class="inline-code">X → Y</code> không tầm thường thì <strong>X BẮT BUỘC LÀ SIÊU KHÓA</strong> (bỏ luôn điều kiện du di "Y là thuộc tính khóa" của 3NF!).</td>
-                <td>Tồn tại <code class="inline-code">X → Y</code> mà <strong>X KHÔNG phải siêu khóa</strong> (kể cả khi Y là thuộc tính khóa! Ví dụ: khóa <code class="inline-code">AB</code> nhưng có <code class="inline-code">E → B</code>).</td>
-                <td>Tách <code class="inline-code">R1(<u>X</u>, Y)</code>; bảng gốc bỏ <code class="inline-code">Y</code> nhưng giữ <code class="inline-code">X</code> (Slide 83–86).</td>
+                <td>Tồn tại <code class="inline-code">X → Y</code> mà <strong>X KHÔNG phải siêu khóa</strong> (kể cả khi Y là thuộc tính khóa! Vd: <code class="inline-code">LICHHOC(MaSV, MonHoc, MaGV)</code> có khóa <code class="inline-code">(MaSV, MonHoc)</code> &amp; <code class="inline-code">(MaSV, MaGV)</code> nhưng có <code class="inline-code">MaGV → MonHoc</code>).</td>
+                <td>Tách <code class="inline-code">GV_MON(<u>MaGV</u>, MonHoc)</code>; bảng gốc bỏ <code class="inline-code">MonHoc</code> nhưng giữ <code class="inline-code">MaGV</code> (Slide 83–86).</td>
               </tr>
             </tbody>
           </table>
@@ -1650,12 +1727,12 @@ GROUP BY MONTH(orderDate);</pre>
         <div class="step-box">
           <strong>Bước kiểm tra 10 giây của Cô Yến:</strong><br/>
           1. Tìm <strong>TẤT CẢ các khóa</strong> của R → biết ngay đâu là <strong>Thuộc tính khóa</strong> (Prime) và đâu là <strong>Không khóa</strong> (Non-prime).<br/>
-          2. Nếu mọi khóa đều chỉ có <strong>1 thuộc tính</strong> → <strong>chắc chắn đạt 2NF!</strong> (Vì 1 cột thì làm gì có "một phần"!).<br/>
+          2. Nếu mọi khóa đều chỉ có <strong>1 thuộc tính</strong> → <strong>chắc chắn đạt 2NF!</strong> (Vì 1 cột thì làm gì có "một phần"! <em>VD: <code class="inline-code">NHANVIEN(<u>MaNV</u>, TenNV, MaPhg, TenPhg)</code> có khóa 1 cột <code class="inline-code">MaNV</code> nên chắc chắn qua 2NF, chỉ cần kiểm tra 3NF/BCNF</em>).<br/>
           3. Duyệt từng phụ thuộc hàm không tầm thường <code class="inline-code">X → A</code> (đã tách vế phải 1 chữ):<br/>
-          &nbsp;&nbsp;• Nếu <strong>X là siêu khóa</strong> → Qua sạch cả 2NF, 3NF, BCNF!<br/>
+          &nbsp;&nbsp;• Nếu <strong>X là siêu khóa</strong> → Qua sạch cả 2NF, 3NF, BCNF! <em>(VD: <code class="inline-code">NHANVIEN(<u>MaNV</u>, TenNV, Luong)</code> chỉ có <code class="inline-code">MaNV → TenNV, Luong</code> ⇒ đạt thẳng BCNF).</em><br/>
           &nbsp;&nbsp;• Nếu <strong>X KHÔNG là siêu khóa</strong>, xem tiếp chữ <strong>A</strong>:<br/>
           &nbsp;&nbsp;&nbsp;&nbsp;- Nếu <strong>A LÀ thuộc tính khóa</strong> → <strong>Đạt 3NF, nhưng KHÔNG đạt BCNF!</strong> (Ví dụ kinh điển Slide 88: <code class="inline-code">R(A,B,C,D,E), F={AB→CDE, E→B}</code> có 2 khóa <code class="inline-code">AB, AE</code>; <code class="inline-code">E→B</code> có B là thuộc tính khóa nên đạt 3NF, không đạt BCNF!).<br/>
-          &nbsp;&nbsp;&nbsp;&nbsp;- Nếu <strong>A là thuộc tính KHÔNG khóa</strong> → Chắc chắn <strong>KHÔNG đạt 3NF</strong>! Hỏi tiếp: X có phải <em>tập con thực sự</em> của 1 khóa nào đó không? Nếu CÓ → hỏng luôn từ <strong>2NF</strong> (chỉ đạt 1NF)! Nếu KHÔNG → đạt <strong>2NF</strong> (nhưng hỏng 3NF).
+          &nbsp;&nbsp;&nbsp;&nbsp;- Nếu <strong>A là thuộc tính KHÔNG khóa</strong> → Chắc chắn <strong>KHÔNG đạt 3NF</strong>! Hỏi tiếp: X có phải <em>tập con thực sự</em> của 1 khóa nào đó không? Nếu CÓ → hỏng luôn từ <strong>2NF</strong> (chỉ đạt 1NF — vd: khóa <code class="inline-code">(MaSV, MaMon)</code> nhưng có <code class="inline-code">MaMon → TenMon</code>)! Nếu KHÔNG → đạt <strong>2NF</strong> (nhưng hỏng 3NF — vd: <code class="inline-code">MaGV → TenGV</code>).
         </div>
         <div class="step-box">
           <strong>🔎 Ví dụ tách bảng từng bước 1NF → 2NF → 3NF (Nhìn 1 lần thuộc luôn!):</strong><br/>
@@ -1676,7 +1753,7 @@ GROUP BY MONTH(orderDate);</pre>
         <ul>
           <li><strong>1. Nối không mất mát thông tin (Lossless Join — không sinh ra bộ giả):</strong> Khi nối tự nhiên các bảng con lại phải thu đúng bảng ban đầu (nếu tách bừa như Slide 59 <code class="inline-code">R1(Ho,Dem,Ten,Diadiem)</code> và <code class="inline-code">R2(Manv,DuAn,Diadiem)</code> sẽ đẻ ra hàng loạt dòng sai sự thật vì <code class="inline-code">Diadiem</code> không phải khóa của bên nào!).<br/>
           <em>Điều kiện nối không mất mát khi tách R thành R1, R2:</em> <code class="inline-code">(R1 ∩ R2) → R1</code> HOẶC <code class="inline-code">(R1 ∩ R2) → R2</code>.</li>
-          <li><strong>2. Bảo toàn phụ thuộc hàm (Dependency Preservation):</strong> Mọi phụ thuộc hàm ban đầu đều kiểm tra được trong từng bảng con mà không cần nối lại.</li>
+          <li><strong>2. Bảo toàn phụ thuộc hàm (Dependency Preservation):</strong> Mọi phụ thuộc hàm ban đầu đều kiểm tra được trong từng bảng con mà không cần nối lại. <em>Ví dụ:</em> tách <code class="inline-code">NHANVIEN(MaNV, TenNV, MaDV, TenDV)</code> thành <code class="inline-code">NV(MaNV, TenNV, MaDV)</code> và <code class="inline-code">DV(MaDV, TenDV)</code> giúp kiểm tra <code class="inline-code">MaNV → TenNV, MaDV</code> ngay ở bảng <code class="inline-code">NV</code> và <code class="inline-code">MaDV → TenDV</code> ngay ở bảng <code class="inline-code">DV</code>.</li>
         </ul>
 
         <div class="step-box">
@@ -1689,9 +1766,9 @@ GROUP BY MONTH(orderDate);</pre>
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Sự thật hay hỏi Đúng/Sai giữa 3NF, BCNF &amp; Phi chuẩn hóa</div>
           <p style="margin:0;">• Chuẩn hóa về <strong>3NF</strong>: <strong>LUÔN</strong> đảm bảo được đồng thời cả <em>Nối không mất mát</em> VÀ <em>Bảo toàn phụ thuộc hàm</em>.<br/>
-          • Chuẩn hóa về <strong>BCNF</strong>: Luôn đảm bảo <em>Nối không mất mát</em>, nhưng <strong>KHÔNG PHẢI LÚC NÀO cũng bảo toàn được phụ thuộc hàm</strong>!<br/>
-          • <strong>Mẹo nhớ nhanh:</strong> Mọi quan hệ 1NF chỉ có đúng <strong>2 thuộc tính</strong> luôn luôn đạt <strong>BCNF</strong>!<br/>
-          • <strong>Thực tế (Phi chuẩn hóa — Denormalization):</strong> Đôi khi hệ thống lớn cố ý chấp nhận dư thừa nhẹ (vi phạm 3NF/BCNF) để giảm số phép <code class="inline-code">JOIN</code> và <strong>tăng tốc độ đọc truy vấn</strong>.</p>
+          • Chuẩn hóa về <strong>BCNF</strong>: Luôn đảm bảo <em>Nối không mất mát</em>, nhưng <strong>KHÔNG PHẢI LÚC NÀO cũng bảo toàn được phụ thuộc hàm</strong>! <em>Ví dụ kinh điển:</em> <code class="inline-code">R(A, B, C)</code> với <code class="inline-code">F = { AB → C, C → B }</code> tách về BCNF thành <code class="inline-code">R1(<u>C</u>, B)</code> và <code class="inline-code">R2(<u>A, C</u>)</code> (nối không mất thông tin, nhưng mất luôn <code class="inline-code">AB → C</code> vì A và B nằm ở 2 bảng khác nhau!).<br/>
+          • <strong>Mẹo nhớ nhanh:</strong> Mọi quan hệ 1NF chỉ có đúng <strong>2 thuộc tính</strong> luôn luôn đạt <strong>BCNF</strong>! <em>Ví dụ:</em> <code class="inline-code">R(A, B)</code> chỉ có thể có <code class="inline-code">A → B</code> hoặc <code class="inline-code">B → A</code>; hễ có cái nào thì vế trái lập tức là khóa của R ⇒ luôn đạt BCNF.<br/>
+          • <strong>Thực tế (Phi chuẩn hóa — Denormalization):</strong> Đôi khi hệ thống lớn cố ý chấp nhận dư thừa nhẹ (vi phạm 3NF/BCNF) để giảm số phép <code class="inline-code">JOIN</code> và <strong>tăng tốc độ đọc truy vấn</strong>. <em>Ví dụ:</em> lưu sẵn cột <code class="inline-code">TongTien</code> ngay trong bảng <code class="inline-code">HOADON</code> (dù tính được từ <code class="inline-code">SUM</code> bảng <code class="inline-code">CHITIET_HD</code>) để đỡ <code class="inline-code">JOIN</code> hàng triệu dòng mỗi lần mở báo cáo doanh thu!</p>
         </div>
       </div>
     `,
