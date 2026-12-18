@@ -1649,6 +1649,162 @@ pre.code-block {
   font-size: 0.9rem;
 }
 
+/* ---------- Visual Example Mini-Tables (Lectures) ---------- */
+.ex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0.55rem 0;
+}
+
+.ex-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.75rem;
+  margin: 0.55rem 0;
+}
+
+.ex-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+  margin: 0.55rem 0;
+}
+
+.ex-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  min-width: 155px;
+  flex: 0 1 auto;
+}
+
+.ex-card.ex-ok {
+  border-color: #6EE7B7;
+  background: #F0FDF4;
+}
+
+.ex-card.ex-err {
+  border-color: #FCA5A5;
+  background: #FEF2F2;
+}
+
+.ex-card.ex-warn {
+  border-color: #FCD34D;
+  background: #FFFBEB;
+}
+
+.ex-card-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--uet-navy);
+  margin-bottom: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ex-meta {
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: var(--uet-navy);
+}
+
+.ex-card.ex-ok .ex-meta {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.ex-card.ex-err .ex-meta {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.ex-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  background: #FFFFFF;
+}
+
+.ex-tbl th,
+.ex-tbl td {
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.52rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ex-tbl th {
+  background: #1E3A5F;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.ex-tbl th u {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.ex-tbl tbody tr:nth-child(even) {
+  background: #F8FAFC;
+}
+
+.ex-tbl tr.row-ok td {
+  background: #ECFDF5;
+}
+
+.ex-tbl tr.row-err td {
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.ex-tbl tr.row-warn td {
+  background: #FFFBEB;
+}
+
+.cell-null {
+  color: var(--uet-red);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.cell-dup {
+  background: #FEF3C7 !important;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.cell-hi {
+  background: #D1FAE5 !important;
+  font-weight: 700;
+  color: #065F46;
+}
+
+.ex-arrow {
+  align-self: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--uet-navy);
+  padding: 0 0.15rem;
+}
+
+.ex-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .lecture-layout,
