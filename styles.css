@@ -1660,15 +1660,15 @@ pre.code-block {
 
 .ex-grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
   margin: 0.55rem 0;
 }
 
 .ex-grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
   margin: 0.55rem 0;
 }
 
@@ -1809,6 +1809,11 @@ pre.code-block {
 @media (max-width: 960px) {
   .lecture-layout,
   .exam-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .ex-grid-2,
+  .ex-grid-3 {
     grid-template-columns: 1fr;
   }
 
