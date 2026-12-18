@@ -897,10 +897,10 @@
 
     const raQuestions = raExam.essay
       .filter((q) => q.type === "ra")
-      .map((q, idx) => ({ ...q, id: `rand-ra${idx + 1}`, code: `ĐSQH ${idx + 1}` }));
+      .map((q, idx) => ({ ...q, sourceId: q.id, id: `rand-ra${idx + 1}`, code: `ĐSQH ${idx + 1}` }));
     const sqlQuestions = sqlExam.essay
       .filter((q) => q.type === "sql")
-      .map((q, idx) => ({ ...q, id: `rand-sql${idx + 1}`, code: `SQL ${idx + 1}` }));
+      .map((q, idx) => ({ ...q, sourceId: q.id, id: `rand-sql${idx + 1}`, code: `SQL ${idx + 1}` }));
 
     const focusLabel =
       focus === "ch3" ? "Ưu tiên Chương 3 & MySQL" : focus === "ch4" ? "Ưu tiên Chương 4 & Chuẩn hóa" : "Cân bằng Chương 3 & 4";
@@ -1224,9 +1224,9 @@
     // Bind symbol insert buttons
     container.querySelectorAll(".sym-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (examRuntime.submitted) return;
         const ta = document.getElementById(btn.dataset.target);
-        if (ta) insertAtCursor(ta, btn.dataset.insert);
+        if (!ta || ta.disabled) return;
+        insertAtCursor(ta, btn.dataset.insert);
       });
     });
 
@@ -1272,6 +1272,14 @@
 
       if (examRuntime.submitted && item.kind === "obj") {
         btn.classList.add(isObjCorrect(item.q, examRuntime.answers[item.id]) ? "graded-ok" : "graded-err");
+      } else if (examRuntime.submitted && item.kind === "essay") {
+        const set = examRuntime.rubricChecked[item.id] || new Set();
+        let sc = 0;
+        set.forEach((idx) => (sc += item.q.rubric[idx].pts));
+        sc = round2(sc);
+        if (sc >= item.q.points) btn.classList.add("graded-ok");
+        else if (sc > 0) btn.classList.add("graded-partial");
+        else btn.classList.add("graded-err");
       } else if (examRuntime.flags.has(item.id)) {
         btn.classList.add("flagged");
       } else if (hasAns) {
@@ -1372,52 +1380,122 @@
     });
 
     examRuntime.objScore = round2(objScore);
+    examRuntime.objCorrectCount = objCorrectCount;
 
-    // Reveal essay model answers & interactive rubric
-    ex.essay.forEach((q) => {
-      examRuntime.rubricChecked[q.id] = new Set();
-      const userText = (examRuntime.answers[q.id] || "").toLowerCase();
-      const matchedKw = q.keywords.filter((kw) => userText.includes(kw.toLowerCase()));
-      const kwHint =
-        userText.trim().length === 0
-          ? `<span style="color:var(--err-text);">Em chưa điền câu này — đọc kỹ đáp án của cô bên dưới nhé!</span>`
-          : `Gợi ý rà nhanh: bài em có nhắc tới <strong>${matchedKw.length}/${q.keywords.length}</strong> từ khóa trọng tâm (${matchedKw.map((k) => `<code>${escapeHtml(k)}</code>`).join(", ") || "chưa có"}).`;
+    // Auto-grade each essay question & render verdict + re-grade + manual rubric override
+    function renderEssayGrading(q) {
+      const userRaw = examRuntime.answers[q.id] || "";
+      const graded = window.ESSAY_GRADER
+        ? window.ESSAY_GRADER.gradeEssay(q, userRaw)
+        : {
+            score: 0,
+            maxScore: q.points,
+            empty: !userRaw.trim(),
+            checkedIndices: [],
+            items: q.rubric.map((r) => ({ pts: r.pts, text: r.text, ok: false, reason: "Không có bộ chấm" })),
+            traps: []
+          };
+
+      examRuntime.rubricChecked[q.id] = new Set(graded.checkedIndices);
+
+      const agCls = graded.score >= q.points ? "ag-full" : graded.score > 0 ? "ag-partial" : "ag-zero";
+      const agBadgeCls = graded.score >= q.points ? "pill-ok" : graded.score > 0 ? "pill-warn" : "pill-red";
+      const passedCount = graded.checkedIndices.length;
+
+      const agItemsHtml = graded.items
+        .map(
+          (it) => `
+          <li class="${it.ok ? "ag-ok" : "ag-miss"}">
+            <span>${it.ok ? "✓" : "✗"}</span>
+            <span><strong>[${it.ok ? `+${it.pts}đ` : "0đ"}]</strong> ${escapeHtml(it.reason)}</span>
+          </li>`
+        )
+        .join("");
+
+      const trapsHtml = graded.traps.length
+        ? `<div class="ag-traps">${graded.traps.map((t) => `<div>${escapeHtml(t)}</div>`).join("")}</div>`
+        : "";
 
       const rubricHtml = q.rubric
-        .map(
-          (item, idx) => `
+        .map((item, idx) => {
+          const isChecked = examRuntime.rubricChecked[q.id].has(idx);
+          return `
           <label class="rubric-item">
-            <input type="checkbox" class="rubric-cb" data-qid="${q.id}" data-idx="${idx}" />
+            <input type="checkbox" class="rubric-cb" data-qid="${q.id}" data-idx="${idx}" ${isChecked ? "checked" : ""} />
             <span><strong>[+${item.pts}đ]</strong> ${escapeHtml(item.text)}</span>
-          </label>`
-        )
+          </label>`;
+        })
         .join("");
 
       const exp = document.getElementById("exp-" + q.id);
       exp.style.display = "block";
       exp.innerHTML = `
+        <div class="autograde-card ${agCls}">
+          <div class="ag-head">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <strong style="color:var(--uet-navy);">🤖 Hệ thống tự động chấm:</strong>
+              <span class="pill ${agBadgeCls}" id="ag-score-${q.id}">${graded.score.toFixed(2)} / ${q.points}đ (${passedCount}/${q.rubric.length} ý đạt)</span>
+            </div>
+            <div class="ag-actions">
+              <button type="button" class="btn btn-secondary btn-sm btn-edit-regrade" data-qid="${q.id}">✏️ Sửa &amp; Chấm lại</button>
+            </div>
+          </div>
+          <ul class="ag-list">${agItemsHtml}</ul>
+          ${trapsHtml}
+        </div>
         <div class="explain-box" style="border-left-color:#059669;">
-          <div style="font-size:0.86rem;margin-bottom:0.45rem;">${kwHint}</div>
           <strong>Đáp án chuẩn của Cô Yến:</strong>
           <pre class="code-block" style="margin:0.45rem 0;">${escapeHtml(q.modelAnswer)}</pre>
           <p style="margin:0.35rem 0 0;color:var(--warn-text);"><strong>⚠ Lưu ý chấm bài:</strong> ${escapeHtml(q.note)}</p>
         </div>
         <div class="rubric-box">
-          <strong style="color:var(--info-text);">📋 Em tự chấm theo barem (tích vào ý em làm đúng, tổng điểm tự cộng lên đầu trang):</strong>
+          <strong style="color:var(--info-text);">📋 Barem chi tiết (đã tự động tích — em có thể chỉnh tay nếu viết cách tương đương khác):</strong>
           <div style="margin-top:0.35rem;">${rubricHtml}</div>
         </div>
       `;
-    });
 
-    container.querySelectorAll(".rubric-cb").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        const set = examRuntime.rubricChecked[cb.dataset.qid];
-        const idx = Number(cb.dataset.idx);
-        if (cb.checked) set.add(idx);
-        else set.delete(idx);
-        updateScoreBanner(objCorrectCount);
+      exp.querySelectorAll(".rubric-cb").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const set = examRuntime.rubricChecked[q.id];
+          const idx = Number(cb.dataset.idx);
+          if (cb.checked) set.add(idx);
+          else set.delete(idx);
+          let curSc = 0;
+          set.forEach((i) => (curSc += q.rubric[i].pts));
+          curSc = round2(curSc);
+          const badge = document.getElementById("ag-score-" + q.id);
+          if (badge) {
+            badge.textContent = `${curSc.toFixed(2)} / ${q.points}đ (${set.size}/${q.rubric.length} ý đạt)`;
+            badge.className = "pill " + (curSc >= q.points ? "pill-ok" : curSc > 0 ? "pill-warn" : "pill-red");
+          }
+          updateScoreBanner(examRuntime.objCorrectCount);
+          renderPalette();
+        });
       });
-    });
+
+      const editBtn = exp.querySelector(".btn-edit-regrade");
+      if (editBtn) {
+        editBtn.addEventListener("click", () => {
+          const ta = document.getElementById("ta-" + q.id);
+          if (!ta) return;
+          if (ta.disabled) {
+            ta.disabled = false;
+            ta.focus();
+            editBtn.textContent = "⚡ Chấm lại tự động";
+            editBtn.classList.remove("btn-secondary");
+            editBtn.classList.add("btn-ok");
+          } else {
+            examRuntime.answers[q.id] = ta.value;
+            ta.disabled = true;
+            renderEssayGrading(q);
+            updateScoreBanner(examRuntime.objCorrectCount);
+            renderPalette();
+          }
+        });
+      }
+    }
+
+    ex.essay.forEach((q) => renderEssayGrading(q));
 
     updateScoreBanner(objCorrectCount);
     renderPalette();
@@ -1467,7 +1545,7 @@
       <div class="score-summary-card">
         <h3 style="margin:0;color:var(--uet-navy);">🎓 Phiếu Kết Quả — ${escapeHtml(ex.title)}</h3>
         <p style="margin:0.35rem 0 0;font-size:0.9rem;color:var(--text-secondary);">
-          Phần Trắc nghiệm đã chấm tự động. Em nhớ kéo xuống <strong>tích vào các ô barem</strong> ở 8 câu Tự luận để tổng điểm cập nhật chính xác nhé!
+          🤖 Hệ thống đã <strong>tự động chấm trọn bộ 10.0 điểm</strong> (cả Trắc nghiệm 5.0đ lẫn Tự luận ĐSQH &amp; SQL 5.0đ theo từng ý barem)! Em có thể bấm <strong>✏️ Sửa &amp; Chấm lại</strong> ngay trên từng câu tự luận để luyện sửa lỗi.
         </p>
         <div class="score-grid">
           <div class="score-tile">
@@ -1480,11 +1558,11 @@
           </div>
           <div class="score-tile">
             <div class="score-val">${raScore.toFixed(2)} / 2.5</div>
-            <div class="score-label">Tự luận ĐSQH (tự chấm)</div>
+            <div class="score-label">Tự luận ĐSQH (tự động chấm)</div>
           </div>
           <div class="score-tile">
             <div class="score-val">${sqlScore.toFixed(2)} / 2.5</div>
-            <div class="score-label">Tự luận SQL (tự chấm)</div>
+            <div class="score-label">Tự luận SQL (tự động chấm)</div>
           </div>
         </div>
         <div class="callout callout-analogy" style="margin:0.5rem 0 0;">
