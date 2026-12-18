@@ -731,6 +731,269 @@
     return Math.round(n * 100) / 100;
   }
 
+  // ==========================================================================
+  // BỘ XÁC THỰC CHẠY THỬ THỰC TẾ TRÊN CSDL MẪU (RA_ENGINE & SQL_ENGINE)
+  // ==========================================================================
+  const EXPECTED_CACHE = {};
+
+  function normValKey(v) {
+    if (v === null || v === undefined) return "NULL";
+    if (typeof v === "number") return "N:" + (Math.round(v * 1e4) / 1e4);
+    const s = String(v).trim();
+    if (!/^\d{4}-\d{2}-\d{2}/.test(s) && s !== "" && !Number.isNaN(Number(s))) {
+      return "N:" + (Math.round(Number(s) * 1e4) / 1e4);
+    }
+    return "S:" + s.toLowerCase();
+  }
+
+  function rowKey(row) {
+    return row.map(normValKey).join(" || ");
+  }
+
+  function formatCell(v) {
+    if (v === null || v === undefined) return "NULL";
+    if (typeof v === "number") {
+      return Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);
+    }
+    return String(v);
+  }
+
+  function cmpSortVal(a, b) {
+    if (a === null || a === undefined) return b === null || b === undefined ? 0 : -1;
+    if (b === null || b === undefined) return 1;
+    if (typeof a === "number" && typeof b === "number") {
+      if (Math.abs(a - b) < 1e-6) return 0;
+      return a < b ? -1 : 1;
+    }
+    const sa = String(a).trim(), sb = String(b).trim();
+    if (sa === sb) return 0;
+    return sa < sb ? -1 : 1;
+  }
+
+  function getExpectedResult(key, isRa) {
+    if (EXPECTED_CACHE[key]) return EXPECTED_CACHE[key];
+    const specs = window.ESSAY_QUESTION_SPECS;
+    const dbs = window.ESSAY_TEST_DBS;
+    if (!specs || !dbs || !specs[key]) return null;
+    const spec = specs[key];
+    const db = dbs[spec.db];
+    if (!db) return null;
+    const engine = isRa ? window.RA_ENGINE : window.SQL_ENGINE;
+    if (!engine) return null;
+    const res = engine.execute(spec.ref, db);
+    if (!res.ok) return null;
+    EXPECTED_CACHE[key] = { spec, db, res };
+    return EXPECTED_CACHE[key];
+  }
+
+  function runExecutionCheck(key, q, rawText) {
+    const isRa = q.type === "ra";
+    const expBundle = getExpectedResult(key, isRa);
+    if (!expBundle) return null;
+
+    const { spec, db, res: expected } = expBundle;
+    const engine = isRa ? window.RA_ENGINE : window.SQL_ENGINE;
+    const actual = engine.execute(rawText, db);
+
+    if (!actual.ok) {
+      return {
+        status: "error",
+        reason: "runtime_error",
+        msg: actual.error,
+        diagnostics: actual.diagnostics || [],
+        expected: { cols: expected.cols, rows: expected.rows },
+        actual: null
+      };
+    }
+
+    const diagnostics = actual.diagnostics || [];
+    const baseRefs = actual.referencedBaseTables || [];
+    if (baseRefs.length === 0) {
+      return {
+        status: "error",
+        reason: "no_base_table",
+        msg: "Câu truy vấn chưa tham chiếu bảng dữ liệu nào trong lược đồ đề bài!",
+        diagnostics,
+        expected: { cols: expected.cols, rows: expected.rows },
+        actual: { cols: actual.cols, rows: actual.rows }
+      };
+    }
+
+    // Check column count
+    if (actual.cols.length !== expected.cols.length) {
+      return {
+        status: "mismatch",
+        reason: "wrong_cols",
+        msg: `Sai số cột kết quả: bài em trả về ${actual.cols.length} cột (${actual.cols.join(", ")}) nhưng đề yêu cầu ${expected.cols.length} cột (${expected.cols.join(", ")}).`,
+        diagnostics,
+        expected: { cols: expected.cols, rows: expected.rows },
+        actual: { cols: actual.cols, rows: actual.rows },
+        missingRows: [],
+        extraRows: []
+      };
+    }
+
+    // Align columns by column name (case-insensitive) when all expected names match uniquely, else positional
+    let colOrder = expected.cols.map((_, i) => i);
+    const actLow = actual.cols.map((c) => String(c || "").trim().toLowerCase());
+    const expLow = expected.cols.map((c) => String(c || "").trim().toLowerCase());
+    const mapped = expLow.map((ec) => actLow.indexOf(ec));
+    if (mapped.every((idx) => idx !== -1) && new Set(mapped).size === mapped.length) {
+      colOrder = mapped;
+    }
+
+    const alignedActualRows = actual.rows.map((r) => colOrder.map((i) => r[i]));
+
+    // Multiset comparison (catches duplicates when DISTINCT is missing, wrong rows, missing rows, extra rows!)
+    const expCounts = new Map();
+    const expSample = new Map();
+    for (const r of expected.rows) {
+      const k = rowKey(r);
+      expCounts.set(k, (expCounts.get(k) || 0) + 1);
+      if (!expSample.has(k)) expSample.set(k, r);
+    }
+
+    const actCounts = new Map();
+    const actSample = new Map();
+    for (const r of alignedActualRows) {
+      const k = rowKey(r);
+      actCounts.set(k, (actCounts.get(k) || 0) + 1);
+      if (!actSample.has(k)) actSample.set(k, r);
+    }
+
+    const missingRows = [];
+    for (const [k, cnt] of expCounts.entries()) {
+      const got = actCounts.get(k) || 0;
+      for (let d = 0; d < cnt - got; d++) missingRows.push(expSample.get(k));
+    }
+
+    const extraRows = [];
+    for (const [k, cnt] of actCounts.entries()) {
+      const want = expCounts.get(k) || 0;
+      for (let d = 0; d < cnt - want; d++) extraRows.push(actSample.get(k));
+    }
+
+    if (missingRows.length > 0 || extraRows.length > 0) {
+      let msg;
+      if (alignedActualRows.length === 0) {
+        msg = `Kết quả chạy thử ra 0 DÒNG (rỗng!), trong khi đáp án chuẩn có ${expected.rows.length} dòng!`;
+      } else if (extraRows.length > 0 && missingRows.length === 0) {
+        // Check if extra rows are duplicates of valid rows (missing DISTINCT!)
+        const allDup = extraRows.every((r) => expCounts.has(rowKey(r)));
+        msg = allDup
+          ? `Kết quả bị TRÙNG LẶP thêm ${extraRows.length} dòng (ra ${alignedActualRows.length} dòng thay vì ${expected.rows.length} dòng — kiểm tra lại DISTINCT / phép nối)!`
+          : `Kết quả bị DƯ ${extraRows.length} dòng sai (ra ${alignedActualRows.length} dòng thay vì ${expected.rows.length} dòng)!`;
+      } else if (missingRows.length > 0 && extraRows.length === 0) {
+        msg = `Kết quả bị THIẾU ${missingRows.length} dòng đúng (chỉ ra ${alignedActualRows.length}/${expected.rows.length} dòng)!`;
+      } else {
+        msg = `Kết quả SAI dữ liệu: thiếu ${missingRows.length} dòng đúng và dư ${extraRows.length} dòng sai!`;
+      }
+      return {
+        status: "mismatch",
+        reason: "wrong_rows",
+        msg,
+        diagnostics,
+        expected: { cols: expected.cols, rows: expected.rows },
+        actual: { cols: actual.cols, rows: alignedActualRows },
+        missingRows,
+        extraRows
+      };
+    }
+
+    // Check ordering if question explicitly requires ORDER BY
+    if (spec.orderMatters && typeof spec.sortCol === "number" && alignedActualRows.length > 1) {
+      let orderOk = true;
+      for (let i = 1; i < alignedActualRows.length; i++) {
+        const c = cmpSortVal(alignedActualRows[i - 1][spec.sortCol], alignedActualRows[i][spec.sortCol]);
+        if (spec.sortDir === "DESC" && c < 0) { orderOk = false; break; }
+        if (spec.sortDir === "ASC" && c > 0) { orderOk = false; break; }
+      }
+      if (!orderOk) {
+        return {
+          status: "mismatch",
+          reason: "wrong_order",
+          msg: `Đúng đủ ${expected.rows.length} dòng nhưng SAI THỨ TỰ SẮP XẾP (đề yêu cầu sắp xếp ${spec.sortDir === "DESC" ? "giảm dần DESC" : "tăng dần ASC"})!`,
+          diagnostics,
+          expected: { cols: expected.cols, rows: expected.rows },
+          actual: { cols: actual.cols, rows: alignedActualRows },
+          missingRows: [],
+          extraRows: []
+        };
+      }
+    }
+
+    return {
+      status: "match",
+      reason: "exact_match",
+      msg: `Chạy thử trên CSDL mẫu: KHỚP 100% (${alignedActualRows.length}/${expected.rows.length} dòng, đúng ${expected.cols.length} cột)!`,
+      diagnostics,
+      expected: { cols: expected.cols, rows: expected.rows },
+      actual: { cols: actual.cols, rows: alignedActualRows },
+      missingRows: [],
+      extraRows: []
+    };
+  }
+
+  // Pick which rubric item best corresponds to an execution failure when structural regexes all passed
+  function pickTargetRubricIndex(items, exec) {
+    const foldText = (s) => foldVi(String(s || "").toLowerCase());
+    const findPassing = (re) => items.findIndex((it) => it.ok && re.test(foldText(it.text)));
+
+    if (exec.reason === "wrong_order") {
+      const idx = findPassing(/order\s*by|sap\s*xep|desc|asc|tang\s*dan|giam\s*dan/);
+      if (idx !== -1) return idx;
+    }
+    if (exec.reason === "wrong_cols") {
+      const idx = findPassing(/chieu|chon\s*dung|hien\s*thi|cot|pi\b|π/);
+      if (idx !== -1) return idx;
+    }
+    // Check self_op diagnostic first (e.g., SV_L01 ∩ SV_L01 -> fail the ∩ rubric item!)
+    const selfOp = (exec.diagnostics || []).find((d) => d.type === "self_op");
+    if (selfOp) {
+      const opPatterns = {
+        "∩": /∩|giao|ca\s*hai/,
+        "−": /−|tru\b|khong\s*co|chua/,
+        "÷": /÷|chia|tat\s*ca/,
+        "∪": /∪|hop\b/
+      };
+      const pat = opPatterns[selfOp.op];
+      if (pat) {
+        const idx = findPassing(pat);
+        if (idx !== -1) return idx;
+      }
+    }
+    // Check runtime error keywords
+    if (exec.status === "error") {
+      const errFold = foldText(exec.msg);
+      if (/1248|dan\s*xuat|bi\s*danh/.test(errFold)) {
+        const idx = findPassing(/dan\s*xuat|bi\s*danh|as\s*t|avg/);
+        if (idx !== -1) return idx;
+      }
+      if (/having|ham\s*nhom/.test(errFold)) {
+        const idx = findPassing(/having|gom\s*nhom|group\s*by/);
+        if (idx !== -1) return idx;
+      }
+      if (/chia|÷/.test(errFold)) {
+        const idx = findPassing(/chia|÷/);
+        if (idx !== -1) return idx;
+      }
+      if (/kha\s*hop|∩|−|∪/.test(errFold)) {
+        const idx = findPassing(/kha\s*hop|tru|giao|∩|−/);
+        if (idx !== -1) return idx;
+      }
+    }
+    // Otherwise pick the highest-point item that is currently passing
+    let bestIdx = -1;
+    let bestPts = -1;
+    items.forEach((it, idx) => {
+      if (it.ok && it.pts > bestPts) {
+        bestPts = it.pts;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx !== -1 ? bestIdx : items.length - 1;
+  }
+
   function gradeEssay(q, rawText) {
     const key = q.sourceId || q.id;
     const rule = RULES[key];
@@ -743,7 +1006,8 @@
         empty: true,
         checkedIndices: [],
         items: q.rubric.map((r) => ({ pts: r.pts, text: r.text, ok: false, reason: "Chưa viết câu trả lời" })),
-        traps: []
+        traps: [],
+        exec: null
       };
     }
 
@@ -762,6 +1026,16 @@
       });
     }
 
+    // 1. Run REAL execution engine on the adversarial sample database!
+    const exec = runExecutionCheck(key, q, trimmed);
+    if (exec && Array.isArray(exec.diagnostics)) {
+      exec.diagnostics.forEach((d) => {
+        const m = "⚠️ " + d.msg;
+        if (!traps.includes(m)) traps.push(m);
+      });
+    }
+
+    // 2. Evaluate structural rubric items
     let items = [];
     if (rule && Array.isArray(rule.checks) && rule.checks.length === q.rubric.length) {
       items = q.rubric.map((r, i) => {
@@ -769,7 +1043,6 @@
         return { pts: r.pts, text: r.text, ok: !!res.ok, reason: res.reason };
       });
     } else {
-      // Safe fallback if ever invoked on an unmapped custom essay
       const lower = ctx.fold;
       const kws = q.keywords || [];
       const hits = kws.filter((k) => lower.includes(foldVi(k.toLowerCase()))).length;
@@ -781,6 +1054,62 @@
         ok: i < passCount,
         reason: i < passCount ? "Khớp từ khóa trọng tâm" : "Chưa đủ từ khóa trọng tâm"
       }));
+    }
+
+    // 3. Reconcile REAL execution verdict with rubric items (NO false 100% passes, AND accept valid alternative ways!)
+    if (exec) {
+      const hasSelfOp = (exec.diagnostics || []).some((d) => d.type === "self_op");
+
+      if (exec.status === "match" && !hasSelfOp) {
+        // Real execution matched 100% of rows, columns & ordering!
+        // Accept any equivalent alternative syntax (e.g. CTE, Double NOT EXISTS, T1-T2 division, single-line RA)!
+        items = items.map((it) =>
+          it.ok
+            ? it
+            : { ...it, ok: true, reason: `Đạt (xác thực chạy thử khớp 100% trên CSDL mẫu): ${it.text}` }
+        );
+      } else if (exec.status === "mismatch") {
+        const selfOp = (exec.diagnostics || []).find((d) => d.type === "self_op");
+        const failReason = selfOp
+          ? `${selfOp.msg} (${exec.msg})`
+          : `Sai kết quả khi chạy thử: ${exec.msg}`;
+
+        // Always fail the offending rubric item if self_op detected OR if all regex items blindly passed!
+        const targetIdx = pickTargetRubricIndex(items, exec);
+        if (selfOp || items.every((it) => it.ok)) {
+          items[targetIdx] = { ...items[targetIdx], ok: false, reason: failReason };
+        }
+
+        // If query produced ZERO overlap with expected rows (e.g. 0 rows or 100% wrong rows), cap partial credit <= 50%
+        const expectedTotal = exec.expected ? exec.expected.rows.length : 0;
+        const zeroOverlap = exec.reason === "wrong_rows" && expectedTotal > 0 && exec.missingRows.length >= expectedTotal;
+        if (zeroOverlap) {
+          const cap = round2(q.points * 0.5);
+          let cur = items.reduce((s, it) => s + (it.ok ? it.pts : 0), 0);
+          while (cur > cap + 1e-6) {
+            const idx = pickTargetRubricIndex(items, exec);
+            if (!items[idx].ok) break;
+            items[idx] = { ...items[idx], ok: false, reason: `Chạy thử không ra được dòng đúng nào: ${exec.msg}` };
+            cur = items.reduce((s, it) => s + (it.ok ? it.pts : 0), 0);
+          }
+        }
+      } else if (exec.status === "error") {
+        // Syntax / runtime error: CANNOT get full score; cap at <= 50% (only partial credit for valid pieces)
+        const errReason = `Lỗi cú pháp / chạy thử: ${exec.msg}`;
+        const cap = round2(q.points * 0.5);
+        let cur = items.reduce((s, it) => s + (it.ok ? it.pts : 0), 0);
+        if (items.every((it) => it.ok) || cur > cap + 1e-6) {
+          const firstIdx = pickTargetRubricIndex(items, exec);
+          items[firstIdx] = { ...items[firstIdx], ok: false, reason: errReason };
+          cur = items.reduce((s, it) => s + (it.ok ? it.pts : 0), 0);
+          while (cur > cap + 1e-6) {
+            const idx = pickTargetRubricIndex(items, exec);
+            if (!items[idx].ok) break;
+            items[idx] = { ...items[idx], ok: false, reason: errReason };
+            cur = items.reduce((s, it) => s + (it.ok ? it.pts : 0), 0);
+          }
+        }
+      }
     }
 
     const checkedIndices = [];
@@ -798,12 +1127,14 @@
       empty: false,
       checkedIndices,
       items,
-      traps
+      traps,
+      exec
     };
   }
 
   window.ESSAY_GRADER = {
     gradeEssay,
-    RULES
+    RULES,
+    formatCell
   };
 })();

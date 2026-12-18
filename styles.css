@@ -1388,6 +1388,114 @@ pre.code-block {
   color: var(--err-text);
 }
 
+.ag-exec-box {
+  margin: 0.45rem 0 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  border: 1px solid var(--border);
+}
+
+.ag-exec-ok {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.ag-exec-err {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.ag-exec-head {
+  line-height: 1.45;
+}
+
+.ag-diff-quick {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(153, 27, 27, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.ag-diff-quick code {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.ag-exec-details {
+  margin-top: 0.5rem;
+}
+
+.ag-exec-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--uet-navy);
+  user-select: none;
+}
+
+.ag-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+}
+
+.ag-diff-grid.single {
+  grid-template-columns: 1fr;
+}
+
+.ag-diff-col {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+  color: var(--text-primary);
+}
+
+.ag-diff-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--uet-navy);
+  margin-bottom: 0.35rem;
+}
+
+.ag-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+
+.ag-mini-table th,
+.ag-mini-table td {
+  border: 1px solid var(--border-light);
+  padding: 0.25rem 0.45rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ag-mini-table th {
+  background: #F1F5F9;
+  color: var(--uet-navy);
+  font-weight: 700;
+}
+
+.ag-more-note {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
 .ag-traps {
   margin-top: 0.6rem;
   padding: 0.55rem 0.75rem;

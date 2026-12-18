@@ -1416,6 +1416,75 @@
         ? `<div class="ag-traps">${graded.traps.map((t) => `<div>${escapeHtml(t)}</div>`).join("")}</div>`
         : "";
 
+      function renderMiniTable(title, tableObj, maxRows) {
+        if (!tableObj) return "";
+        const lim = maxRows || 6;
+        const fmt = window.ESSAY_GRADER && window.ESSAY_GRADER.formatCell ? window.ESSAY_GRADER.formatCell : (v) => (v === null || v === undefined ? "NULL" : String(v));
+        const headHtml = tableObj.cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+        const bodyRows = tableObj.rows.slice(0, lim);
+        const bodyHtml = bodyRows.length
+          ? bodyRows
+              .map((r) => `<tr>${r.map((v) => `<td>${escapeHtml(fmt(v))}</td>`).join("")}</tr>`)
+              .join("")
+          : `<tr><td colspan="${Math.max(1, tableObj.cols.length)}" style="text-align:center;color:var(--text-muted);font-style:italic;">(0 dòng — rỗng)</td></tr>`;
+        const moreNote = tableObj.rows.length > lim ? `<div class="ag-more-note">... và còn ${tableObj.rows.length - lim} dòng nữa</div>` : "";
+        return `
+          <div class="ag-diff-col">
+            <div class="ag-diff-title">${escapeHtml(title)} (${tableObj.rows.length} dòng)</div>
+            <div class="table-wrap">
+              <table class="ag-mini-table">
+                <thead><tr>${headHtml}</tr></thead>
+                <tbody>${bodyHtml}</tbody>
+              </table>
+            </div>
+            ${moreNote}
+          </div>`;
+      }
+
+      let execHtml = "";
+      if (graded.exec) {
+        const exRes = graded.exec;
+        const fmt = window.ESSAY_GRADER && window.ESSAY_GRADER.formatCell ? window.ESSAY_GRADER.formatCell : (v) => (v === null || v === undefined ? "NULL" : String(v));
+        const execCls = exRes.status === "match" ? "ag-exec-ok" : "ag-exec-err";
+        const execIcon = exRes.status === "match" ? "✅" : "❌";
+        let diffQuickHtml = "";
+        if (exRes.status === "mismatch" && exRes.reason === "wrong_rows") {
+          const parts = [];
+          if (exRes.extraRows && exRes.extraRows.length) {
+            const sampleExtra = exRes.extraRows.slice(0, 3).map((r) => `(${r.map(fmt).join(", ")})`).join(" ; ");
+            parts.push(`<div><strong>➕ Dòng dư / sai:</strong> <code>${escapeHtml(sampleExtra)}</code>${exRes.extraRows.length > 3 ? ` (+${exRes.extraRows.length - 3} dòng)` : ""}</div>`);
+          }
+          if (exRes.missingRows && exRes.missingRows.length) {
+            const sampleMiss = exRes.missingRows.slice(0, 3).map((r) => `(${r.map(fmt).join(", ")})`).join(" ; ");
+            parts.push(`<div><strong>➖ Dòng đúng bị thiếu:</strong> <code>${escapeHtml(sampleMiss)}</code>${exRes.missingRows.length > 3 ? ` (+${exRes.missingRows.length - 3} dòng)` : ""}</div>`);
+          }
+          if (parts.length) diffQuickHtml = `<div class="ag-diff-quick">${parts.join("")}</div>`;
+        }
+        let detailsHtml = "";
+        if (exRes.status === "match" && exRes.actual) {
+          detailsHtml = `
+            <details class="ag-exec-details">
+              <summary>Xem bảng kết quả chạy thử (${exRes.actual.rows.length} dòng)</summary>
+              <div class="ag-diff-grid single">${renderMiniTable("Kết quả bài em chạy ra", exRes.actual, 6)}</div>
+            </details>`;
+        } else if (exRes.status === "mismatch" && exRes.actual && exRes.expected) {
+          detailsHtml = `
+            <details class="ag-exec-details" open>
+              <summary>So sánh chi tiết: Bài em chạy ra vs Đáp án chuẩn</summary>
+              <div class="ag-diff-grid">
+                ${renderMiniTable("Bài em chạy ra", exRes.actual, 6)}
+                ${renderMiniTable("Đáp án chuẩn cần ra", exRes.expected, 6)}
+              </div>
+            </details>`;
+        }
+        execHtml = `
+          <div class="ag-exec-box ${execCls}">
+            <div class="ag-exec-head"><strong>🧪 ${execIcon} ${escapeHtml(exRes.status === "error" ? "Lỗi cú pháp / chạy thử: " + exRes.msg : exRes.msg)}</strong></div>
+            ${diffQuickHtml}
+            ${detailsHtml}
+          </div>`;
+      }
+
       const rubricHtml = q.rubric
         .map((item, idx) => {
           const isChecked = examRuntime.rubricChecked[q.id].has(idx);
@@ -1433,13 +1502,14 @@
         <div class="autograde-card ${agCls}">
           <div class="ag-head">
             <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-              <strong style="color:var(--uet-navy);">🤖 Hệ thống tự động chấm:</strong>
+              <strong style="color:var(--uet-navy);">🤖 Hệ thống tự động chấm (Chạy thử thật trên CSDL mẫu):</strong>
               <span class="pill ${agBadgeCls}" id="ag-score-${q.id}">${graded.score.toFixed(2)} / ${q.points}đ (${passedCount}/${q.rubric.length} ý đạt)</span>
             </div>
             <div class="ag-actions">
               <button type="button" class="btn btn-secondary btn-sm btn-edit-regrade" data-qid="${q.id}">✏️ Sửa &amp; Chấm lại</button>
             </div>
           </div>
+          ${execHtml}
           <ul class="ag-list">${agItemsHtml}</ul>
           ${trapsHtml}
         </div>
