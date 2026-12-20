@@ -63,6 +63,8 @@ html.font-large {
 html {
   font-size: var(--base-size);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -72,6 +74,12 @@ body {
   color: var(--text-primary);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+button, input, textarea, select, label {
+  touch-action: manipulation;
 }
 
 a {
@@ -864,7 +872,7 @@ pre.code-block {
 /* ---------- Interactive Lab / Simulator ---------- */
 .lab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -957,7 +965,7 @@ pre.code-block {
 
 .random-controls-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 0.85rem;
   margin: 0.95rem 0 1rem;
 }
@@ -992,7 +1000,7 @@ pre.code-block {
 
 .exam-lobby-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
   margin-top: 1rem;
 }
@@ -1444,7 +1452,7 @@ pre.code-block {
 
 .ag-diff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 0.75rem;
   margin-top: 0.45rem;
 }
@@ -1679,6 +1687,8 @@ pre.code-block {
   padding: 0.55rem 0.7rem;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   min-width: 155px;
+  max-width: 100%;
+  overflow-x: auto;
   flex: 0 1 auto;
 }
 
@@ -1805,11 +1815,402 @@ pre.code-block {
   line-height: 1.45;
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Practice Rooms (RA/SQL & MCQ) ---------- */
+.mobile-drawer-toggle,
+.mobile-only-btn {
+  display: none;
+}
+
+.exam-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.practice-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.15rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pstat-main,
+.pstat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.practice-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.practice-filter-bar .form-group {
+  min-width: 0;
+}
+
+.practice-filter-bar .select-input,
+.practice-filter-bar .text-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.practice-code-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.practice-sidebar {
+  padding: 0.85rem;
+}
+
+.pc-list-head {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pc-problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pc-empty-list {
+  padding: 0.85rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.pc-item-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.65rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pc-item-btn:hover {
+  background: var(--bg-page);
+  border-color: var(--border);
+}
+
+.pc-item-btn.active {
+  background: #EFF6FF;
+  border-color: var(--uet-navy-light);
+}
+
+.lesson-status.tried {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.pc-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.pc-item-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+}
+
+.pc-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+}
+
+.pc-tag-ra {
+  background: #DBEAFE;
+  color: var(--uet-navy);
+}
+
+.pc-tag-sql {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.pc-pts {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.pc-item-preview {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.practice-stage {
+  min-width: 0;
+}
+
+.pc-work-card {
+  margin-bottom: 0;
+}
+
+.pc-work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.pc-work-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pc-nav-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pc-nav-pos {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 52px;
+  text-align: center;
+}
+
+.pc-schema-box {
+  margin-bottom: 0.75rem;
+}
+
+.pc-sample-db-drawer {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.pc-sample-db-drawer summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--uet-navy);
+}
+
+.pc-prompt-box {
+  background: #F8FAFC;
+  border-left: 4px solid var(--uet-red);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.pc-prompt-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--uet-red);
+  margin-bottom: 0.25rem;
+}
+
+.pc-prompt-text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pc-editor-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.pc-textarea {
+  min-height: 140px;
+}
+
+.pc-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Practice MCQ Room ---------- */
+.pm-config-card {
+  padding: 1rem 1.15rem;
+}
+
+.pm-filters {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 0.8rem;
+  background: transparent;
+}
+
+.pm-config-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.pm-pool-hint {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--uet-navy);
+}
+
+.pm-session-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.pm-picker-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 0.2rem 0.1rem;
+}
+
+.pm-pick-btn {
+  padding: 0.28rem 0.55rem;
+  min-width: 36px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.pm-pick-btn:hover {
+  border-color: var(--uet-navy-light);
+}
+
+.pm-pick-btn.active {
+  background: var(--uet-navy);
+  border-color: var(--uet-navy);
+  color: #FFFFFF;
+}
+
+.pm-pick-btn.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.pm-pick-btn.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+
+.pm-pick-btn.active.ok,
+.pm-pick-btn.active.wrong {
+  box-shadow: 0 0 0 2px var(--uet-navy);
+}
+
+.pm-tf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+
+.pm-tf-btn {
+  text-align: center;
+  font-weight: 800;
+  padding: 0.85rem 1rem;
+}
+
+.pm-summary-card {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pm-summary-card.ok {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  color: var(--ok-text);
+}
+
+.pm-summary-card.warn {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+/* ---------- Responsive (Tablet & Mobile) ---------- */
 @media (max-width: 960px) {
   .lecture-layout,
-  .exam-workspace {
+  .exam-workspace,
+  .practice-code-layout {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .ex-grid-2,
@@ -1823,20 +2224,315 @@ pre.code-block {
     max-height: none;
   }
 
+  /* Collapsible mobile drawers for Lectures & Practice Code */
+  .mobile-drawer-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    background: #EFF6FF;
+    border: 1.5px solid var(--uet-navy-light);
+    border-radius: var(--radius-sm);
+    color: var(--uet-navy);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sidebar-card {
+    padding: 0.65rem;
+  }
+
+  .sidebar-card .sidebar-body {
+    display: none;
+    margin-top: 0.7rem;
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-card.drawer-open .sidebar-body {
+    display: block;
+  }
+
+  .sidebar-card.drawer-open .drawer-chevron {
+    transform: rotate(180deg);
+  }
+
+  .drawer-chevron {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  /* Collapsible Exam Palette on mobile/tablet */
+  .mobile-only-btn {
+    display: inline-flex;
+  }
+
+  .exam-palette {
+    order: -1;
+    display: none;
+  }
+
+  .exam-palette.mobile-open {
+    display: block;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
   .lesson-article {
-    padding: 1.25rem;
+    padding: 1.15rem;
   }
 
   .teacher-banner {
     flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .teacher-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 0.72rem;
+  }
+
+  .handbook-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hb-search {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
   }
 }
 
-@media (max-width: 520px) {
-  .topbar-inner {
-    padding: 0.65rem 0.9rem;
+@media (max-width: 640px) {
+  .topbar {
+    position: static;
   }
+
+  .topbar-inner {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 0.76rem;
+  }
+
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .btn-ghost-light {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  /* Swipeable sticky mobile tab bar */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 0.25rem 0.65rem;
+    gap: 0.3rem;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 0.58rem 0.78rem;
+    font-size: 0.86rem;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+
   .container {
-    padding: 1rem 0.85rem 2.5rem;
+    padding: 0.85rem 0.7rem 2.25rem;
+  }
+
+  .card,
+  .q-card,
+  .lesson-article,
+  .random-exam-box,
+  .exam-card {
+    padding: 0.95rem 0.9rem;
+  }
+
+  .lesson-title {
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .exam-header-sticky {
+    top: 3.1rem;
+    padding: 0.65rem 0.8rem;
+    gap: 0.5rem;
+  }
+
+  .exam-sticky-actions {
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .timer-box {
+    font-size: 1.05rem;
+    padding: 0.28rem 0.6rem;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Prevent iOS auto-zoom & make touch targets comfortable */
+  .essay-area,
+  .text-input,
+  .select-input {
+    font-size: 16px;
+  }
+
+  .opt-label,
+  .mc-opt {
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .sym-btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .symbol-bar {
+    gap: 0.3rem;
+    padding: 0.4rem;
+  }
+
+  /* Tables & code blocks scroll safely inside their container */
+  .code-block,
+  .ra-box {
+    font-size: 0.82rem;
+    padding: 0.7rem 0.75rem;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .inline-code {
+    word-break: break-word;
+  }
+
+  .ex-row {
+    gap: 0.5rem;
+  }
+
+  .ex-card {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .ex-arrow {
+    width: 100%;
+    text-align: center;
+    font-size: 0.92rem;
+    padding: 0.05rem 0;
+  }
+
+  .ex-tbl th,
+  .ex-tbl td {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  .pm-picker-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-height: none;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pm-pick-btn {
+    flex: 0 0 auto;
+    min-height: 36px;
+  }
+
+  .mc-picker-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mc-pick-btn {
+    flex: 0 0 auto;
+  }
+
+  .lesson-footer,
+  .mc-nav-footer,
+  .pc-action-bar {
+    gap: 0.45rem;
+  }
+
+  .lesson-footer .btn,
+  .pc-action-bar .btn {
+    flex: 1 1 auto;
+  }
+
+  .score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tf-row .opt-label {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-tf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
   }
 }

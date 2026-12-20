@@ -30,19 +30,25 @@
   <nav class="nav-bar" aria-label="Chuyển khu vực học tập">
     <div class="nav-tabs" role="tablist">
       <button class="nav-tab" role="tab" id="tab-lectures" aria-selected="true" aria-controls="view-lectures" data-view="lectures">
-        1. Lớp Giảng Chậm (Ch.3 &amp; 4)
+        1. Bài Giảng Chậm
       </button>
-      <button class="nav-tab" role="tab" id="tab-lab" aria-selected="false" aria-controls="view-lab" data-view="lab">
-        2. Bảng Tính Từng Bước (X⁺ &amp; JOIN)
+      <button class="nav-tab" role="tab" id="tab-practice-code" aria-selected="false" aria-controls="view-practice-code" data-view="practice-code">
+        2. Luyện ĐSQH &amp; SQL
+      </button>
+      <button class="nav-tab" role="tab" id="tab-practice-mcq" aria-selected="false" aria-controls="view-practice-mcq" data-view="practice-mcq">
+        3. Luyện Trắc Nghiệm
       </button>
       <button class="nav-tab" role="tab" id="tab-exam" aria-selected="false" aria-controls="view-exam" data-view="exam">
-        3. Phòng Thi Thử 60 Phút (50:50)
+        4. Thi Thử 60 Phút
+      </button>
+      <button class="nav-tab" role="tab" id="tab-lab" aria-selected="false" aria-controls="view-lab" data-view="lab">
+        5. Bảng Tính X⁺ &amp; JOIN
       </button>
       <button class="nav-tab" role="tab" id="tab-past" aria-selected="false" aria-controls="view-past" data-view="past">
-        4. Giải Đề Cũ UET &amp; Bike Store
+        6. Giải Đề Cũ UET
       </button>
       <button class="nav-tab" role="tab" id="tab-handbook" aria-selected="false" aria-controls="view-handbook" data-view="handbook">
-        5. Quét Sạch Lý Thuyết &amp; Mẹo Tự Luận
+        7. Lý Thuyết &amp; Mẹo
       </button>
     </div>
   </nav>
@@ -67,21 +73,170 @@
       </div>
 
       <div class="lecture-layout">
-        <aside class="sidebar-card" aria-label="Danh mục bài giảng">
-          <div class="progress-box">
-            <div class="progress-head">
-              <span>Tiến độ hiểu bài</span>
-              <span id="progress-text">0 / 11 bài</span>
+        <aside class="sidebar-card" id="lecture-sidebar" aria-label="Danh mục bài giảng">
+          <button type="button" class="mobile-drawer-toggle" id="btn-toggle-lesson-nav" aria-expanded="false" aria-controls="lesson-nav-body">
+            <span>📚 Danh mục 11 bài giảng (<span id="mobile-cur-lesson">Bài 1</span>)</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="sidebar-body" id="lesson-nav-body">
+            <div class="progress-box">
+              <div class="progress-head">
+                <span>Tiến độ hiểu bài</span>
+                <span id="progress-text">0 / 11 bài</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
             </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="progress-bar">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
+            <div id="lesson-nav"></div>
           </div>
-          <div id="lesson-nav"></div>
         </aside>
 
         <article class="lesson-article" id="lesson-content" aria-live="polite"></article>
       </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE RA & SQL ROOM ==================== -->
+    <section id="view-practice-code" class="view-panel" role="tabpanel" aria-labelledby="tab-practice-code">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Luyện Code</div>
+        <div>
+          <h2>Phòng Luyện Đại Số Quan Hệ &amp; Truy Vấn SQL (Chạy Thử &amp; Chấm Thật!)</h2>
+          <p>
+            Trọn bộ <strong>48 bài tự luận</strong> (24 bài <strong>Đại số quan hệ</strong> + 24 bài <strong>SQL MySQL</strong> trên 9 lược đồ CSDL thật).
+            Em viết xong bấm <strong>⚡ Chạy thử &amp; Chấm ngay</strong> — hệ thống chạy trực tiếp câu lệnh của em trên CSDL mẫu, so sánh từng dòng với đáp án chuẩn và chỉ rõ lỗi logic nếu sai!
+          </p>
+        </div>
+      </div>
+
+      <div class="practice-stats-bar" id="pc-stats-bar">
+        <div class="pstat-main">
+          <span>🏆 Tiến độ chinh phục: <strong id="pc-done-text">0 / 48 bài</strong></span>
+          <span class="pill pill-navy" id="pc-ra-stat">ĐSQH: 0 / 24</span>
+          <span class="pill pill-ok" id="pc-sql-stat">SQL: 0 / 24</span>
+        </div>
+        <div class="pstat-actions">
+          <button type="button" class="btn btn-danger btn-sm" id="pc-btn-random">🎲 Bốc bài ngẫu nhiên chưa đạt</button>
+        </div>
+      </div>
+
+      <div class="practice-filter-bar">
+        <div class="form-group">
+          <label for="pc-filter-type">Loại bài tập</label>
+          <select id="pc-filter-type" class="select-input">
+            <option value="all">Tất cả (48 bài)</option>
+            <option value="ra">Đại số quan hệ (24 bài)</option>
+            <option value="sql">Truy vấn SQL (24 bài)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pc-filter-db">Lược đồ CSDL</label>
+          <select id="pc-filter-db" class="select-input">
+            <option value="all">Tất cả 9 lược đồ CSDL</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pc-filter-status">Trạng thái</label>
+          <select id="pc-filter-status" class="select-input">
+            <option value="all">Tất cả</option>
+            <option value="todo">Chưa đạt 100%</option>
+            <option value="passed">Đã chinh phục ✓</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pc-filter-search">Tìm theo từ khóa</label>
+          <input id="pc-filter-search" class="text-input" type="search" placeholder="vd: tất cả, NULL, trung bình, LEFT JOIN..." />
+        </div>
+      </div>
+
+      <div class="practice-code-layout">
+        <aside class="sidebar-card practice-sidebar" id="pc-sidebar" aria-label="Danh sách bài luyện ĐSQH và SQL">
+          <button type="button" class="mobile-drawer-toggle" id="btn-toggle-pc-list" aria-expanded="false" aria-controls="pc-list-body">
+            <span>📋 Danh sách bài (<span id="pc-mobile-label">48 bài</span>)</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="sidebar-body" id="pc-list-body">
+            <div class="pc-list-head" id="pc-list-count">Hiển thị 48 bài</div>
+            <div id="pc-problem-list" class="pc-problem-list"></div>
+          </div>
+        </aside>
+
+        <div class="practice-stage" id="pc-workspace" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PRACTICE MCQ ROOM ==================== -->
+    <section id="view-practice-mcq" class="view-panel" role="tabpanel" aria-labelledby="tab-practice-mcq">
+      <div class="teacher-banner">
+        <div class="teacher-avatar" aria-hidden="true">Luyện TN</div>
+        <div>
+          <h2>Phòng Luyện Trắc Nghiệm — Phủ Đủ 3 Dạng Thi UET (158 Câu)</h2>
+          <p>
+            Luyện phản xạ thật nhanh với toàn bộ <strong>158 câu hỏi</strong>: <strong>Chọn 1 đáp án</strong>, <strong>Chọn nhiều đáp án</strong> (có cả câu bẫy <em>0/4 không có đáp án nào đúng</em> lẫn <em>4/4 đúng hết</em>!) và <strong>Đúng / Sai</strong>.
+            Làm sai câu nào hệ thống tự gom vào rổ <em>"Ôn lại câu làm sai"</em> để em cày lại cho nhớ hẳn!
+          </p>
+        </div>
+      </div>
+
+      <div class="practice-stats-bar" id="pm-stats-bar">
+        <div class="pstat-main">
+          <span>📊 Kho luyện: <strong id="pm-stat-total">0 / 158 câu đã làm</strong></span>
+          <span class="pill pill-ok" id="pm-stat-right">Đúng: 0</span>
+          <span class="pill pill-red" id="pm-stat-wrong">Đang sai: 0</span>
+          <span class="pill pill-warn" id="pm-stat-streak">🔥 Chuỗi đúng: 0</span>
+        </div>
+        <div class="pstat-actions">
+          <button type="button" class="btn btn-danger btn-sm" id="pm-btn-wrong-only">🎯 Ôn ngay câu làm sai (0)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pm-btn-reset-stats">↺ Xóa thống kê TN</button>
+        </div>
+      </div>
+
+      <div class="card pm-config-card">
+        <div class="practice-filter-bar pm-filters">
+          <div class="form-group">
+            <label for="pm-filter-mode">Chế độ luyện tập</label>
+            <select id="pm-filter-mode" class="select-input">
+              <option value="all">Luyện toàn bộ bộ lọc (chấm từng câu)</option>
+              <option value="sprint10">Đề luyện nhanh 10 câu (ngẫu nhiên)</option>
+              <option value="sprint20">Đề luyện nhanh 20 câu (ngẫu nhiên)</option>
+              <option value="sprint30">Đề luyện nhanh 30 câu (ngẫu nhiên)</option>
+              <option value="wrong">🎯 Chỉ luyện các câu đang làm sai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pm-filter-chapter">Phạm vi kiến thức</label>
+            <select id="pm-filter-chapter" class="select-input">
+              <option value="all">Tất cả (Ch.3, MySQL &amp; Ch.4)</option>
+              <option value="ch3">Chương 3 (Mô hình QH, ER/EER, ĐSQH)</option>
+              <option value="mysql">Thực hành MySQL (TH1–TH4)</option>
+              <option value="ch4">Chương 4 (PTH, Bao đóng, Khóa, 1NF–BCNF)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pm-filter-type">Dạng câu hỏi</label>
+            <select id="pm-filter-type" class="select-input">
+              <option value="all">Tất cả 3 dạng</option>
+              <option value="single">Chọn 1 đáp án</option>
+              <option value="multi">Chọn nhiều đáp án (có 0/4 &amp; 4/4)</option>
+              <option value="tf">Đúng / Sai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pm-filter-source">Nguồn câu hỏi</label>
+            <select id="pm-filter-source" class="select-input">
+              <option value="all">Cả Đề thi &amp; Bài giảng (158 câu)</option>
+              <option value="exam">Chỉ kho 6 Đề thi chuẩn (96 câu)</option>
+              <option value="lecture">Chỉ câu ôn 11 Bài giảng (62 câu)</option>
+            </select>
+          </div>
+        </div>
+        <div class="pm-config-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="pm-btn-start">🎲 Bắt đầu / Trộn mới bộ câu hỏi</button>
+          <span class="pm-pool-hint" id="pm-pool-hint">Khớp 158 câu hỏi</span>
+        </div>
+      </div>
+
+      <div id="pm-session-wrap"></div>
     </section>
 
     <!-- ==================== VIEW 2: INTERACTIVE LAB ==================== -->
@@ -284,8 +439,9 @@
             <strong id="active-exam-title" style="color:var(--uet-navy);font-size:1.05rem;"></strong>
             <div style="font-size:0.84rem;color:var(--text-secondary);" id="active-exam-subtitle"></div>
           </div>
-          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <div class="exam-sticky-actions">
             <div class="timer-box" id="exam-timer" aria-live="off">60:00</div>
+            <button type="button" id="btn-toggle-exam-palette" class="btn btn-secondary btn-sm mobile-only-btn" aria-expanded="false">📋 Phiếu câu</button>
             <button type="button" id="btn-pause-timer" class="btn btn-secondary btn-sm">Tạm dừng</button>
             <button type="button" id="btn-submit-exam" class="btn btn-danger btn-sm">Nộp bài &amp; Chấm điểm</button>
             <button type="button" id="btn-exit-exam" class="btn btn-secondary btn-sm">Về sảnh đề</button>
@@ -296,7 +452,7 @@
 
         <div class="exam-workspace">
           <div id="exam-questions-container"></div>
-          <aside class="exam-palette" aria-label="Bảng điều hướng câu hỏi">
+          <aside class="exam-palette" id="exam-palette" aria-label="Bảng điều hướng câu hỏi">
             <h4 style="margin:0 0 0.25rem;color:var(--uet-navy);">Phiếu trả lời nhanh</h4>
             <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">Bấm số câu để nhảy tới câu đó</p>
             <div class="palette-grid" id="palette-grid"></div>
@@ -361,6 +517,7 @@
   <script src="data/test-dbs.js"></script>
   <script src="data/essay-grader.js"></script>
   <script src="data/cheatsheet.js"></script>
+  <script src="practice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

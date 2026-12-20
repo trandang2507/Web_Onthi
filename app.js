@@ -141,7 +141,7 @@
     });
 
     btnReset.addEventListener("click", () => {
-      if (confirm("Em có chắc muốn xóa toàn bộ tiến độ bài đã học và điểm thi thử đã lưu không?")) {
+      if (confirm("Em có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu không?")) {
         state.completedLessons = [];
         state.bestScores = {};
         state.randomHistory = [];
@@ -149,6 +149,9 @@
         renderLessonSidebar();
         renderLesson(state.lastLessonId);
         renderExamLobby();
+        if (window.PRACTICE_ROOMS && window.PRACTICE_ROOMS.resetAll) {
+          window.PRACTICE_ROOMS.resetAll();
+        }
       }
     });
 
@@ -156,11 +159,25 @@
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
     });
+
+    // Mobile drawer toggle for Lecture sidebar
+    const btnToggleLessons = document.getElementById("btn-toggle-lesson-nav");
+    const lecSidebar = document.getElementById("lecture-sidebar");
+    if (btnToggleLessons && lecSidebar) {
+      btnToggleLessons.addEventListener("click", () => {
+        const open = lecSidebar.classList.toggle("drawer-open");
+        btnToggleLessons.setAttribute("aria-expanded", String(open));
+      });
+    }
   }
 
   function switchView(viewName) {
     document.querySelectorAll(".nav-tab").forEach((t) => {
-      t.setAttribute("aria-selected", String(t.dataset.view === viewName));
+      const active = t.dataset.view === viewName;
+      t.setAttribute("aria-selected", String(active));
+      if (active && t.scrollIntoView) {
+        t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     });
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === "view-" + viewName);
@@ -208,6 +225,12 @@
         btn.innerHTML = `<span class="lesson-status ${isDone ? "done" : ""}" aria-hidden="true">${isDone ? "✓" : ""}</span><span>${escapeHtml(lec.shortTitle)}</span>`;
         btn.addEventListener("click", () => {
           renderLesson(lec.id);
+          const lecSidebar = document.getElementById("lecture-sidebar");
+          const btnToggle = document.getElementById("btn-toggle-lesson-nav");
+          if (lecSidebar && lecSidebar.classList.contains("drawer-open")) {
+            lecSidebar.classList.remove("drawer-open");
+            if (btnToggle) btnToggle.setAttribute("aria-expanded", "false");
+          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
         li.appendChild(btn);
@@ -225,6 +248,8 @@
     const lec = idx >= 0 ? lectures[idx] : lectures[0];
     state.lastLessonId = lec.id;
     saveState();
+    const mobileCur = document.getElementById("mobile-cur-lesson");
+    if (mobileCur) mobileCur.textContent = lec.shortTitle.split(":")[0] || `Bài ${idx + 1}`;
     renderLessonSidebar();
 
     const isDone = state.completedLessons.includes(lec.id);
@@ -1287,6 +1312,12 @@
       }
 
       btn.addEventListener("click", () => {
+        const pal = document.getElementById("exam-palette");
+        const togglePal = document.getElementById("btn-toggle-exam-palette");
+        if (pal && pal.classList.contains("mobile-open")) {
+          pal.classList.remove("mobile-open");
+          if (togglePal) togglePal.setAttribute("aria-expanded", "false");
+        }
         const el = document.getElementById("card-" + item.id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       });
@@ -1653,6 +1684,15 @@
   }
 
   function initExamControls() {
+    const btnTogglePal = document.getElementById("btn-toggle-exam-palette");
+    const palEl = document.getElementById("exam-palette");
+    if (btnTogglePal && palEl) {
+      btnTogglePal.addEventListener("click", () => {
+        const open = palEl.classList.toggle("mobile-open");
+        btnTogglePal.setAttribute("aria-expanded", String(open));
+      });
+    }
+
     document.getElementById("btn-pause-timer").addEventListener("click", (e) => {
       if (examRuntime.submitted) return;
       examRuntime.paused = !examRuntime.paused;
@@ -1801,5 +1841,8 @@
     initExamControls();
     renderPastExams();
     initHandbook();
+    if (window.PRACTICE_ROOMS && window.PRACTICE_ROOMS.init) {
+      window.PRACTICE_ROOMS.init();
+    }
   });
 })();
