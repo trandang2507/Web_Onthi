@@ -11,9 +11,10 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">UET</div>
-        <div>
+        <div class="brand-text">
           <h1 class="brand-title">Phòng Học &amp; Ôn Thi Cơ Sở Dữ Liệu (INT2211)</h1>
           <p class="brand-sub">Giảng viên hướng dẫn: TS. Vương Thị Hải Yến — Khoa CNTT, ĐH Công nghệ (ĐHQGHN)</p>
+          <span class="mobile-cur-view" id="mobile-cur-view" aria-live="polite">1. Bài Giảng Chậm</span>
         </div>
       </div>
       <div class="topbar-controls">
@@ -24,10 +25,23 @@
           Học lại từ đầu
         </button>
       </div>
+      <button id="btn-hamburger" class="hamburger-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="main-nav">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
     </div>
   </header>
 
-  <nav class="nav-bar" aria-label="Chuyển khu vực học tập">
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <nav class="nav-bar" id="main-nav" aria-label="Chuyển khu vực học tập">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-title">☰ Khu vực học tập</span>
+      <button id="btn-close-nav" class="mobile-nav-close" type="button" aria-label="Đóng menu">✕</button>
+    </div>
     <div class="nav-tabs" role="tablist">
       <button class="nav-tab" role="tab" id="tab-lectures" aria-selected="true" aria-controls="view-lectures" data-view="lectures">
         1. Bài Giảng Chậm
@@ -49,6 +63,14 @@
       </button>
       <button class="nav-tab" role="tab" id="tab-handbook" aria-selected="false" aria-controls="view-handbook" data-view="handbook">
         7. Lý Thuyết &amp; Mẹo
+      </button>
+    </div>
+    <div class="mobile-nav-footer">
+      <button id="btn-font-toggle-mobile" class="mobile-util-btn" type="button" aria-pressed="false">
+        Cỡ chữ: Vừa
+      </button>
+      <button id="btn-reset-progress-mobile" class="mobile-util-btn mobile-util-danger" type="button">
+        Học lại từ đầu
       </button>
     </div>
   </nav>

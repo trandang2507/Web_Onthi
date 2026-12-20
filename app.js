@@ -123,24 +123,47 @@
   }
 
   // -------------------- Navigation & Preferences --------------------
+  function setMobileNavOpen(open, returnFocus) {
+    const isOpen = !!open;
+    document.body.classList.toggle("nav-open", isOpen);
+    const btnHamburger = document.getElementById("btn-hamburger");
+    const backdrop = document.getElementById("nav-backdrop");
+    if (btnHamburger) {
+      btnHamburger.setAttribute("aria-expanded", String(isOpen));
+      btnHamburger.setAttribute("aria-label", isOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng");
+    }
+    if (backdrop) {
+      backdrop.setAttribute("aria-hidden", String(!isOpen));
+    }
+    if (!isOpen && returnFocus && btnHamburger) {
+      btnHamburger.focus();
+    }
+  }
+
   function initTopControls() {
     const btnFont = document.getElementById("btn-font-toggle");
     const btnReset = document.getElementById("btn-reset-progress");
+    const btnFontMobile = document.getElementById("btn-font-toggle-mobile");
+    const btnResetMobile = document.getElementById("btn-reset-progress-mobile");
 
     function applyFont() {
       document.documentElement.classList.toggle("font-large", !!state.fontLarge);
-      btnFont.textContent = state.fontLarge ? "Cỡ chữ: Lớn" : "Cỡ chữ: Vừa";
-      btnFont.setAttribute("aria-pressed", String(!!state.fontLarge));
+      const label = state.fontLarge ? "Cỡ chữ: Lớn" : "Cỡ chữ: Vừa";
+      [btnFont, btnFontMobile].forEach((btn) => {
+        if (!btn) return;
+        btn.textContent = label;
+        btn.setAttribute("aria-pressed", String(!!state.fontLarge));
+      });
     }
     applyFont();
 
-    btnFont.addEventListener("click", () => {
+    function handleToggleFont() {
       state.fontLarge = !state.fontLarge;
       saveState();
       applyFont();
-    });
+    }
 
-    btnReset.addEventListener("click", () => {
+    function handleResetProgress() {
       if (confirm("Em có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu không?")) {
         state.completedLessons = [];
         state.bestScores = {};
@@ -152,13 +175,50 @@
         if (window.PRACTICE_ROOMS && window.PRACTICE_ROOMS.resetAll) {
           window.PRACTICE_ROOMS.resetAll();
         }
+        setMobileNavOpen(false, false);
       }
-    });
+    }
+
+    if (btnFont) btnFont.addEventListener("click", handleToggleFont);
+    if (btnFontMobile) btnFontMobile.addEventListener("click", handleToggleFont);
+    if (btnReset) btnReset.addEventListener("click", handleResetProgress);
+    if (btnResetMobile) btnResetMobile.addEventListener("click", handleResetProgress);
 
     const tabs = Array.from(document.querySelectorAll(".nav-tab"));
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
     });
+
+    // Mobile hamburger menu drawer
+    const btnHamburger = document.getElementById("btn-hamburger");
+    const btnCloseNav = document.getElementById("btn-close-nav");
+    const backdrop = document.getElementById("nav-backdrop");
+
+    if (btnHamburger) {
+      btnHamburger.addEventListener("click", () => {
+        const nextOpen = !document.body.classList.contains("nav-open");
+        setMobileNavOpen(nextOpen, false);
+      });
+    }
+    if (btnCloseNav) {
+      btnCloseNav.addEventListener("click", () => setMobileNavOpen(false, true));
+    }
+    if (backdrop) {
+      backdrop.addEventListener("click", () => setMobileNavOpen(false, false));
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
+        setMobileNavOpen(false, true);
+      }
+    });
+    if (window.matchMedia) {
+      const desktopMq = window.matchMedia("(min-width: 769px)");
+      const onDesktopResize = (ev) => {
+        if (ev.matches) setMobileNavOpen(false, false);
+      };
+      if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktopResize);
+      else if (desktopMq.addListener) desktopMq.addListener(onDesktopResize);
+    }
 
     // Mobile drawer toggle for Lecture sidebar
     const btnToggleLessons = document.getElementById("btn-toggle-lesson-nav");
@@ -172,16 +232,18 @@
   }
 
   function switchView(viewName) {
+    const mobileCur = document.getElementById("mobile-cur-view");
     document.querySelectorAll(".nav-tab").forEach((t) => {
       const active = t.dataset.view === viewName;
       t.setAttribute("aria-selected", String(active));
-      if (active && t.scrollIntoView) {
-        t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      if (active && mobileCur) {
+        mobileCur.textContent = t.textContent.trim();
       }
     });
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === "view-" + viewName);
     });
+    setMobileNavOpen(false, false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
