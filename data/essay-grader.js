@@ -1017,6 +1017,9 @@
     // Global SQL sanity traps
     if (q.type === "sql") {
       if (ctx.eqNullTrap) traps.push("⚠️ Lỗi SQL: tuyệt đối không so sánh bằng `= NULL` hoặc `!= NULL`, hãy dùng `IS NULL` / `IS NOT NULL`!");
+      if (ctx.missingDerivedAlias > 0) traps.push("⚠️ Lỗi MySQL 1248: Bảng dẫn xuất trong FROM/JOIN bắt buộc phải đặt bí danh (ví dụ: AS t)!");
+      if (ctx.aggInWhereTrap) traps.push("⚠️ Lỗi SQL: Không được dùng hàm nhóm (COUNT/SUM/AVG/MIN/MAX) trực tiếp trong WHERE — hãy dùng HAVING hoặc subquery!");
+      if (ctx.countIfZeroTrap) traps.push("⚠️ Bẫy COUNT(IF(..., 1, 0)): COUNT đếm cả số 0 nên sẽ đếm sạch mọi dòng! Hãy dùng SUM(IF(..., 1, 0)).");
     }
 
     if (rule && Array.isArray(rule.traps)) {
@@ -1042,6 +1045,42 @@
         const res = rule.checks[i](ctx);
         return { pts: r.pts, text: r.text, ok: !!res.ok, reason: res.reason };
       });
+    } else if (exec) {
+      // Smart execution-driven rubric evaluator for Slide Exercises & dynamic problems
+      if (exec.status === "mismatch" && exec.reason === "wrong_order") {
+        // Every row & column matched; only ORDER BY failed!
+        items = q.rubric.map((r) => ({ pts: r.pts, text: r.text, ok: true, reason: `Đạt: ${r.text}` }));
+      } else {
+        items = q.rubric.map((r) => {
+          const rFold = foldVi(r.text.toLowerCase());
+          // Extract technical identifiers (table/column/keyword tokens with uppercase or underscores or SQL keywords)
+          const techTokens = (r.text.match(/\b[A-Za-z_][A-Za-z0-9_]{1,}\b/g) || [])
+            .filter((t) => /[A-Z_]/.test(t) || /^(select|from|where|join|left|inner|group|having|order|limit|distinct|count|sum|avg|min|max|ifnull|coalesce|concat|concat_ws|substring|year|month|between|like|in|not|exists|null|asc|desc|all)$/i.test(t));
+          const uniqueToks = Array.from(new Set(techTokens.map((t) => foldVi(t.toLowerCase()))));
+          const matchedToks = uniqueToks.filter((t) => ctx.hasWord(t));
+
+          // Check operator requirements explicitly named in rubric item
+          let opOk = true;
+          if (/÷|phep chia/.test(rFold) && !ctx.hasDiv) opOk = false;
+          if (/∩|phep giao/.test(rFold) && !ctx.hasInter) opOk = false;
+          if (/∪|phep hop/.test(rFold) && !ctx.has(/∪|\bunion\b/)) opOk = false;
+          if (/−|phep tru/.test(rFold) && !ctx.hasDiff) opOk = false;
+          if (/ℱ|gom nhom.*f\b/.test(rFold) && !ctx.hasF) opOk = false;
+          if (/order\s*by/.test(rFold) && !ctx.hasOrderBy) opOk = false;
+          if (/group\s*by/.test(rFold) && !ctx.hasGroupBy) opOk = false;
+          if (/having/.test(rFold) && !ctx.hasHaving) opOk = false;
+          if (/left\s*join/.test(rFold) && !ctx.hasLeftJoin && !ctx.hasNotExists && !ctx.hasNotIn) opOk = false;
+
+          const tokRatio = uniqueToks.length ? matchedToks.length / uniqueToks.length : (exec.status === "match" ? 1 : 0);
+          const passed = opOk && tokRatio >= 0.5;
+          return {
+            pts: r.pts,
+            text: r.text,
+            ok: passed,
+            reason: passed ? `Đã thể hiện ý: ${r.text}` : `Chưa đạt ý: ${r.text}`
+          };
+        });
+      }
     } else {
       const lower = ctx.fold;
       const kws = q.keywords || [];

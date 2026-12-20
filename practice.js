@@ -13,7 +13,13 @@
   const SQL_SNIPPETS = ["SELECT ", "DISTINCT ", "FROM ", "INNER JOIN ", "LEFT JOIN ", "ON ", "WHERE ", "IS NULL", "IS NOT NULL", "GROUP BY ", "HAVING ", "ORDER BY ", "DESC", "LIMIT ", "NOT EXISTS ()"];
 
   const DB_LABELS = {
-    ra_congty: "ĐSQH · Công ty (Đề 01)",
+    sl_ra_s38: "Slide 38 · NHANVIEN – NV_DEAN",
+    sl_ra_s56: "Slide 56 · SV – GV – LOP",
+    sl_ra_s67: "Slide 67 · PHONGBAN – DDIEM_PHG",
+    sl_ra_s83: "Slide 83 · SINHVIEN – LOP",
+    sl_ra_s90: "Slide 90 · Gom nhóm ℱ",
+    sl_sql_classic: "Slide TH2–TH4 · classicmodels",
+    ra_congty: "ĐSQH · Công ty (Đề 01 / Slide 99)",
     ra_daotao: "ĐSQH · Quản lý Đào tạo (Đề 02)",
     ra_thuvien: "ĐSQH · Quản lý Thư viện (Đề 03)",
     ra_cungcap: "ĐSQH · Cung cấp Thiết bị (Đề 04)",
@@ -110,16 +116,31 @@
   // ============================================================================
   let CODE_BANK = [];
   const pcRuntime = {
+    sourceFilter: "all", // "all" | "slide" | "exam"
     filtered: [],
     activeId: null,
     lastGrade: {} // id -> latest gradeEssay result in current session
   };
 
   function buildCodeBank() {
+    const slides = window.SLIDE_CODE_EXERCISES || [];
     const exams = window.EXAMS_DATA || [];
     const specs = window.ESSAY_QUESTION_SPECS || {};
     const list = [];
 
+    // 1. 38 Slide Exercises FIRST so students can drill slide exercises right away!
+    slides.forEach((ex) => {
+      list.push({
+        ...ex,
+        source: "slide",
+        examId: "slide",
+        examLabel: ex.slideTag || "Bài tập Slide",
+        dbLabel: ex.dbLabel || DB_LABELS[ex.dbKey] || ex.dbKey,
+        searchBlob: foldVi(`${ex.id} ${ex.code} ${ex.slideTag || ""} ${ex.prompt} ${ex.note || ""} ${ex.dbLabel || ""} slide`)
+      });
+    });
+
+    // 2. 48 Exam Essay Problems
     exams.forEach((ex, exIdx) => {
       const examLabel = `Đề ${String(exIdx + 1).padStart(2, "0")}`;
       (ex.essay || []).forEach((q) => {
@@ -127,6 +148,7 @@
         const dbKey = spec ? spec.db : (q.type === "ra" ? "ra_congty" : "sql_classicmodels");
         list.push({
           ...q,
+          source: "exam",
           examId: ex.id,
           examLabel,
           dbKey,
@@ -199,19 +221,23 @@
   function updateCodeStats() {
     const doneEl = document.getElementById("pc-done-text");
     if (!doneEl) return;
-    let totalPassed = 0, raPassed = 0, sqlPassed = 0;
+    let totalPassed = 0, raPassed = 0, sqlPassed = 0, slidePassed = 0;
     const raTotal = CODE_BANK.filter((q) => q.type === "ra").length;
     const sqlTotal = CODE_BANK.filter((q) => q.type === "sql").length;
+    const slideTotal = CODE_BANK.filter((q) => q.source === "slide").length;
 
     CODE_BANK.forEach((q) => {
       if (pState.codeResults[q.id] && pState.codeResults[q.id].passed) {
         totalPassed++;
+        if (q.source === "slide") slidePassed++;
         if (q.type === "ra") raPassed++;
         else sqlPassed++;
       }
     });
 
     doneEl.textContent = `${totalPassed} / ${CODE_BANK.length} bài`;
+    const slideEl = document.getElementById("pc-slide-stat");
+    if (slideEl) slideEl.textContent = `📑 Slide: ${slidePassed} / ${slideTotal}`;
     document.getElementById("pc-ra-stat").textContent = `ĐSQH: ${raPassed} / ${raTotal}`;
     document.getElementById("pc-sql-stat").textContent = `SQL: ${sqlPassed} / ${sqlTotal}`;
   }
@@ -223,6 +249,7 @@
     const kw = foldVi(document.getElementById("pc-filter-search").value.trim());
 
     pcRuntime.filtered = CODE_BANK.filter((q) => {
+      if (pcRuntime.sourceFilter !== "all" && q.source !== pcRuntime.sourceFilter) return false;
       if (typeVal !== "all" && q.type !== typeVal) return false;
       if (dbVal !== "all" && q.dbKey !== dbVal) return false;
       const res = pState.codeResults[q.id];
@@ -278,8 +305,9 @@
             <span class="lesson-status ${badgeCls}" aria-hidden="true">${badgeSym}</span>
             <span class="pc-item-body">
               <span class="pc-item-top">
+                ${q.source === "slide" ? `<span class="pc-tag pc-tag-slide">Slide</span>` : ""}
                 <span class="pc-tag ${q.type === "ra" ? "pc-tag-ra" : "pc-tag-sql"}">${q.type === "ra" ? "ĐSQH" : "SQL"}</span>
-                <strong>${escapeHtml(q.examLabel)} · ${escapeHtml(q.code)}</strong>
+                <strong>${q.source === "slide" ? escapeHtml(q.code) : `${escapeHtml(q.examLabel)} · ${escapeHtml(q.code)}`}</strong>
                 <span class="pc-pts">${q.points}đ</span>
               </span>
               <span class="pc-item-preview">${escapeHtml(shortPrompt)}</span>
@@ -429,6 +457,7 @@
       <div class="card pc-work-card">
         <div class="pc-work-head">
           <div class="pc-work-badges">
+            ${q.source === "slide" ? `<span class="pill pill-red">📑 Bài tập trong Slide</span>` : ""}
             <span class="pill ${q.type === "ra" ? "pill-navy" : "pill-ok"}">${q.type === "ra" ? "Đại số quan hệ" : "Truy vấn SQL"}</span>
             <span class="pill pill-warn">${escapeHtml(q.examLabel)} · ${escapeHtml(q.code)} (${q.points}đ)</span>
             <span class="pill pill-navy">${escapeHtml(q.dbLabel)}</span>
@@ -579,6 +608,22 @@
       }
     });
 
+    // Source quick-tabs (Tất cả / Bài tập trong Slide / 6 Đề thi)
+    const srcTabs = Array.from(document.querySelectorAll(".pc-src-tab"));
+    srcTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        pcRuntime.sourceFilter = tab.dataset.src || "all";
+        srcTabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        // Reset DB dropdown to 'all' so user immediately sees all slide/exam problems!
+        document.getElementById("pc-filter-db").value = "all";
+        applyCodeFilters(false);
+      });
+    });
+
     ["pc-filter-type", "pc-filter-db", "pc-filter-status"].forEach((id) => {
       document.getElementById(id).addEventListener("change", () => applyCodeFilters(true));
     });
@@ -637,7 +682,12 @@
   function buildMcqBank() {
     const list = [];
 
-    // 96 Exam objective questions (single, multi 0/4..4/4, tf)
+    // 0. 32 Slide Exercise MCQs (CSDL3-1, CSDL3-2 Tr.97, TH2–TH4 & BT 1..13 CSDL4-1)
+    (window.SLIDE_MCQ_EXERCISES || []).forEach((sq) => {
+      list.push({ ...sq, source: "slide" });
+    });
+
+    // 1. 96 Exam objective questions (single, multi 0/4..4/4, tf)
     (window.EXAMS_DATA || []).forEach((ex, exIdx) => {
       const exLabel = `Đề ${String(exIdx + 1).padStart(2, "0")}`;
       (ex.objective || []).forEach((q) => {
@@ -689,21 +739,28 @@
   function updateMcqStatsBar() {
     const totEl = document.getElementById("pm-stat-total");
     if (!totEl) return;
-    let attempted = 0, rightNow = 0, wrongNow = 0;
+    let attempted = 0, rightNow = 0, wrongNow = 0, slideRight = 0;
+    const slideTotal = MCQ_BANK.filter((q) => q.source === "slide").length;
     MCQ_BANK.forEach((q) => {
       const h = pState.mcqHistory[q.uid];
       if (h && h.attempts > 0) {
         attempted++;
-        if (h.lastOk) rightNow++;
-        else wrongNow++;
+        if (h.lastOk) {
+          rightNow++;
+          if (q.source === "slide") slideRight++;
+        } else {
+          wrongNow++;
+        }
       }
     });
     totEl.textContent = `${attempted} / ${MCQ_BANK.length} câu đã làm`;
+    const slideStat = document.getElementById("pm-stat-slide");
+    if (slideStat) slideStat.textContent = `📑 Slide: ${slideRight} / ${slideTotal}`;
     document.getElementById("pm-stat-right").textContent = `Đúng: ${rightNow}`;
     document.getElementById("pm-stat-wrong").textContent = `Đang sai: ${wrongNow}`;
     document.getElementById("pm-stat-streak").textContent = `🔥 Chuỗi đúng: ${pState.mcqStreak}`;
     const btnWrong = document.getElementById("pm-btn-wrong-only");
-    if (btnWrong) btnWrong.textContent = `🎯 Ôn ngay câu làm sai (${wrongNow})`;
+    if (btnWrong) btnWrong.textContent = `🎯 Ôn câu làm sai (${wrongNow})`;
   }
 
   function getFilteredMcqPool() {
@@ -731,11 +788,11 @@
     hint.textContent = `Khớp ${pool.length} câu hỏi`;
   }
 
-  function startMcqSession(customQueue) {
+  function startMcqSession(customQueue, keepOrder) {
     const mode = document.getElementById("pm-filter-mode").value;
     pmRuntime.mode = mode;
     let pool = customQueue ? customQueue.slice() : getFilteredMcqPool();
-    pool = shuffleArray(pool);
+    if (!keepOrder) pool = shuffleArray(pool);
 
     if (!customQueue) {
       if (mode === "sprint10") pool = pool.slice(0, 10);
@@ -1060,6 +1117,17 @@
     });
 
     document.getElementById("pm-btn-start").addEventListener("click", () => startMcqSession());
+
+    const btnSlideOnly = document.getElementById("pm-btn-slide-only");
+    if (btnSlideOnly) {
+      btnSlideOnly.addEventListener("click", () => {
+        document.getElementById("pm-filter-mode").value = "all";
+        document.getElementById("pm-filter-chapter").value = "all";
+        document.getElementById("pm-filter-type").value = "all";
+        document.getElementById("pm-filter-source").value = "slide";
+        startMcqSession(null, true);
+      });
+    }
 
     document.getElementById("pm-btn-wrong-only").addEventListener("click", () => {
       document.getElementById("pm-filter-mode").value = "wrong";

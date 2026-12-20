@@ -103,30 +103,37 @@
         <div>
           <h2>Phòng Luyện Đại Số Quan Hệ &amp; Truy Vấn SQL (Chạy Thử &amp; Chấm Thật!)</h2>
           <p>
-            Trọn bộ <strong>48 bài tự luận</strong> (24 bài <strong>Đại số quan hệ</strong> + 24 bài <strong>SQL MySQL</strong> trên 9 lược đồ CSDL thật).
-            Em viết xong bấm <strong>⚡ Chạy thử &amp; Chấm ngay</strong> — hệ thống chạy trực tiếp câu lệnh của em trên CSDL mẫu, so sánh từng dòng với đáp án chuẩn và chỉ rõ lỗi logic nếu sai!
+            Trọn bộ <strong>86 bài tự luận</strong> gồm <strong>38 Bài tập trích từ Slide UET</strong> (CSDL3-2 &amp; Thực hành TH2–TH4) và <strong>48 bài từ 6 Đề thi chuẩn</strong>.
+            Em chọn ngay mục <strong>📑 Bài tập trong Slide</strong> để luyện chắc kiến thức gốc trước — mọi bài đều chạy thử trực tiếp trên CSDL mẫu &amp; tự chấm chi tiết từng dòng!
           </p>
         </div>
       </div>
 
       <div class="practice-stats-bar" id="pc-stats-bar">
         <div class="pstat-main">
-          <span>🏆 Tiến độ chinh phục: <strong id="pc-done-text">0 / 48 bài</strong></span>
-          <span class="pill pill-navy" id="pc-ra-stat">ĐSQH: 0 / 24</span>
-          <span class="pill pill-ok" id="pc-sql-stat">SQL: 0 / 24</span>
+          <span>🏆 Tiến độ chinh phục: <strong id="pc-done-text">0 / 86 bài</strong></span>
+          <span class="pill pill-red" id="pc-slide-stat">📑 Slide: 0 / 38</span>
+          <span class="pill pill-navy" id="pc-ra-stat">ĐSQH: 0 / 44</span>
+          <span class="pill pill-ok" id="pc-sql-stat">SQL: 0 / 42</span>
         </div>
         <div class="pstat-actions">
           <button type="button" class="btn btn-danger btn-sm" id="pc-btn-random">🎲 Bốc bài ngẫu nhiên chưa đạt</button>
         </div>
       </div>
 
+      <div class="pc-source-tabs" role="tablist" aria-label="Chọn nguồn bài tập tự luận">
+        <button type="button" class="pc-src-tab active" data-src="all" aria-selected="true">📚 Tất cả bài tập (86)</button>
+        <button type="button" class="pc-src-tab" data-src="slide" aria-selected="false">📑 Bài tập trong Slide (38)</button>
+        <button type="button" class="pc-src-tab" data-src="exam" aria-selected="false">📝 Bài tập 6 Đề thi (48)</button>
+      </div>
+
       <div class="practice-filter-bar">
         <div class="form-group">
           <label for="pc-filter-type">Loại bài tập</label>
           <select id="pc-filter-type" class="select-input">
-            <option value="all">Tất cả (48 bài)</option>
-            <option value="ra">Đại số quan hệ (24 bài)</option>
-            <option value="sql">Truy vấn SQL (24 bài)</option>
+            <option value="all">Tất cả (ĐSQH &amp; SQL)</option>
+            <option value="ra">Chỉ Đại số quan hệ</option>
+            <option value="sql">Chỉ Truy vấn SQL</option>
           </select>
         </div>
         <div class="form-group">
@@ -170,23 +177,24 @@
       <div class="teacher-banner">
         <div class="teacher-avatar" aria-hidden="true">Luyện TN</div>
         <div>
-          <h2>Phòng Luyện Trắc Nghiệm — Phủ Đủ 3 Dạng Thi UET (158 Câu)</h2>
+          <h2>Phòng Luyện Trắc Nghiệm — Phủ Đủ 3 Dạng Thi UET (190 Câu)</h2>
           <p>
-            Luyện phản xạ thật nhanh với toàn bộ <strong>158 câu hỏi</strong>: <strong>Chọn 1 đáp án</strong>, <strong>Chọn nhiều đáp án</strong> (có cả câu bẫy <em>0/4 không có đáp án nào đúng</em> lẫn <em>4/4 đúng hết</em>!) và <strong>Đúng / Sai</strong>.
-            Làm sai câu nào hệ thống tự gom vào rổ <em>"Ôn lại câu làm sai"</em> để em cày lại cho nhớ hẳn!
+            Tổng hợp <strong>190 câu tự chấm tức thì</strong>: <strong>32 Bài tập trong Slide</strong> (gồm CSDL3-1, CSDL3-2 Tr.97, TH2–TH4 và trọn bộ <strong>Bài tập 1→13 Chương 4</strong>), <strong>96 câu 6 Đề thi</strong> (có cả Chọn nhiều <em>0/4</em> &amp; <em>4/4</em>) và <strong>62 câu ôn 11 Bài giảng</strong>!
           </p>
         </div>
       </div>
 
       <div class="practice-stats-bar" id="pm-stats-bar">
         <div class="pstat-main">
-          <span>📊 Kho luyện: <strong id="pm-stat-total">0 / 158 câu đã làm</strong></span>
+          <span>📊 Kho luyện: <strong id="pm-stat-total">0 / 190 câu đã làm</strong></span>
+          <span class="pill pill-navy" id="pm-stat-slide">📑 Slide: 0 / 32</span>
           <span class="pill pill-ok" id="pm-stat-right">Đúng: 0</span>
           <span class="pill pill-red" id="pm-stat-wrong">Đang sai: 0</span>
           <span class="pill pill-warn" id="pm-stat-streak">🔥 Chuỗi đúng: 0</span>
         </div>
         <div class="pstat-actions">
-          <button type="button" class="btn btn-danger btn-sm" id="pm-btn-wrong-only">🎯 Ôn ngay câu làm sai (0)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="pm-btn-slide-only">📑 Bài tập trong Slide (32)</button>
+          <button type="button" class="btn btn-danger btn-sm" id="pm-btn-wrong-only">🎯 Ôn câu làm sai (0)</button>
           <button type="button" class="btn btn-secondary btn-sm" id="pm-btn-reset-stats">↺ Xóa thống kê TN</button>
         </div>
       </div>
@@ -224,7 +232,8 @@
           <div class="form-group">
             <label for="pm-filter-source">Nguồn câu hỏi</label>
             <select id="pm-filter-source" class="select-input">
-              <option value="all">Cả Đề thi &amp; Bài giảng (158 câu)</option>
+              <option value="all">Tất cả (Slide + Đề thi + Bài giảng · 190 câu)</option>
+              <option value="slide">📑 Chỉ Bài tập trong Slide (32 câu — Ch.3, TH &amp; BT 1–13 Ch.4)</option>
               <option value="exam">Chỉ kho 6 Đề thi chuẩn (96 câu)</option>
               <option value="lecture">Chỉ câu ôn 11 Bài giảng (62 câu)</option>
             </select>
@@ -232,7 +241,7 @@
         </div>
         <div class="pm-config-actions">
           <button type="button" class="btn btn-primary btn-sm" id="pm-btn-start">🎲 Bắt đầu / Trộn mới bộ câu hỏi</button>
-          <span class="pm-pool-hint" id="pm-pool-hint">Khớp 158 câu hỏi</span>
+          <span class="pm-pool-hint" id="pm-pool-hint">Khớp 190 câu hỏi</span>
         </div>
       </div>
 
@@ -515,6 +524,7 @@
   <script src="data/ra-engine.js"></script>
   <script src="data/sql-engine.js"></script>
   <script src="data/test-dbs.js"></script>
+  <script src="data/slide-exercises.js"></script>
   <script src="data/essay-grader.js"></script>
   <script src="data/cheatsheet.js"></script>
   <script src="practice.js"></script>

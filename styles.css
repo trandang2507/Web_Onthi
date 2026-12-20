@@ -1850,6 +1850,41 @@ pre.code-block {
   gap: 0.5rem;
 }
 
+.pc-source-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.pc-src-tab {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pc-src-tab:hover {
+  border-color: var(--uet-navy-light);
+  background: #EFF6FF;
+}
+
+.pc-src-tab.active {
+  background: var(--uet-navy);
+  border-color: var(--uet-navy);
+  color: #FFFFFF;
+}
+
+.pc-tag-slide {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
 .practice-filter-bar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
