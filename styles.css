@@ -1760,7 +1760,7 @@ pre.code-block {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.35rem;
 }
 
@@ -1771,6 +1771,7 @@ pre.code-block {
   border-radius: 999px;
   background: #EFF6FF;
   color: var(--uet-navy);
+  margin-left: auto;
 }
 
 .ex-card.ex-ok .ex-meta {
@@ -1858,6 +1859,10 @@ pre.code-block {
   font-size: 0.82rem;
   color: var(--text-secondary);
   line-height: 1.45;
+}
+
+.ex-row > .ex-card > .ex-note {
+  max-width: 34ch;
 }
 
 /* ---------- Practice Rooms (RA/SQL & MCQ) ---------- */
@@ -2289,13 +2294,23 @@ pre.code-block {
   .lecture-layout,
   .exam-workspace,
   .practice-code-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .lecture-layout > *,
+  .exam-workspace > *,
+  .practice-code-layout > *,
+  .lesson-article,
+  .step-box,
+  .callout {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .ex-grid-2,
   .ex-grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar-card,

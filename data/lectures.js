@@ -548,6 +548,32 @@ window.LECTURES_DATA = [
             Ký hiệu: <code class="inline-code">σ<sub>điều_kiện</sub>(R)</code>. Giữ nguyên tất cả các cột, chỉ giữ lại những <strong>dòng</strong> thỏa điều kiện.<br/>
             Ví dụ: Lấy nhân viên phòng 4 lương trên 2.5tr:<br/>
             <div class="ra-box">σ<sub>(PHG=4 ∧ LUONG&gt;2500000)</sub>(NHANVIEN)</div>
+            <div class="ex-row">
+              <div class="ex-card">
+                <div class="ex-card-title">NHANVIEN <span class="ex-meta">4 dòng</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th>MANV</th><th>TENNV</th><th>PHG</th><th>LUONG</th></tr></thead>
+                  <tbody>
+                    <tr class="row-ok"><td>NV1</td><td>An</td><td class="cell-hi">4</td><td class="cell-hi">3.0tr</td></tr>
+                    <tr class="row-err"><td>NV2</td><td>Bình</td><td>4</td><td>2.0tr</td></tr>
+                    <tr class="row-err"><td>NV3</td><td>Chi</td><td>5</td><td>4.0tr</td></tr>
+                    <tr class="row-ok"><td>NV4</td><td>Dũng</td><td class="cell-hi">4</td><td class="cell-hi">3.5tr</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-arrow">⇒ σ<sub>PHG=4 ∧ LUONG&gt;2.5tr</sub> ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">Kết quả <span class="ex-meta">2 dòng · giữ đủ 4 cột</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th>MANV</th><th>TENNV</th><th>PHG</th><th>LUONG</th></tr></thead>
+                  <tbody>
+                    <tr class="row-ok"><td>NV1</td><td>An</td><td>4</td><td>3.0tr</td></tr>
+                    <tr class="row-ok"><td>NV4</td><td>Dũng</td><td>4</td><td>3.5tr</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">Loại Bình (lương ≤ 2.5tr) và Chi (khác phòng 4).</p>
+              </div>
+            </div>
             <em>Mẹo nhớ:</em> Chữ <strong>σ</strong> (sigma) nghe giống chữ <strong>S</strong>elect rows (chọn dòng). Có tính giao hoán: <code class="inline-code">σ<sub>p1</sub>(σ<sub>p2</sub>(R)) = σ<sub>p2</sub>(σ<sub>p1</sub>(R)) = σ<sub>p1 ∧ p2</sub>(R)</code>.
           </li>
           <li style="margin-top:0.75rem;"><strong>Phép Chiếu π (Projection) — CẮT DỌC (chọn cột):</strong><br/>
@@ -556,17 +582,17 @@ window.LECTURES_DATA = [
               <div class="ex-card">
                 <div class="ex-card-title">NHANVIEN <span class="ex-meta">3 dòng</span></div>
                 <table class="ex-tbl">
-                  <thead><tr><th>MANV</th><th>TENNV</th><th>PHG</th></tr></thead>
+                  <thead><tr><th>MANV</th><th>HONV</th><th>TENNV</th><th>PHG</th></tr></thead>
                   <tbody>
-                    <tr><td>NV1</td><td>An</td><td class="cell-dup">4</td></tr>
-                    <tr><td>NV2</td><td>Bình</td><td class="cell-dup">4</td></tr>
-                    <tr><td>NV3</td><td>Chi</td><td>5</td></tr>
+                    <tr><td>NV1</td><td>Lê</td><td>An</td><td class="cell-dup">4</td></tr>
+                    <tr><td>NV2</td><td>Trần</td><td>Bình</td><td class="cell-dup">4</td></tr>
+                    <tr><td>NV3</td><td>Nguyễn</td><td>Chi</td><td>5</td></tr>
                   </tbody>
                 </table>
               </div>
               <div class="ex-arrow">⇒ π<sub>PHG</sub> ⇒</div>
               <div class="ex-card ex-ok">
-                <div class="ex-card-title">Kết quả <span class="ex-meta">chỉ còn 2 dòng!</span></div>
+                <div class="ex-card-title">Chiếu 1 cột <span class="ex-meta">chỉ còn 2 dòng!</span></div>
                 <table class="ex-tbl">
                   <thead><tr><th>PHG</th></tr></thead>
                   <tbody>
@@ -576,6 +602,18 @@ window.LECTURES_DATA = [
                 </table>
                 <p class="ex-note">Tự gộp 2 dòng số 4 thành 1!</p>
               </div>
+              <div class="ex-arrow">⇒ π<sub>HONV,TENNV</sub>(σ<sub>PHG=4</sub>) ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">Lồng σ rồi π <span class="ex-meta">cắt ngang → cắt dọc</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th>HONV</th><th>TENNV</th></tr></thead>
+                  <tbody>
+                    <tr><td>Lê</td><td>An</td></tr>
+                    <tr><td>Trần</td><td>Bình</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">Lọc phòng 4 trước, rồi chỉ giữ 2 cột Họ &amp; Tên.</p>
+              </div>
             </div>
             <div class="ra-box">π<sub>HONV, TENNV</sub>(σ<sub>PHG=4</sub>(NHANVIEN))</div>
             <em>Mẹo nhớ:</em> Chữ <strong>π</strong> (pi) giống 2 cái cột đứng song song → nhớ ngay đến <strong>cắt cột</strong>!
@@ -584,6 +622,30 @@ window.LECTURES_DATA = [
             Có 3 dạng đổi tên: đổi tên bảng <code class="inline-code">ρ<sub>NV4</sub>(R)</code> · đổi tên cột <code class="inline-code">ρ<sub>(HO, TEN)</sub>(R)</code> · đổi cả hai <code class="inline-code">ρ<sub>KQ(HO, TEN)</sub>(R)</code>.<br/>
             <em>Ví dụ tách bước khi làm bài thi:</em>
             <div class="ra-box">NV_P4 ← σ<sub>PHG=4</sub>(NHANVIEN)<br/>KQ ← ρ<sub>DS(HO, TEN)</sub>(π<sub>HONV, TENNV</sub>(NV_P4))</div>
+            <div class="ex-row">
+              <div class="ex-card">
+                <div class="ex-card-title">Trước khi đổi tên <span class="ex-meta">cột gốc</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th>HONV</th><th>TENNV</th></tr></thead>
+                  <tbody>
+                    <tr><td>Lê</td><td>An</td></tr>
+                    <tr><td>Trần</td><td>Bình</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-arrow">⇒ ρ<sub>DS(HO, TEN)</sub> ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">Bảng mới: <strong>DS</strong> <span class="ex-meta">đổi cả tên bảng &amp; cột</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th class="cell-hi">HO</th><th class="cell-hi">TEN</th></tr></thead>
+                  <tbody>
+                    <tr><td>Lê</td><td>An</td></tr>
+                    <tr><td>Trần</td><td>Bình</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">Dữ liệu giữ nguyên — chỉ đổi nhãn để bước sau dễ nối/tự nối!</p>
+              </div>
+            </div>
           </li>
         </ul>
       </div>
@@ -665,12 +727,81 @@ window.LECTURES_DATA = [
           <div class="callout-title">🎯 Mẫu bài thi tự luận ăn điểm tuyệt đối với Phép Trừ (−) và Giao (∩)</div>
           <p><strong>1) Gặp từ "KHÔNG tham gia / CHƯA có / KHÔNG nợ":</strong> Luôn nghĩ ngay đến <strong>Lấy TẤT CẢ trừ đi nhóm CÓ</strong>!</p>
           <p><em>Ví dụ (Slide 38):</em> Mã SV <strong>không nợ môn nào</strong> (mọi môn đều ≥ 5):<br/>
-          Đừng viết <code class="inline-code">π<sub>Masv</sub>(σ<sub>Diem≥5</sub>(BANGDIEM))</code> nhé — SAI ĐẤY! Vì nếu An có 1 môn 8 điểm và 1 môn 3 điểm thì An vẫn lọt vào dòng 8 điểm!<br/>
+          Đừng viết <code class="inline-code">π<sub>Masv</sub>(σ<sub>Diem≥5</sub>(BANGDIEM))</code> nhé — SAI ĐẤY! Vì nếu SV1 có 1 môn 8 điểm và 1 môn 3 điểm thì SV1 vẫn lọt vào dòng 8 điểm!<br/>
           Cách đúng: Lấy tất cả SV <strong>trừ đi</strong> những SV có ít nhất 1 môn &lt; 5:</p>
           <div class="ra-box">π<sub>Masv</sub>(BANGDIEM) − π<sub>Masv</sub>(σ<sub>Diem&lt;5</sub>(BANGDIEM))</div>
-          <p><strong>2) Gặp từ "CẢ HAI ... VÀ ..." trên CÙNG một cột:</strong> Dùng <strong>Giao (∩)</strong>!</p>
-          <p><em>Ví dụ:</em> Mã NV có <strong>cả thân nhân nam và thân nhân nữ</strong> (đừng viết <code class="inline-code">Gt='Nam' ∧ Gt='Nu'</code> vì 1 dòng không thể vừa Nam vừa Nữ!):</p>
+          <div class="ex-row">
+            <div class="ex-card">
+              <div class="ex-card-title">BANGDIEM <span class="ex-meta">4 dòng</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Masv</th><th>Mamon</th><th>Diem</th></tr></thead>
+                <tbody>
+                  <tr><td>SV1</td><td>M1</td><td>8.0</td></tr>
+                  <tr class="row-err"><td><strong>SV1</strong></td><td>M2</td><td><strong>3.0 (nợ!)</strong></td></tr>
+                  <tr class="row-ok"><td>SV2</td><td>M1</td><td>7.0</td></tr>
+                  <tr class="row-ok"><td>SV2</td><td>M2</td><td>9.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-card ex-err">
+              <div class="ex-card-title">❌ Cách SAI: <code class="inline-code">π<sub>Masv</sub>(σ<sub>Diem≥5</sub>)</code></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Masv</th></tr></thead>
+                <tbody>
+                  <tr class="row-err"><td>SV1 (lọt sai!)</td></tr>
+                  <tr><td>SV2</td></tr>
+                </tbody>
+              </table>
+              <p class="ex-note">SV1 vẫn qua cửa nhờ dòng M1 = 8.0!</p>
+            </div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">✓ Cách ĐÚNG: <code class="inline-code">{SV1,SV2} − {SV1}</code></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Masv</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td><strong>SV2</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="ex-note">Loại sạch người có ≥ 1 môn &lt; 5!</p>
+            </div>
+          </div>
+
+          <p style="margin-top:0.75rem;"><strong>2) Gặp từ "CẢ HAI ... VÀ ..." trên CÙNG một cột:</strong> Dùng <strong>Giao (∩)</strong>!</p>
+          <p><em>Ví dụ (Slide 38):</em> Mã NV có <strong>cả thân nhân nam và thân nhân nữ</strong> (đừng viết <code class="inline-code">Gt='Nam' ∧ Gt='Nu'</code> vì 1 dòng không thể vừa Nam vừa Nữ!):</p>
           <div class="ra-box">π<sub>Manv</sub>(σ<sub>Gt='Nam'</sub>(THANNHAN)) ∩ π<sub>Manv</sub>(σ<sub>Gt='Nu'</sub>(THANNHAN))</div>
+          <div class="ex-row">
+            <div class="ex-card">
+              <div class="ex-card-title">THANNHAN <span class="ex-meta">3 dòng</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Manv</th><th>Hoten</th><th>Gt</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td><strong>NV1</strong></td><td>Bé A</td><td>Nam</td></tr>
+                  <tr class="row-ok"><td><strong>NV1</strong></td><td>Bé B</td><td>Nu</td></tr>
+                  <tr><td>NV2</td><td>Bé C</td><td>Nam</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-card ex-err">
+              <div class="ex-card-title">❌ Cách SAI: <code class="inline-code">σ<sub>Gt='Nam' ∧ Gt='Nu'</sub></code></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Manv</th></tr></thead>
+                <tbody>
+                  <tr class="row-err"><td><em>(0 dòng — rỗng!)</em></td></tr>
+                </tbody>
+              </table>
+              <p class="ex-note">Không dòng nào có 1 ô Gt mang 2 chữ cùng lúc!</p>
+            </div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">✓ Cách ĐÚNG: <code class="inline-code">{NV1,NV2} ∩ {NV1}</code></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Manv</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td><strong>NV1</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="ex-note">Giao 2 tập lấy đúng người có cả 2 dòng!</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -686,6 +817,38 @@ window.LECTURES_DATA = [
           </li>
           <li><strong>Tập đầy đủ các phép toán ĐSQH (Slide 68):</strong> <code class="inline-code">{σ, π, ×, −, ∪}</code>. <em>Ví dụ cách dựng phép khác từ 5 phép này:</em> <code class="inline-code">R ∩ S = R − (R − S)</code> (hoặc <code class="inline-code">R ∪ S − ((R − S) ∪ (S − R))</code>), và <code class="inline-code">R ⋈<sub>c</sub> S = σ<sub>c</sub>(R × S)</code>.</li>
         </ul>
+        <div class="step-box">
+          <strong>🔎 Kiểm chứng nhanh công thức <code class="inline-code">R ∩ S = R − (R − S)</code> (hết sợ câu hỏi Tập đầy đủ!):</strong>
+          <div class="ex-row">
+            <div class="ex-card">
+              <div class="ex-card-title">Đầu vào R &amp; S</div>
+              <table class="ex-tbl">
+                <thead><tr><th>R</th><th>S</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="cell-hi">2</td></tr>
+                  <tr><td class="cell-hi">2</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B1: R − S ⇒</div>
+            <div class="ex-card ex-warn">
+              <div class="ex-card-title">R − S <span class="ex-meta">chỉ có ở R</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Giá trị</th></tr></thead>
+                <tbody><tr><td>1</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B2: R − (R − S) ⇒</div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">Kết quả = R ∩ S ✓</div>
+              <table class="ex-tbl">
+                <thead><tr><th>Giá trị</th></tr></thead>
+                <tbody><tr class="row-ok"><td><strong>2</strong></td></tr></tbody>
+              </table>
+              <p class="ex-note">Bỏ phần riêng của R đi thì còn đúng phần chung với S!</p>
+            </div>
+          </div>
+        </div>
       </div>
     `,
     minichecks: [
@@ -874,7 +1037,37 @@ window.LECTURES_DATA = [
 
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Cẩn thận khi dùng Nối tự nhiên (*)</div>
-          <p style="margin:0;">Nếu 2 bảng có cột khóa ngoại <strong>khác tên</strong> — <em>ví dụ:</em> <code class="inline-code">NHANVIEN(MANV, PHG)</code> và <code class="inline-code">PHONGBAN(MAPHG, TENPHG)</code> không có cột nào trùng tên — thì viết thẳng <code class="inline-code">NHANVIEN * PHONGBAN</code> sẽ biến thành <strong>Tích Đề-các</strong> (ghép bừa mọi NV với mọi phòng)! Phải viết <code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code> hoặc đổi tên <code class="inline-code">PHG</code> thành <code class="inline-code">MAPHG</code> trước rồi mới <code class="inline-code">*</code>.</p>
+          <p style="margin:0 0 0.55rem;">Nếu 2 bảng có cột khóa ngoại <strong>khác tên</strong> — <em>ví dụ:</em> <code class="inline-code">NHANVIEN(MANV, PHG)</code> và <code class="inline-code">PHONGBAN(MAPHG, TENPHG)</code> không có cột nào trùng tên — thì viết thẳng <code class="inline-code">NHANVIEN * PHONGBAN</code> sẽ biến thành <strong>Tích Đề-các</strong> (ghép bừa mọi NV với mọi phòng)! Phải viết <code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code> hoặc đổi tên <code class="inline-code">PHG</code> thành <code class="inline-code">MAPHG</code> trước rồi mới <code class="inline-code">*</code>.</p>
+          <div class="ex-grid-2">
+            <div class="ex-card ex-err">
+              <div class="ex-card-title">❌ Viết bừa: <code class="inline-code">NHANVIEN * PHONGBAN</code> <span class="ex-meta">4 dòng (sai!)</span></div>
+              <div class="table-wrap">
+                <table class="ex-tbl">
+                  <thead><tr><th>MANV</th><th>PHG</th><th>MAPHG</th><th>TENPHG</th></tr></thead>
+                  <tbody>
+                    <tr class="row-ok"><td>NV1</td><td>4</td><td>4</td><td>CNTT</td></tr>
+                    <tr class="row-err"><td>NV1</td><td>4</td><td>5</td><td>AI (ghép nhầm!)</td></tr>
+                    <tr class="row-err"><td>NV2</td><td>5</td><td>4</td><td>CNTT (ghép nhầm!)</td></tr>
+                    <tr class="row-ok"><td>NV2</td><td>5</td><td>5</td><td>AI</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ex-note">Không có cột cùng tên ⇒ <code class="inline-code">*</code> biến thành tích Đề-các!</p>
+            </div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">✓ Viết đúng: <code class="inline-code">NHANVIEN ⋈<sub>PHG=MAPHG</sub> PHONGBAN</code> <span class="ex-meta">2 dòng</span></div>
+              <div class="table-wrap">
+                <table class="ex-tbl">
+                  <thead><tr><th>MANV</th><th>PHG</th><th>MAPHG</th><th>TENPHG</th></tr></thead>
+                  <tbody>
+                    <tr class="row-ok"><td>NV1</td><td>4</td><td>4</td><td>CNTT</td></tr>
+                    <tr class="row-ok"><td>NV2</td><td>5</td><td>5</td><td>AI</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ex-note">Khớp đúng mã phòng của từng nhân viên!</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1023,6 +1216,41 @@ window.LECTURES_DATA = [
             </div>
           </div>
         </div>
+
+        <div class="step-box" style="margin-top:0.65rem;">
+          <strong>🎯 Ví dụ tổng hợp hoàn chỉnh kiểu đề thi UET (kết hợp <code class="inline-code">σ + π + ÷ + ⋈</code>):</strong>
+          <p style="margin:0.3rem 0;"><em>Đề bài:</em> Cho <code class="inline-code">NHANVIEN(<u>Manv</u>, Ten)</code>, <code class="inline-code">DEAN(<u>MaDa</u>, Phong)</code>, <code class="inline-code">NV_DEAN(<u>Manv, MaDa</u>, Sogio)</code>. Đưa ra <strong>tên (Ten)</strong> các nhân viên tham gia <strong>TẤT CẢ</strong> các đề án của phòng 4.</p>
+          <div class="ra-box">B1: P4_DA ← π<sub>MaDa</sub>(σ<sub>Phong=4</sub>(DEAN))<br/>
+          B2: NV_DA ← π<sub>Manv, MaDa</sub>(NV_DEAN)<br/>
+          B3: MA_KQ ← NV_DA ÷ P4_DA<br/>
+          B4: KQ ← π<sub>Ten</sub>(MA_KQ * NHANVIEN)</div>
+          <div class="ex-row">
+            <div class="ex-card">
+              <div class="ex-card-title">B1: P4_DA <span class="ex-meta">lọc phòng 4</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>MaDa</th></tr></thead>
+                <tbody><tr><td>DA1</td></tr><tr><td>DA2</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B3: ÷ ⇒</div>
+            <div class="ex-card">
+              <div class="ex-card-title">B3: MA_KQ <span class="ex-meta">mới có mã</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Manv</th></tr></thead>
+                <tbody><tr class="row-ok"><td>NV1</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B4: * NHANVIEN ⇒</div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">B4: KQ <span class="ex-meta">lấy đúng cột Ten!</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>Ten</th></tr></thead>
+                <tbody><tr class="row-ok"><td><strong>An</strong></td></tr></tbody>
+              </table>
+              <p class="ex-note">Chia xong mới nối lấy tên — đề hỏi cột nào, chiếu đúng cột đó!</p>
+            </div>
+          </div>
+        </div>
       </div>
     `,
     minichecks: [
@@ -1146,13 +1374,94 @@ window.LECTURES_DATA = [
           </div>
         </div>
         <div class="step-box">
-          <strong>Ví dụ kinh điển (Slide 90 — rất hay thi):</strong> Đưa ra tên các phòng ban có <strong>lương trung bình cao hơn lương trung bình toàn công ty</strong>.<br/>
+          <strong>Ví dụ kinh điển #1 (Slide 90 — rất hay thi):</strong> Đưa ra tên các phòng ban có <strong>lương trung bình cao hơn lương trung bình toàn công ty</strong>.<br/>
           <span class="step-num">B1</span> Lương TB toàn công ty (bên trái ℱ để trống):<br/>
           <code class="inline-code">TB_CTY(L_CTY) ← ℱ<sub>AVG(LUONG)</sub>(NHANVIEN)</code><br/>
           <span class="step-num">B2</span> Lương TB từng phòng (bên trái ℱ ghi <code class="inline-code">MAPHG</code>):<br/>
           <code class="inline-code">TB_PHG(MAPHG, L_PHG) ← <sub>MAPHG</sub>ℱ<sub>AVG(LUONG)</sub>(NHANVIEN)</code><br/>
           <span class="step-num">B3</span> Nối Theta so sánh <code class="inline-code">L_PHG &gt; L_CTY</code> rồi nối với <code class="inline-code">PHONGBAN</code> lấy tên phòng:<br/>
           <code class="inline-code">KQ ← π<sub>TENPHG</sub>((TB_PHG ⋈<sub>L_PHG &gt; L_CTY</sub> TB_CTY) * PHONGBAN)</code>
+          <div class="ex-row" style="margin-top:0.55rem;">
+            <div class="ex-card">
+              <div class="ex-card-title">NHANVIEN <span class="ex-meta">3 dòng</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>MANV</th><th>MAPHG</th><th>LUONG</th></tr></thead>
+                <tbody>
+                  <tr><td>NV1</td><td>P1</td><td>10</td></tr>
+                  <tr><td>NV2</td><td>P1</td><td>20</td></tr>
+                  <tr class="row-ok"><td>NV3</td><td>P2</td><td>30</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒</div>
+            <div class="ex-card">
+              <div class="ex-card-title">B1: TB_CTY</div>
+              <table class="ex-tbl">
+                <thead><tr><th>L_CTY</th></tr></thead>
+                <tbody><tr><td class="cell-hi">20</td></tr></tbody>
+              </table>
+              <p class="ex-note">(10+20+30)/3 = 20</p>
+            </div>
+            <div class="ex-card">
+              <div class="ex-card-title">B2: TB_PHG</div>
+              <table class="ex-tbl">
+                <thead><tr><th>MAPHG</th><th>L_PHG</th></tr></thead>
+                <tbody>
+                  <tr><td>P1</td><td>15</td></tr>
+                  <tr class="row-ok"><td><strong>P2</strong></td><td><strong>30 (&gt;20 ✓)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B3 ⇒</div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">B3: KQ cuối</div>
+              <table class="ex-tbl">
+                <thead><tr><th>TENPHG</th></tr></thead>
+                <tbody><tr class="row-ok"><td><strong>AI (P2)</strong></td></tr></tbody>
+              </table>
+              <p class="ex-note">Chỉ phòng P2 có TB 30 &gt; 20!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <strong>Ví dụ kinh điển #2 (Tìm MAX/MIN trong ĐSQH — không dùng <code class="inline-code">LIMIT 1</code>!):</strong> Đưa ra họ tên nhân viên có <strong>lương CAO NHẤT</strong> công ty.<br/>
+          <span class="step-num">B1</span> Tìm con số lương lớn nhất toàn bảng: <code class="inline-code">MAX_TB(MAX_L) ← ℱ<sub>MAX(LUONG)</sub>(NHANVIEN)</code><br/>
+          <span class="step-num">B2</span> Nối ngược bảng <code class="inline-code">NHANVIEN</code> với <code class="inline-code">MAX_TB</code> theo <code class="inline-code">LUONG = MAX_L</code> rồi chiếu tên:<br/>
+          <code class="inline-code">KQ ← π<sub>TENNV</sub>(NHANVIEN ⋈<sub>LUONG = MAX_L</sub> MAX_TB)</code>
+          <div class="ex-row" style="margin-top:0.5rem;">
+            <div class="ex-card">
+              <div class="ex-card-title">NHANVIEN <span class="ex-meta">có 2 người đồng hạng!</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>MANV</th><th>TENNV</th><th>LUONG</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td>NV1</td><td>An</td><td class="cell-hi">30</td></tr>
+                  <tr><td>NV2</td><td>Bình</td><td>15</td></tr>
+                  <tr class="row-ok"><td>NV3</td><td>Chi</td><td class="cell-hi">30</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B1 ⇒</div>
+            <div class="ex-card">
+              <div class="ex-card-title">MAX_TB</div>
+              <table class="ex-tbl">
+                <thead><tr><th>MAX_L</th></tr></thead>
+                <tbody><tr><td class="cell-hi">30</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ex-arrow">⇒ B2 (⋈) ⇒</div>
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">KQ <span class="ex-meta">lấy đủ 2 người!</span></div>
+              <table class="ex-tbl">
+                <thead><tr><th>TENNV</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td><strong>An</strong></td></tr>
+                  <tr class="row-ok"><td><strong>Chi</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="ex-note">Nối theo <code class="inline-code">LUONG = MAX_L</code> không bao giờ sót người đồng hạng!</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1238,7 +1547,7 @@ window.LECTURES_DATA = [
               <p class="ex-note">Giữ <strong>trọn cả 2 bên</strong> (cả Bình lẫn phòng AI)!</p>
             </div>
           </div>
-          <p style="margin:0.35rem 0 0;font-size:0.88rem;color:var(--text-secondary);">💡 Em có thể bấm sang <strong>Tab 2 — Công cụ 2</strong> để bấm nút xem mô phỏng trực tiếp 4 phép JOIN trên bảng <code class="inline-code">customer</code> &amp; <code class="inline-code">orders</code> nữa nhé!</p>
+          <p style="margin:0.35rem 0 0;font-size:0.88rem;color:var(--text-secondary);">💡 Em có thể bấm sang <strong>Tab 5 — Bảng Tính X⁺ &amp; JOIN (Công cụ 2)</strong> để bấm nút xem mô phỏng trực tiếp 4 phép JOIN trên bảng <code class="inline-code">customer</code> &amp; <code class="inline-code">orders</code> nữa nhé!</p>
         </div>
       </div>
     `,
@@ -2239,6 +2548,160 @@ GROUP BY MONTH(orderDate);</pre>
             </tbody>
           </table>
         </div>
+
+        <div class="step-box" style="margin-top:0.85rem;">
+          <strong>🔎 Ví dụ trực quan cho TỪNG dạng chuẩn trong bảng trên (Nhìn tận mắt bảng Trước → Sau tách thành 2 bảng!):</strong>
+
+          <div class="ex-card" style="margin-top:0.55rem;">
+            <div class="ex-card-title">1. Ví dụ 1NF — Ô nhét nhiều giá trị (Đa trị) <span class="ex-meta">Vi phạm 1NF → Đạt 1NF</span></div>
+            <div class="ex-row">
+              <div class="ex-card ex-err">
+                <div class="ex-card-title">❌ Chưa đạt 1NF: PHONGBAN</div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaPhg</u></th><th>TenPhg</th><th>DiaDiem</th></tr></thead>
+                  <tbody>
+                    <tr><td>P1</td><td>CNTT</td><td class="cell-dup">Hà Nội, Đà Nẵng</td></tr>
+                    <tr><td>P2</td><td>AI</td><td>TP.HCM</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">1 ô <code class="inline-code">DiaDiem</code> nhét tới 2 giá trị!</p>
+              </div>
+              <div class="ex-arrow">⇒ tách ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ PHONGBAN <span class="ex-meta">1NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaPhg</u></th><th>TenPhg</th></tr></thead>
+                  <tbody>
+                    <tr><td>P1</td><td>CNTT</td></tr>
+                    <tr><td>P2</td><td>AI</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ PHONG_DIADIEM <span class="ex-meta">1NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaPhg</u></th><th><u>DiaDiem</u></th></tr></thead>
+                  <tbody>
+                    <tr><td>P1</td><td class="cell-hi">Hà Nội</td></tr>
+                    <tr><td>P1</td><td class="cell-hi">Đà Nẵng</td></tr>
+                    <tr><td>P2</td><td>TP.HCM</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ex-card" style="margin-top:0.65rem;">
+            <div class="ex-card-title">2. Ví dụ 2NF — Phụ thuộc bộ phận (<code class="inline-code">MaMon → TenMon</code>) <span class="ex-meta">1NF → 2NF</span></div>
+            <div class="ex-row">
+              <div class="ex-card ex-err">
+                <div class="ex-card-title">❌ Hỏng 2NF: DANGKY</div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaSV</u></th><th><u>MaMon</u></th><th>TenMon</th><th>Diem</th></tr></thead>
+                  <tbody>
+                    <tr><td>SV1</td><td>M1</td><td class="cell-dup">CSDL</td><td>9</td></tr>
+                    <tr><td>SV2</td><td>M1</td><td class="cell-dup">CSDL</td><td>8</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">Khóa là <code class="inline-code">(MaSV, MaMon)</code> nhưng <code class="inline-code">TenMon</code> chỉ phụ thuộc nửa khóa <code class="inline-code">MaMon</code>!</p>
+              </div>
+              <div class="ex-arrow">⇒ tách ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ DANGKY <span class="ex-meta">2NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaSV</u></th><th><u>MaMon</u></th><th>Diem</th></tr></thead>
+                  <tbody>
+                    <tr><td>SV1</td><td>M1</td><td>9</td></tr>
+                    <tr><td>SV2</td><td>M1</td><td>8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ MON <span class="ex-meta">2NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaMon</u></th><th>TenMon</th></tr></thead>
+                  <tbody>
+                    <tr><td>M1</td><td class="cell-hi">CSDL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ex-card" style="margin-top:0.65rem;">
+            <div class="ex-card-title">3. Ví dụ 3NF — Phụ thuộc bắc cầu (<code class="inline-code">MaNV → MaDV → TenDV</code>) <span class="ex-meta">2NF → 3NF</span></div>
+            <div class="ex-row">
+              <div class="ex-card ex-err">
+                <div class="ex-card-title">❌ Hỏng 3NF: NHANVIEN</div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaNV</u></th><th>TenNV</th><th>MaDV</th><th>TenDV</th></tr></thead>
+                  <tbody>
+                    <tr><td>NV1</td><td>An</td><td>D1</td><td class="cell-dup">Kỹ thuật</td></tr>
+                    <tr><td>NV2</td><td>Bình</td><td>D1</td><td class="cell-dup">Kỹ thuật</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note">Khóa 1 cột nên qua 2NF, nhưng <code class="inline-code">TenDV</code> bị lặp theo <code class="inline-code">MaDV</code>!</p>
+              </div>
+              <div class="ex-arrow">⇒ tách ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ NHANVIEN <span class="ex-meta">3NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaNV</u></th><th>TenNV</th><th>MaDV (FK)</th></tr></thead>
+                  <tbody>
+                    <tr><td>NV1</td><td>An</td><td>D1</td></tr>
+                    <tr><td>NV2</td><td>Bình</td><td>D1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ DONVI <span class="ex-meta">3NF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaDV</u></th><th>TenDV</th></tr></thead>
+                  <tbody>
+                    <tr><td>D1</td><td class="cell-hi">Kỹ thuật</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ex-card" style="margin-top:0.65rem;">
+            <div class="ex-card-title">4. Ví dụ BCNF — Đạt 3NF nhưng VẪN hỏng BCNF (<code class="inline-code">MaGV → MonHoc</code>, Slide 83–86) <span class="ex-meta">3NF → BCNF</span></div>
+            <div class="ex-row">
+              <div class="ex-card ex-warn">
+                <div class="ex-card-title">⚠️ Đạt 3NF, HỎNG BCNF: LICHHOC</div>
+                <table class="ex-tbl">
+                  <thead><tr><th>MaSV</th><th>MonHoc</th><th>MaGV</th></tr></thead>
+                  <tbody>
+                    <tr><td>SV1</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td></tr>
+                    <tr><td>SV2</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td></tr>
+                  </tbody>
+                </table>
+                <p class="ex-note"><code class="inline-code">MonHoc</code> là thuộc tính khóa nên qua 3NF, nhưng <code class="inline-code">MaGV</code> không là siêu khóa → cặp GV1–CSDL vẫn lặp!</p>
+              </div>
+              <div class="ex-arrow">⇒ tách ⇒</div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ SV_GV <span class="ex-meta">BCNF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaSV</u></th><th><u>MaGV</u></th></tr></thead>
+                  <tbody>
+                    <tr><td>SV1</td><td>GV1</td></tr>
+                    <tr><td>SV2</td><td>GV1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ex-card ex-ok">
+                <div class="ex-card-title">✓ GV_MON <span class="ex-meta">BCNF</span></div>
+                <table class="ex-tbl">
+                  <thead><tr><th><u>MaGV</u></th><th>MonHoc</th></tr></thead>
+                  <tbody>
+                    <tr><td>GV1</td><td class="cell-hi">CSDL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="lesson-section">
@@ -2363,6 +2826,38 @@ GROUP BY MONTH(orderDate);</pre>
             </div>
           </div>
           <p class="ex-note">👉 Vì cột chung <code class="inline-code">DiaDiem</code> <strong>không phải khóa</strong> của R1 lẫn R2 nên nối lại bị nhân chéo thành 4 dòng — chứng tỏ phần giao bắt buộc phải là khóa của ít nhất một bảng!</p>
+        </div>
+
+        <div class="step-box">
+          <strong>🔎 Đối chiếu: Tách ĐÚNG nối không mất thông tin (Lossless Join — 0 bộ giả!) vs BCNF mất bảo toàn PTH:</strong>
+          <div class="ex-grid-2" style="margin-top:0.45rem;">
+            <div class="ex-card ex-ok">
+              <div class="ex-card-title">✓ Tách ĐÚNG: <code class="inline-code">NV(<u>MaNV</u>, Ten, MaDV) * DV(<u>MaDV</u>, TenDV)</code></div>
+              <div class="table-wrap">
+                <table class="ex-tbl">
+                  <thead><tr><th>MaNV</th><th>Ten</th><th>MaDV</th><th>TenDV</th></tr></thead>
+                  <tbody>
+                    <tr class="row-ok"><td>NV1</td><td>An</td><td class="cell-hi">D1</td><td>CNTT</td></tr>
+                    <tr class="row-ok"><td>NV2</td><td>Bình</td><td class="cell-hi">D1</td><td>CNTT</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ex-note">Phần giao <code class="inline-code">MaDV</code> LÀ khóa của <code class="inline-code">DV</code> (<code class="inline-code">MaDV → TenDV</code>) ⇒ nối tự nhiên <code class="inline-code">NV * DV</code> thu lại <strong>đúng 2 dòng gốc</strong>, giữ nguyên cả 2 PTH!</p>
+            </div>
+            <div class="ex-card ex-warn">
+              <div class="ex-card-title">⚠️ BCNF mất bảo toàn PTH: <code class="inline-code">R(A,B,C), F={AB→C, C→B}</code></div>
+              <div class="table-wrap">
+                <table class="ex-tbl">
+                  <thead><tr><th>Bảng con BCNF</th><th>PTH kiểm tra được</th><th>Cột còn lại</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline-code">R1(<u>C</u>, B)</code></td><td class="row-ok">C → B ✓</td><td>Thiếu A</td></tr>
+                    <tr><td><code class="inline-code">R2(<u>A, C</u>)</code></td><td>(chỉ tầm thường)</td><td>Thiếu B</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="ex-note">Nối không mất thông tin vì <code class="inline-code">R1 ∩ R2 = C → R1</code>, nhưng <code class="inline-code">AB → C</code> bị xé đôi sang 2 bảng ⇒ <strong>mất bảo toàn PTH!</strong></p>
+            </div>
+          </div>
         </div>
         <div class="callout callout-trap">
           <div class="callout-title">⚠️ Sự thật hay hỏi Đúng/Sai giữa 3NF, BCNF &amp; Phi chuẩn hóa</div>
