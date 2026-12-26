@@ -2,9 +2,10 @@
    xstk.js — Điều khiển Học phần Xác Suất Thống Kê UET (MAT1052)
    - Tab 1: 14 Bài giảng dễ hiểu (mỗi đơn vị lý thuyết 1 ví dụ) + 56 mini-checks
    - Tab 2: 150 Câu Trắc nghiệm (94 câu Đề cương ý d/e + 56 câu Bài giảng)
-   - Tab 3: 15 Đề mẫu tiêu biểu Không Máy Tính (Tuần 1 -> Tuần 15)
-   - Tab 4: 4 Công cụ mô phỏng trực quan (Outlier, Bayes 10.000 người, Phân phối + SciPy, Logistic Threshold)
-   - Tab 5: Sổ tay Công thức, Từ điển Python & 15 Bẫy diễn giải
+   - Tab 3: Phòng Thi Thử 90 Phút (6 đề cố định + trộn 7.776 tổ hợp + Bảng tra Φ/t)
+   - Tab 4: 15 Đề mẫu tiêu biểu Không Máy Tính (Tuần 1 -> Tuần 15)
+   - Tab 5: 4 Công cụ mô phỏng trực quan (Outlier, Bayes 10.000 người, Phân phối + SciPy, Logistic Threshold)
+   - Tab 6: Sổ tay Công thức, Từ điển Python & 15 Bẫy diễn giải
    ============================================================================ */
 
 (function () {
@@ -21,6 +22,9 @@
         p.completedLessons = p.completedLessons || [];
         p.quizStats = p.quizStats || {}; // id -> { right: bool, attempts: n }
         p.quizStreak = p.quizStreak || 0;
+        p.examBestScores = p.examBestScores || {};
+        p.examRandomHistory = p.examRandomHistory || [];
+        if (typeof p.birthD !== "number" || p.birthD < 0 || p.birthD > 9) p.birthD = 5;
         return p;
       }
     } catch (_) {}
@@ -28,7 +32,10 @@
       completedLessons: [],
       lastLessonId: (window.XSTK_LECTURES && window.XSTK_LECTURES[0] && window.XSTK_LECTURES[0].id) || "x-w1",
       quizStats: {},
-      quizStreak: 0
+      quizStreak: 0,
+      examBestScores: {},
+      examRandomHistory: [],
+      birthD: 5
     };
   }
 
@@ -207,7 +214,7 @@
         ${
           idx < lectures.length - 1
             ? `<button type="button" class="btn btn-primary" id="btn-xnext-lesson">Tuần tiếp theo →</button>`
-            : `<button type="button" class="btn btn-danger" id="btn-xgo-quiz">Vào Luyện Trắc Nghiệm (150 câu) →</button>`
+            : `<button type="button" class="btn btn-danger" id="btn-xgo-exam">Vào Phòng Thi Thử 90 Phút →</button>`
         }
       </div>
     `;
@@ -345,9 +352,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-    const btnGoQuiz = document.getElementById("btn-xgo-quiz");
-    if (btnGoQuiz) {
-      btnGoQuiz.addEventListener("click", () => switchXView("x-quiz"));
+    const btnGoExam = document.getElementById("btn-xgo-exam");
+    if (btnGoExam) {
+      btnGoExam.addEventListener("click", () => switchXView("x-exam"));
     }
   }
 
@@ -599,6 +606,720 @@
     updateXQuizStatsBar();
     updateXQuizPoolHint();
     startXQuizSession(null, true);
+  }
+
+  // ==================== TAB 3: 90-MIN XSTK EXAM ROOM ====================
+  const X_EXAM_DURATION = 90 * 60;
+  const X_MATH_SYMS = ["Φ(", "√(", "±", "≤", "≥", "≠", "≈", "×", "²", "⁻", "λ", "μ", "σ", "χ²", "x̄", "p̂", "C(n,k)", "e^(-)"];
+  const X_PAST_IDS = new Set(["xp-s1-3", "xp-s2-1", "xp-s2-2", "xp-s2-3", "xp-s2-6", "xp-s3-2", "xp-s3-3", "xp-s3-4", "xp-s4-1", "xp-s4-2"]);
+
+  let xExamCurrent = null;     // { id, code, title, subtitle, problems: [...], birthD, isRandom }
+  let xExamAnswers = {};       // key "pIdx-letter" -> number (mcq) | string (essay)
+  let xExamFlags = {};         // key -> boolean
+  let xExamRubricChecks = {};  // key "pIdx-letter-rIdx" -> boolean
+  let xExamGraded = false;
+  let xExamSeconds = X_EXAM_DURATION;
+  let xExamPaused = false;
+  let xExamTimerId = null;
+
+  function getXProblemById(id) {
+    return (window.XSTK_PROBLEM_BANK || []).find((p) => p.id === id) || null;
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function normalizeXText(str) {
+    return foldVi(str || "")
+      .replace(/[−–—]/g, "-")
+      .replace(/,/g, ".")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function checkRubricMatch(studentText, matchAny) {
+    const norm = normalizeXText(studentText);
+    if (!norm || !Array.isArray(matchAny) || !matchAny.length) return false;
+    const compact = norm.replace(/\s+/g, "");
+    return matchAny.some((tok) => {
+      const nt = normalizeXText(tok);
+      if (!nt) return false;
+      return norm.includes(nt) || compact.includes(nt.replace(/\s+/g, ""));
+    });
+  }
+
+  function getDHelperInfo(probId, d) {
+    if (probId === "xp-s2-4") {
+      const aCnt = d + 1;
+      const cCnt = 10 - d;
+      const numPF = d + 24;
+      const numA = 2 * (d + 1);
+      return {
+        liveHint: `🎂 Tham số ngày sinh đang chọn: <strong>d = ${d}</strong> ⇒ Số phiếu: Nguồn A = <strong>${aCnt}</strong>, Nguồn B = <strong>9</strong>, Nguồn C = <strong>${cCnt}</strong> (tổng 20 phiếu). <em>(Khi đi thi nhớ viết công thức theo d trước rồi mới thay d = ${d}!)</em>`,
+        checkNote: `📌 Kiểm tra riêng cho ngày sinh d = ${d}: P(F) = ${numPF}/80 (${(numPF / 80).toFixed(4)}) · P(A | F) = ${numA}/${numPF} (${(numA / numPF).toFixed(4)}) · So sánh A vs C: ${d >= 3 ? "P(A|F) > P(C|F) ✓" : "P(A|F) < P(C|F)"}.`
+      };
+    }
+    if (probId === "xp-s3-6") {
+      const v1 = d + 1;
+      const v2 = d + 3;
+      const ex = d + 2;
+      const zVal = (d - 4) / 2;
+      return {
+        liveHint: `🎂 Tham số ngày sinh đang chọn: <strong>d = ${d}</strong> ⇒ Thời gian X nhận hai giá trị <strong>{${v1} ms, ${v2} ms}</strong> với xác suất 1/2 mỗi giá trị.`,
+        checkNote: `📌 Kiểm tra riêng cho ngày sinh d = ${d}: E(X) = E(Mₙ) = ${ex} ms · Var(X) = 1 · Ở ý c: z = (${d} − 4)/2 = ${zVal >= 0 ? "+" : ""}${zVal} ⇒ Φ(${zVal}) ${zVal > 0 ? "> 1/2" : zVal < 0 ? "< 1/2" : "= 1/2"}.`
+      };
+    }
+    return null;
+  }
+
+  function stopXExamTimer() {
+    if (xExamTimerId) {
+      clearInterval(xExamTimerId);
+      xExamTimerId = null;
+    }
+  }
+
+  function updateXTimerUI() {
+    const el = document.getElementById("xexam-timer");
+    if (!el) return;
+    el.textContent = formatMMSS(xExamSeconds);
+    el.classList.toggle("warn", xExamSeconds <= 600 && !xExamGraded);
+  }
+
+  function startXExamTimer() {
+    stopXExamTimer();
+    updateXTimerUI();
+    xExamTimerId = setInterval(() => {
+      if (xExamPaused || xExamGraded) return;
+      xExamSeconds--;
+      updateXTimerUI();
+      if (xExamSeconds <= 0) {
+        stopXExamTimer();
+        gradeXExam(true);
+      }
+    }, 1000);
+  }
+
+  function renderXExamLobby() {
+    const cards = document.getElementById("xexam-cards");
+    const exams = window.XSTK_EXAMS || [];
+    const bank = window.XSTK_PROBLEM_BANK || [];
+    const elCount = document.getElementById("xstat-exam-count");
+    const elProb = document.getElementById("xstat-prob-count");
+    if (elCount) elCount.textContent = `${exams.length} đề chuẩn 90 phút`;
+    if (elProb) elProb.textContent = `${bank.length} bài lớn`;
+
+    const selD = document.getElementById("xrand-d");
+    if (selD) selD.value = String(xState.birthD);
+
+    const histWrap = document.getElementById("xrand-history-wrap");
+    if (histWrap) {
+      const hist = xState.examRandomHistory || [];
+      histWrap.innerHTML = hist.length
+        ? `<span style="font-size:0.82rem;color:var(--text-secondary);">Đề trộn gần đây:</span>` +
+          hist
+            .slice(0, 4)
+            .map((h) => `<span class="pill pill-navy">${escapeHtml(h.code)} (d=${h.d}): ${h.score.toFixed(2)}/10</span>`)
+            .join("")
+        : `<span style="font-size:0.82rem;color:var(--text-muted);">Chưa làm đề trộn nào — bấm nút đỏ để tạo ngay!</span>`;
+    }
+
+    if (!cards) return;
+    cards.innerHTML = exams
+      .map((ex) => {
+        const best = xState.examBestScores[ex.id];
+        const bestBadge =
+          typeof best === "number"
+            ? `<span class="pill ${best >= 8 ? "pill-ok" : best >= 5 ? "pill-warn" : "pill-red"}">Điểm cao nhất: ${best.toFixed(2)} / 10</span>`
+            : `<span class="pill pill-navy">Chưa làm</span>`;
+        const probs = ex.problemIds.map(getXProblemById).filter(Boolean);
+        const topics = probs.map((p, i) => `<li><strong>Bài ${i + 1}:</strong> ${escapeHtml(p.title)}</li>`).join("");
+        return `
+          <div class="exam-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
+              <span class="pill pill-red">${escapeHtml(ex.badge)}</span>
+              ${bestBadge}
+            </div>
+            <h4 style="margin:0.15rem 0 0.25rem;color:var(--uet-navy);font-size:1.05rem;">${escapeHtml(ex.title)}</h4>
+            <div style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:0.5rem;">${escapeHtml(ex.subtitle)}</div>
+            <p style="margin:0 0 0.55rem;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(ex.description)}</p>
+            <ul style="margin:0 0 0.85rem;padding-left:1.1rem;font-size:0.82rem;color:var(--text-secondary);line-height:1.45;">
+              ${topics}
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm btn-start-xexam" data-xexam-id="${escapeHtml(ex.id)}" style="width:100%;">
+              Bắt đầu làm ${escapeHtml(ex.code)} (90 phút · Không máy tính)
+            </button>
+          </div>
+        `;
+      })
+      .join("");
+
+    cards.querySelectorAll(".btn-start-xexam").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ex = exams.find((e) => e.id === btn.dataset.xexamId);
+        if (!ex) return;
+        const dVal = Number(document.getElementById("xrand-d").value) || 0;
+        xState.birthD = dVal;
+        saveXState();
+        startXExam({
+          id: ex.id,
+          code: ex.code,
+          title: ex.title,
+          subtitle: ex.subtitle,
+          problems: ex.problemIds.map(getXProblemById).filter(Boolean),
+          birthD: dVal,
+          isRandom: false
+        });
+      });
+    });
+  }
+
+  function buildRandomXExam() {
+    const dVal = Number(document.getElementById("xrand-d").value) || 0;
+    const mode = document.getElementById("xrand-mode").value;
+    xState.birthD = dVal;
+    saveXState();
+
+    const bank = window.XSTK_PROBLEM_BANK || [];
+    const chosen = [];
+    for (let slot = 1; slot <= 5; slot++) {
+      let cands = bank.filter((p) => p.slot === slot);
+      if (mode === "past") {
+        const pastCands = cands.filter((p) => X_PAST_IDS.has(p.id));
+        if (pastCands.length) cands = pastCands;
+      } else if (mode === "withd" && (slot === 2 || slot === 3)) {
+        const dCands = cands.filter((p) => p.usesD);
+        if (dCands.length) cands = dCands;
+      }
+      const pick = cands[Math.floor(Math.random() * cands.length)];
+      if (pick) chosen.push(pick);
+    }
+
+    const code = "Đề trộn #" + String(Math.floor(100 + Math.random() * 900));
+    const modeLbl = mode === "past" ? "Ưu tiên đề thi thật UET" : mode === "withd" ? `Có tham số ngày sinh d = ${dVal}` : "Ngẫu nhiên cân bằng 5 mảng";
+    startXExam({
+      id: "xrand-" + Date.now(),
+      code,
+      title: `${code} — Đề Thi Thử XSTK 90 Phút (${modeLbl})`,
+      subtitle: `90 phút · Không máy tính · 5 bài (25 ý a–e) · 10.0 điểm · d = ${dVal}`,
+      problems: chosen,
+      birthD: dVal,
+      isRandom: true
+    });
+  }
+
+  function isPartAnswered(key, kind) {
+    const val = xExamAnswers[key];
+    if (kind === "mcq") return typeof val === "number";
+    return typeof val === "string" && val.trim().length > 0;
+  }
+
+  function updateXExamPalette() {
+    if (!xExamCurrent) return;
+    const grid = document.getElementById("xexam-palette-grid");
+    const stats = document.getElementById("xexam-palette-stats");
+    if (!grid) return;
+
+    let totalParts = 0, answeredParts = 0, flaggedParts = 0;
+    const btnsHtml = [];
+
+    xExamCurrent.problems.forEach((prob, pIdx) => {
+      prob.parts.forEach((pt) => {
+        totalParts++;
+        const key = `${pIdx}-${pt.letter}`;
+        const ans = isPartAnswered(key, pt.kind);
+        const flg = !!xExamFlags[key];
+        if (ans) answeredParts++;
+        if (flg) flaggedParts++;
+
+        let cls = "pal-btn";
+        if (xExamGraded) {
+          if (pt.kind === "mcq") {
+            cls += xExamAnswers[key] === pt.answer ? " graded-ok" : " graded-err";
+          } else {
+            const earned = getEssayPartEarned(pIdx, pt);
+            cls += earned >= pt.pts - 0.001 ? " graded-ok" : earned > 0 ? " answered" : " graded-err";
+          }
+        } else {
+          if (flg) cls += " flagged";
+          else if (ans) cls += " answered";
+        }
+        btnsHtml.push(`<button type="button" class="${cls}" data-jump="xep-${key}">${pIdx + 1}${pt.letter}</button>`);
+      });
+    });
+
+    grid.innerHTML = btnsHtml.join("");
+    grid.querySelectorAll(".pal-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const target = document.getElementById(b.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const pal = document.getElementById("xexam-palette");
+        const tog = document.getElementById("btn-toggle-xexam-palette");
+        if (pal && pal.classList.contains("mobile-open")) {
+          pal.classList.remove("mobile-open");
+          if (tog) tog.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    if (stats) {
+      stats.innerHTML = `Đã trả lời: <strong>${answeredParts} / ${totalParts} ý</strong><br/>Đánh dấu xem lại: <strong>${flaggedParts} ý</strong>`;
+    }
+  }
+
+  function getEssayPartEarned(pIdx, pt) {
+    let sum = 0;
+    (pt.rubric || []).forEach((r, rIdx) => {
+      if (xExamRubricChecks[`${pIdx}-${pt.letter}-${rIdx}`]) sum += r.pts;
+    });
+    return Math.round(sum * 100) / 100;
+  }
+
+  function insertSymbolAtCursor(textarea, sym) {
+    const start = textarea.selectionStart || 0;
+    const end = textarea.selectionEnd || 0;
+    const val = textarea.value;
+    textarea.value = val.slice(0, start) + sym + val.slice(end);
+    const pos = start + sym.length;
+    textarea.focus();
+    textarea.setSelectionRange(pos, pos);
+    textarea.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function renderXExamQuestions() {
+    const wrap = document.getElementById("xexam-questions-container");
+    if (!wrap || !xExamCurrent) return;
+    const letters = ["A", "B", "C", "D"];
+
+    wrap.innerHTML = xExamCurrent.problems
+      .map((prob, pIdx) => {
+        const dInfo = prob.usesD ? getDHelperInfo(prob.id, xExamCurrent.birthD) : null;
+        const dBannerHtml = dInfo ? `<div class="xexam-d-banner">${dInfo.liveHint}</div>` : "";
+
+        const partsHtml = prob.parts
+          .map((pt) => {
+            const key = `${pIdx}-${pt.letter}`;
+            const kindBadge =
+              pt.kind === "essay"
+                ? `<span class="pill pill-navy">Tính tay / Lập luận</span>`
+                : pt.letter === "e"
+                  ? `<span class="pill pill-ok">🐍 Trắc nghiệm Python</span>`
+                  : `<span class="pill pill-warn">📖 Trắc nghiệm Diễn giải</span>`;
+
+            let inputHtml = "";
+            if (pt.kind === "mcq") {
+              const codeHtml = pt.code ? `<pre class="x-py-box"><span class="x-py-tag">Python</span>\n${escapeHtml(pt.code)}</pre>` : "";
+              const optsHtml = pt.options
+                .map((opt, oIdx) => {
+                  const checked = xExamAnswers[key] === oIdx ? "checked" : "";
+                  return `
+                    <label class="opt-label" data-opt-key="${key}" data-opt-idx="${oIdx}">
+                      <input type="radio" name="xmcq-${key}" value="${oIdx}" ${checked} />
+                      <span><strong>${letters[oIdx]}.</strong> ${escapeHtml(opt)}</span>
+                    </label>
+                  `;
+                })
+                .join("");
+              inputHtml = `${codeHtml}<div class="opt-list">${optsHtml}</div>`;
+            } else {
+              const symBtns = X_MATH_SYMS.map((s) => `<button type="button" class="sym-btn" data-sym="${escapeHtml(s)}" data-target="xta-${key}">${escapeHtml(s)}</button>`).join("");
+              const curVal = escapeHtml(xExamAnswers[key] || "");
+              inputHtml = `
+                <div class="symbol-bar" role="toolbar" aria-label="Chèn ký hiệu xác suất thống kê">${symBtns}</div>
+                <textarea id="xta-${key}" class="essay-area xexam-essay-area" data-essay-key="${key}" placeholder="Trình bày lời giải bằng tay (có thể giữ phân số, tổ hợp C(n,k), √, Φ(z), exp, ln)...">${curVal}</textarea>
+              `;
+            }
+
+            return `
+              <div class="xexam-part" id="xep-${key}">
+                <div class="xexam-part-head">
+                  <div class="xexam-part-badge">
+                    <span class="q-num">Ý ${pt.letter})</span>
+                    ${kindBadge}
+                    <span class="pill pill-red">${pt.pts.toFixed(1)} điểm</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm xexam-flag-btn" data-flag-key="${key}">
+                    ${xExamFlags[key] ? "🚩 Đã đánh dấu" : "🏳️ Đánh dấu"}
+                  </button>
+                </div>
+                <p class="q-prompt">${escapeHtml(pt.prompt)}</p>
+                ${inputHtml}
+                <div id="xgrade-${key}"></div>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="xexam-problem-card">
+            <div class="xexam-prob-head">
+              <span class="pill pill-navy">Bài ${pIdx + 1} / ${xExamCurrent.problems.length} · 2.0 điểm</span>
+              <span class="mc-unit-tag">${escapeHtml(prob.weekTag)}</span>
+            </div>
+            <h3 class="xexam-prob-title">${escapeHtml(prob.title)}</h3>
+            <div class="xexam-stem">
+              ${prob.stemHtml}
+              ${dBannerHtml}
+            </div>
+            ${partsHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    // Wire inputs
+    wrap.querySelectorAll('input[type="radio"]').forEach((inp) => {
+      inp.addEventListener("change", () => {
+        if (xExamGraded) return;
+        const key = inp.name.replace(/^xmcq-/, "");
+        xExamAnswers[key] = Number(inp.value);
+        updateXExamPalette();
+      });
+    });
+
+    wrap.querySelectorAll("textarea[data-essay-key]").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        if (xExamGraded) return;
+        xExamAnswers[ta.dataset.essayKey] = ta.value;
+        updateXExamPalette();
+      });
+    });
+
+    wrap.querySelectorAll(".sym-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (xExamGraded) return;
+        const ta = document.getElementById(btn.dataset.target);
+        if (ta) insertSymbolAtCursor(ta, btn.dataset.sym);
+      });
+    });
+
+    wrap.querySelectorAll(".xexam-flag-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.flagKey;
+        xExamFlags[key] = !xExamFlags[key];
+        btn.textContent = xExamFlags[key] ? "🚩 Đã đánh dấu" : "🏳️ Đánh dấu";
+        updateXExamPalette();
+      });
+    });
+  }
+
+  function renderXExamScoreBanner() {
+    const banner = document.getElementById("xexam-result-banner");
+    if (!banner || !xExamCurrent) return;
+
+    let mcqEarned = 0, mcqMax = 0, mcqRight = 0, mcqTotal = 0;
+    let essayEarned = 0, essayMax = 0;
+
+    xExamCurrent.problems.forEach((prob, pIdx) => {
+      prob.parts.forEach((pt) => {
+        const key = `${pIdx}-${pt.letter}`;
+        if (pt.kind === "mcq") {
+          mcqMax += pt.pts;
+          mcqTotal++;
+          if (xExamAnswers[key] === pt.answer) {
+            mcqEarned += pt.pts;
+            mcqRight++;
+          }
+        } else {
+          essayMax += pt.pts;
+          essayEarned += getEssayPartEarned(pIdx, pt);
+        }
+      });
+    });
+
+    const totalScore = Math.round((mcqEarned + essayEarned) * 100) / 100;
+    const elapsedSec = X_EXAM_DURATION - xExamSeconds;
+    let verdict = "Cần ôn thêm các dạng còn sai và làm lại đề này nhé!";
+    if (totalScore >= 8.5) verdict = "Xuất sắc! Phong độ dư sức đạt A/A+ kỳ thi MAT1052 không máy tính!";
+    else if (totalScore >= 7.0) verdict = "Rất ổn! Chỉnh lại vài bẫy diễn giải hoặc bước tính tay là chạm 8.5+ ngay.";
+    else if (totalScore >= 5.0) verdict = "Đã qua mốc an toàn, hãy xem kỹ barem phần tự luận bị hụt để đẩy điểm lên cao hơn.";
+
+    // Save best score / history
+    if (!xExamCurrent.isRandom) {
+      const prev = xState.examBestScores[xExamCurrent.id];
+      if (typeof prev !== "number" || totalScore > prev) {
+        xState.examBestScores[xExamCurrent.id] = totalScore;
+        saveXState();
+      }
+    } else {
+      const idx = (xState.examRandomHistory || []).findIndex((h) => h.id === xExamCurrent.id);
+      const entry = { id: xExamCurrent.id, code: xExamCurrent.code, d: xExamCurrent.birthD, score: totalScore };
+      if (idx >= 0) xState.examRandomHistory[idx] = entry;
+      else xState.examRandomHistory.unshift(entry);
+      xState.examRandomHistory = xState.examRandomHistory.slice(0, 8);
+      saveXState();
+    }
+
+    banner.style.display = "block";
+    banner.innerHTML = `
+      <div class="score-summary-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <h3 style="margin:0;color:var(--uet-navy);">📊 Kết Quả Bài Thi — ${escapeHtml(xExamCurrent.code)}</h3>
+          <span class="pill ${totalScore >= 8 ? "pill-ok" : totalScore >= 5 ? "pill-warn" : "pill-red"}">${totalScore.toFixed(2)} / 10.0 điểm</span>
+        </div>
+        <p style="margin:0.4rem 0 0;color:var(--text-secondary);font-size:0.92rem;">${verdict} <em>(Tích/bỏ tích các ô barem tự luận bên dưới để cập nhật điểm chính xác theo cách giải tương đương của bạn!)</em></p>
+        <div class="score-grid">
+          <div class="score-tile">
+            <div class="score-val" style="color:${totalScore >= 8 ? "#047857" : totalScore >= 5 ? "#B45309" : "var(--uet-red)"};">${totalScore.toFixed(2)}</div>
+            <div class="score-label">Tổng điểm (trên 10.0)</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-val">${mcqEarned.toFixed(2)} / ${mcqMax.toFixed(1)}</div>
+            <div class="score-label">Trắc nghiệm ý d, e (${mcqRight}/${mcqTotal} câu đúng)</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-val">${essayEarned.toFixed(2)} / ${essayMax.toFixed(1)}</div>
+            <div class="score-label">Tự luận tính tay (ý a–c)</div>
+          </div>
+          <div class="score-tile">
+            <div class="score-val">${formatMMSS(elapsedSec)}</div>
+            <div class="score-label">Thời gian làm bài / 90:00</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-xexam-retry">↺ Làm lại đề này</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-xexam-back-lobby">← Về sảnh chọn đề khác</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-xexam-retry").addEventListener("click", () => {
+      startXExam(Object.assign({}, xExamCurrent));
+    });
+    document.getElementById("btn-xexam-back-lobby").addEventListener("click", exitXExamToLobby);
+  }
+
+  function gradeXExam(autoTimeout) {
+    if (!xExamCurrent || xExamGraded) return;
+    if (!autoTimeout) {
+      let unanswered = 0;
+      xExamCurrent.problems.forEach((prob, pIdx) => {
+        prob.parts.forEach((pt) => {
+          if (!isPartAnswered(`${pIdx}-${pt.letter}`, pt.kind)) unanswered++;
+        });
+      });
+      if (unanswered > 0 && !confirm(`Bạn còn ${unanswered} ý chưa điền. Vẫn nộp bài và chấm điểm ngay?`)) {
+        return;
+      }
+    }
+
+    xExamGraded = true;
+    stopXExamTimer();
+    const btnSub = document.getElementById("btn-xexam-submit");
+    const btnPause = document.getElementById("btn-xexam-pause");
+    if (btnSub) btnSub.disabled = true;
+    if (btnPause) btnPause.disabled = true;
+
+    const letters = ["A", "B", "C", "D"];
+    const wrap = document.getElementById("xexam-questions-container");
+    wrap.querySelectorAll('input[type="radio"], textarea').forEach((el) => { el.disabled = true; });
+
+    xExamCurrent.problems.forEach((prob, pIdx) => {
+      const dInfo = prob.usesD ? getDHelperInfo(prob.id, xExamCurrent.birthD) : null;
+      prob.parts.forEach((pt, ptIdx) => {
+        const key = `${pIdx}-${pt.letter}`;
+        const slot = document.getElementById(`xgrade-${key}`);
+        if (!slot) return;
+
+        if (pt.kind === "mcq") {
+          const chosen = xExamAnswers[key];
+          const ok = chosen === pt.answer;
+          wrap.querySelectorAll(`label[data-opt-key="${key}"]`).forEach((lbl) => {
+            const idx = Number(lbl.dataset.optIdx);
+            if (idx === pt.answer) lbl.classList.add("is-correct");
+            else if (idx === chosen && !ok) lbl.classList.add("is-wrong");
+          });
+          slot.innerHTML = `
+            <div class="explain-box" style="border-left-color:${ok ? "#059669" : "var(--uet-red)"};">
+              <strong>${ok ? `✓ Chính xác (+${pt.pts.toFixed(1)}đ)!` : `✗ Chưa đúng (0đ) — Đáp án đúng là ${letters[pt.answer]}.`}</strong>
+              <p style="margin:0.35rem 0 0;">${escapeHtml(pt.explain)}</p>
+            </div>
+          `;
+        } else {
+          const studentText = xExamAnswers[key] || "";
+          let matchedCnt = 0;
+          (pt.rubric || []).forEach((r, rIdx) => {
+            const hit = checkRubricMatch(studentText, r.matchAny);
+            xExamRubricChecks[`${key}-${rIdx}`] = hit;
+            if (hit) matchedCnt++;
+          });
+          const earned = getEssayPartEarned(pIdx, pt);
+          const rubricHtml = (pt.rubric || [])
+            .map((r, rIdx) => {
+              const rKey = `${key}-${rIdx}`;
+              const checked = xExamRubricChecks[rKey] ? "checked" : "";
+              return `
+                <label class="rubric-item">
+                  <input type="checkbox" class="xrubric-cb" data-rkey="${rKey}" data-part-key="${key}" ${checked} />
+                  <span><strong>[+${r.pts.toFixed(2)}đ]</strong> ${escapeHtml(r.text)}</span>
+                </label>
+              `;
+            })
+            .join("");
+
+          const extraDNote = dInfo && ptIdx === 0 ? `<div class="xexam-d-banner" style="margin-top:0.5rem;">${dInfo.checkNote}</div>` : "";
+          slot.innerHTML = `
+            <div class="explain-box">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;">
+                <strong>📝 Đáp án tính tay chuẩn (Không máy tính):</strong>
+                <span class="pill ${earned >= pt.pts - 0.001 ? "pill-ok" : earned > 0 ? "pill-warn" : "pill-red"}" id="xpart-score-${key}">
+                  Đạt ${earned.toFixed(2)} / ${pt.pts.toFixed(1)}đ (tự rà khớp ${matchedCnt}/${pt.rubric.length} ý)
+                </span>
+              </div>
+              <div class="xexam-model-ans">${escapeHtml(pt.modelAnswer)}</div>
+              ${extraDNote}
+              <div class="rubric-box">
+                <div style="font-size:0.84rem;font-weight:700;color:var(--uet-navy);margin-bottom:0.25rem;">
+                  ✓ Barem chấm điểm (hệ thống đã tự tick ý khớp — bạn có thể chỉnh lại nếu viết phân số/biểu thức tương đương):
+                </div>
+                ${rubricHtml}
+              </div>
+            </div>
+          `;
+        }
+      });
+    });
+
+    wrap.querySelectorAll(".xrubric-cb").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        xExamRubricChecks[cb.dataset.rkey] = cb.checked;
+        const [pIdxStr, letter] = cb.dataset.partKey.split("-");
+        const pIdx = Number(pIdxStr);
+        const pt = xExamCurrent.problems[pIdx].parts.find((x) => x.letter === letter);
+        const earned = getEssayPartEarned(pIdx, pt);
+        const pill = document.getElementById(`xpart-score-${cb.dataset.partKey}`);
+        if (pill) {
+          pill.textContent = `Đạt ${earned.toFixed(2)} / ${pt.pts.toFixed(1)}đ`;
+          pill.className = "pill " + (earned >= pt.pts - 0.001 ? "pill-ok" : earned > 0 ? "pill-warn" : "pill-red");
+        }
+        renderXExamScoreBanner();
+        updateXExamPalette();
+      });
+    });
+
+    renderXExamScoreBanner();
+    updateXExamPalette();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startXExam(examObj) {
+    xExamCurrent = examObj;
+    xExamAnswers = {};
+    xExamFlags = {};
+    xExamRubricChecks = {};
+    xExamGraded = false;
+    xExamSeconds = X_EXAM_DURATION;
+    xExamPaused = false;
+
+    document.getElementById("xexam-lobby").style.display = "none";
+    document.getElementById("xexam-active").style.display = "block";
+    document.getElementById("xexam-result-banner").style.display = "none";
+    document.getElementById("xexam-appendix-box").style.display = "none";
+    document.getElementById("btn-xexam-appendix").setAttribute("aria-expanded", "false");
+    document.getElementById("xexam-active-title").textContent = examObj.title;
+    document.getElementById("xexam-active-subtitle").textContent = examObj.subtitle;
+
+    const btnSub = document.getElementById("btn-xexam-submit");
+    const btnPause = document.getElementById("btn-xexam-pause");
+    if (btnSub) btnSub.disabled = false;
+    if (btnPause) {
+      btnPause.disabled = false;
+      btnPause.textContent = "Tạm dừng";
+    }
+
+    renderXExamQuestions();
+    updateXExamPalette();
+    startXExamTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function exitXExamToLobby() {
+    if (!xExamGraded && xExamCurrent) {
+      const anyAns = Object.keys(xExamAnswers).length > 0;
+      if (anyAns && !confirm("Bạn đang làm dở bài thi — chắc chắn quay về sảnh đề?")) return;
+    }
+    stopXExamTimer();
+    xExamCurrent = null;
+    document.getElementById("xexam-active").style.display = "none";
+    document.getElementById("xexam-lobby").style.display = "block";
+    renderXExamLobby();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initXExamRoom() {
+    const appBody = document.getElementById("xexam-appendix-body");
+    if (appBody && window.XSTK_APPENDIX_HTML) {
+      appBody.innerHTML = window.XSTK_APPENDIX_HTML;
+      appBody.querySelectorAll(".xapp-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.xapp;
+          appBody.querySelectorAll(".xapp-tab").forEach((b) => {
+            b.className = "btn btn-sm xapp-tab " + (b.dataset.xapp === target ? "btn-primary" : "btn-secondary");
+          });
+          appBody.querySelectorAll(".xapp-pane").forEach((pane) => {
+            pane.style.display = pane.dataset.xappPane === target ? "block" : "none";
+          });
+        });
+      });
+    }
+
+    const btnApp = document.getElementById("btn-xexam-appendix");
+    const boxApp = document.getElementById("xexam-appendix-box");
+    const btnAppClose = document.getElementById("btn-xexam-appendix-close");
+    if (btnApp && boxApp) {
+      btnApp.addEventListener("click", () => {
+        const show = boxApp.style.display === "none";
+        boxApp.style.display = show ? "block" : "none";
+        btnApp.setAttribute("aria-expanded", String(show));
+      });
+    }
+    if (btnAppClose && boxApp && btnApp) {
+      btnAppClose.addEventListener("click", () => {
+        boxApp.style.display = "none";
+        btnApp.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    const btnPal = document.getElementById("btn-toggle-xexam-palette");
+    const pal = document.getElementById("xexam-palette");
+    if (btnPal && pal) {
+      btnPal.addEventListener("click", () => {
+        const open = pal.classList.toggle("mobile-open");
+        btnPal.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    const btnPause = document.getElementById("btn-xexam-pause");
+    if (btnPause) {
+      btnPause.addEventListener("click", () => {
+        if (xExamGraded) return;
+        xExamPaused = !xExamPaused;
+        btnPause.textContent = xExamPaused ? "Tiếp tục" : "Tạm dừng";
+      });
+    }
+
+    const btnSub = document.getElementById("btn-xexam-submit");
+    if (btnSub) btnSub.addEventListener("click", () => gradeXExam(false));
+
+    const btnExit = document.getElementById("btn-xexam-exit");
+    if (btnExit) btnExit.addEventListener("click", exitXExamToLobby);
+
+    const selD = document.getElementById("xrand-d");
+    if (selD) {
+      selD.addEventListener("change", () => {
+        xState.birthD = Number(selD.value) || 0;
+        saveXState();
+      });
+    }
+
+    const btnRand = document.getElementById("btn-start-xrand-exam");
+    if (btnRand) btnRand.addEventListener("click", buildRandomXExam);
+
+    renderXExamLobby();
   }
 
   // ==================== TAB 3: WORKED NON-CALCULATOR SAMPLES ====================
@@ -1101,24 +1822,35 @@ norm.sf(${k}, loc=${mu}, scale=${sig})   # = ${sf.toFixed(4)}  (P(X > ${k}))</pr
 
     renderXLesson(xState.lastLessonId);
     initXQuizRoom();
+    initXExamRoom();
     initXSamples();
     initXLab();
     initXCheatsheet();
   }
 
   function resetAll() {
+    stopXExamTimer();
+    xExamCurrent = null;
     xState = {
       completedLessons: [],
       lastLessonId: (window.XSTK_LECTURES && window.XSTK_LECTURES[0] && window.XSTK_LECTURES[0].id) || "x-w1",
       quizStats: {},
-      quizStreak: 0
+      quizStreak: 0,
+      examBestScores: {},
+      examRandomHistory: [],
+      birthD: 5
     };
     saveXState();
     if (initialized) {
+      const act = document.getElementById("xexam-active");
+      const lob = document.getElementById("xexam-lobby");
+      if (act) act.style.display = "none";
+      if (lob) lob.style.display = "block";
       renderXLesson(xState.lastLessonId);
       updateXQuizStatsBar();
       updateXQuizPoolHint();
       startXQuizSession(null, true);
+      renderXExamLobby();
     }
   }
 

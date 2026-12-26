@@ -81,19 +81,22 @@
     </div>
     <div class="nav-tabs nav-tabs-hidden" id="nav-tabs-xstk" role="tablist">
       <button class="xnav-tab nav-tab" role="tab" id="xtab-lectures" aria-selected="true" aria-controls="xview-lectures" data-xview="x-lectures">
-        1. Bài Giảng Dễ Hiểu (14 Tuần)
+        1. Bài Giảng (14 Tuần)
       </button>
       <button class="xnav-tab nav-tab" role="tab" id="xtab-quiz" aria-selected="false" aria-controls="xview-quiz" data-xview="x-quiz">
-        2. Trắc Nghiệm (Diễn giải &amp; Python)
+        2. Luyện Trắc Nghiệm
+      </button>
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-exam" aria-selected="false" aria-controls="xview-exam" data-xview="x-exam">
+        3. Thi Thử 90 Phút
       </button>
       <button class="xnav-tab nav-tab" role="tab" id="xtab-samples" aria-selected="false" aria-controls="xview-samples" data-xview="x-samples">
-        3. Bộ Đề Mẫu Không Máy Tính
+        4. Đề Mẫu Không Máy Tính
       </button>
       <button class="xnav-tab nav-tab" role="tab" id="xtab-lab" aria-selected="false" aria-controls="xview-lab" data-xview="x-lab">
-        4. Máy Tính &amp; Mô Phỏng
+        5. Máy Tính &amp; Mô Phỏng
       </button>
       <button class="xnav-tab nav-tab" role="tab" id="xtab-cheatsheet" aria-selected="false" aria-controls="xview-cheatsheet" data-xview="x-cheatsheet">
-        5. Sổ Tay Công Thức &amp; Python
+        6. Sổ Tay &amp; Python
       </button>
     </div>
     <div class="mobile-nav-footer">
@@ -683,7 +686,121 @@
       <div id="xq-session-wrap"></div>
     </section>
 
-    <!-- XSTK VIEW 3: OFFICIAL NON-CALCULATOR SAMPLE PROBLEMS (47 MẪU) -->
+    <!-- XSTK VIEW 3: 90-MIN NON-CALCULATOR EXAM ROOM (2026-2027 STANDARD) -->
+    <section id="xview-exam" class="xview-panel" role="tabpanel" aria-labelledby="xtab-exam">
+      <div id="xexam-lobby">
+        <div class="teacher-banner">
+          <div class="teacher-avatar xstk-avatar" aria-hidden="true">Thi 90p</div>
+          <div>
+            <h2>Phòng Thi Thử XSTK UET — 90 Phút Không Máy Tính (Chuẩn 2026–2027)</h2>
+            <p>
+              Thiết kế chuẩn xác theo <strong>Giới hạn ôn thi cuối kỳ MAT1052 (2026–2027 · Không máy tính bỏ túi)</strong> và kế thừa bối cảnh bài toán từ các đề thi thật UET (2024–2026): mỗi đề gồm <strong>5 bài lớn × 2.0 điểm = 10.0 điểm</strong> phủ trọn 5 mảng (<em>Tuần 1–4, 5–6, 7–8, 9–11, 12–15</em>).
+            </p>
+            <p>
+              Mỗi bài giữ đúng cấu trúc <strong>5 ý (a–e)</strong>: <strong>ý a–c (1.4đ)</strong> tính tay &amp; lập luận (được giữ phân số, tổ hợp, <code class="inline-code">√, Φ, exp, ln</code>), <strong>ý d (0.3đ)</strong> trắc nghiệm Diễn giải và <strong>ý e (0.3đ)</strong> trắc nghiệm Đọc mã Python — kèm sẵn <strong>Phụ lục Bảng tra công thức, Φ(z) &amp; Student t<sub>α</sub></strong> ngay trong phòng thi!
+            </p>
+          </div>
+        </div>
+
+        <div class="bank-stats-bar" id="xexam-bank-stats">
+          <span>📚 Ngân hàng XSTK: <strong id="xstat-exam-count">6 đề chuẩn 90 phút</strong> · <strong id="xstat-prob-count">30 bài lớn</strong> · <strong>150 ý (a–e)</strong></span>
+          <span class="pill pill-ok">Chuẩn Không Máy Tính · Tự chấm TN + Barem tay</span>
+        </div>
+
+        <div class="random-exam-box" aria-label="Bộ trộn đề thi XSTK 90 phút ngẫu nhiên">
+          <div class="random-exam-head">
+            <div>
+              <span class="pill pill-red">7.776 tổ hợp đề 90 phút</span>
+              <h3 style="margin:0.45rem 0 0.25rem;color:var(--uet-navy);">🎲 Máy Trộn Đề Thi XSTK 90 Phút Ngẫu Nhiên (Chuẩn 2026–2027)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">
+                Tự động bốc ngẫu nhiên <strong>1 bài mỗi mảng (5 bài × 5 ý = 25 ý · 10.0 điểm)</strong> từ kho 30 bài lớn. Hỗ trợ chọn trước <strong>chữ số cuối ngày sinh d ∈ {0..9}</strong> cho các bài có tham số cá nhân hóa như Mẫu 5.3 &amp; 7.3!
+              </p>
+            </div>
+          </div>
+
+          <div class="random-controls-grid xrand-grid">
+            <div class="form-group">
+              <label for="xrand-d">Chữ số cuối ngày sinh d (0–9)</label>
+              <select id="xrand-d" class="select-input">
+                <option value="0">d = 0 (vd: ngày sinh 10, 20, 30)</option>
+                <option value="1">d = 1 (vd: ngày sinh 01, 11, 21, 31)</option>
+                <option value="2">d = 2 (vd: ngày sinh 02, 12, 22)</option>
+                <option value="3">d = 3 (vd: ngày sinh 03, 13, 23)</option>
+                <option value="4">d = 4 (vd: ngày sinh 04, 14, 24)</option>
+                <option value="5" selected>d = 5 (mặc định · ngày 05, 15, 25)</option>
+                <option value="6">d = 6 (vd: ngày sinh 06, 16, 26)</option>
+                <option value="7">d = 7 (vd: ngày sinh 07, 17, 27)</option>
+                <option value="8">d = 8 (vd: ngày sinh 08, 18, 28)</option>
+                <option value="9">d = 9 (vd: ngày sinh 09, 19, 29)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="xrand-mode">Chế độ bốc đề 5 bài</label>
+              <select id="xrand-mode" class="select-input">
+                <option value="balanced">Cân bằng ngẫu nhiên đủ 5 mảng (Tuần 1–15)</option>
+                <option value="past">Ưu tiên các bài kế thừa đề thi thật UET (2024–2026)</option>
+                <option value="withd">Bắt buộc có bài tham số ngày sinh d (Mẫu 5.3 / 7.3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="random-actions-row">
+            <button type="button" id="btn-start-xrand-exam" class="btn btn-danger">🎲 Tạo &amp; Bắt Đầu Đề Trộn 90 Phút</button>
+            <div id="xrand-history-wrap" class="history-chips"></div>
+          </div>
+        </div>
+
+        <h3 style="margin:1.35rem 0 0.25rem;color:var(--uet-navy);font-size:1.12rem;">📋 Bộ 6 Đề Thi Thử 90 Phút Cố Định (Luyện lần lượt từ Đề 01 đến Đề 06)</h3>
+        <div class="exam-lobby-grid" id="xexam-cards"></div>
+      </div>
+
+      <div id="xexam-active" style="display:none;">
+        <div class="exam-header-sticky">
+          <div>
+            <strong id="xexam-active-title" style="color:var(--uet-navy);font-size:1.05rem;"></strong>
+            <div style="font-size:0.84rem;color:var(--text-secondary);" id="xexam-active-subtitle"></div>
+          </div>
+          <div class="exam-sticky-actions">
+            <div class="timer-box" id="xexam-timer" aria-live="off">90:00</div>
+            <button type="button" id="btn-xexam-appendix" class="btn btn-primary btn-sm" aria-expanded="false">📋 Bảng tra Φ(z) &amp; t<sub>α</sub></button>
+            <button type="button" id="btn-toggle-xexam-palette" class="btn btn-secondary btn-sm mobile-only-btn" aria-expanded="false">🗺️ Phiếu 25 ý</button>
+            <button type="button" id="btn-xexam-pause" class="btn btn-secondary btn-sm">Tạm dừng</button>
+            <button type="button" id="btn-xexam-submit" class="btn btn-danger btn-sm">Nộp bài &amp; Chấm điểm</button>
+            <button type="button" id="btn-xexam-exit" class="btn btn-secondary btn-sm">Về sảnh đề</button>
+          </div>
+        </div>
+
+        <div id="xexam-appendix-box" class="xexam-appendix-card" style="display:none;" aria-label="Phụ lục bảng tra đề thi XSTK">
+          <div class="xapp-head">
+            <div>
+              <strong>📋 Phụ Lục Đề Thi XSTK UET (Không Máy Tính)</strong>
+              <span style="font-size:0.82rem;color:var(--text-secondary);margin-left:0.5rem;">Bảng phân phối · Bảng chuẩn tắc Φ(z) · Bảng Student t<sub>α</sub></span>
+            </div>
+            <button type="button" id="btn-xexam-appendix-close" class="btn btn-secondary btn-sm">Đóng bảng tra ✕</button>
+          </div>
+          <div id="xexam-appendix-body"></div>
+        </div>
+
+        <div id="xexam-result-banner" style="display:none;"></div>
+
+        <div class="exam-workspace">
+          <div id="xexam-questions-container"></div>
+          <aside class="exam-palette" id="xexam-palette" aria-label="Phiếu điều hướng 25 ý đề thi XSTK">
+            <h4 style="margin:0 0 0.25rem;color:var(--uet-navy);">Phiếu 25 ý (5 Bài × a–e)</h4>
+            <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">Bấm mã ý (vd: 1a, 2d, 3e) để nhảy nhanh</p>
+            <div class="palette-grid xexam-palette-grid" id="xexam-palette-grid"></div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.25rem;">
+              <span>⬜ Chưa làm &nbsp; 🟦 Đã làm</span>
+              <span>🟨 Đánh dấu xem lại</span>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:0.85rem 0;" />
+            <div style="font-size:0.84rem;color:var(--text-primary);" id="xexam-palette-stats"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- XSTK VIEW 4: OFFICIAL NON-CALCULATOR SAMPLE PROBLEMS (47 MẪU) -->
     <section id="xview-samples" class="xview-panel" role="tabpanel" aria-labelledby="xtab-samples">
       <div class="teacher-banner">
         <div class="teacher-avatar xstk-avatar" aria-hidden="true">Đề Mẫu</div>
@@ -855,6 +972,7 @@
   <script src="app.js"></script>
   <script src="data/xstk-lectures.js"></script>
   <script src="data/xstk-quiz.js"></script>
+  <script src="data/xstk-exams.js"></script>
   <script src="data/xstk-samples.js"></script>
   <script src="data/xstk-cheatsheet.js"></script>
   <script src="xstk.js"></script>
