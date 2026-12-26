@@ -339,7 +339,7 @@
       <div class="minicheck" id="lesson-minicheck">
         <div class="mc-header-bar">
           <div>
-            <h4>📝 Ôn tập theo từng đơn vị kiến thức với Cô Yến (${checks.length} câu)</h4>
+            <h4>📝 Ôn tập theo từng đơn vị kiến thức (${checks.length} câu)</h4>
             <p class="mc-sub">Bấm chọn số câu bên dưới để ôn gọn từng mục — không bị dài trang!</p>
           </div>
           <div class="mc-score-controls">
@@ -359,7 +359,7 @@
       <div class="lesson-footer">
         <button type="button" class="btn btn-secondary" id="btn-prev-lesson" ${idx <= 0 ? "disabled" : ""}>← Bài trước</button>
         <button type="button" class="btn ${isDone ? "btn-secondary" : "btn-ok"}" id="btn-toggle-done">
-          ${isDone ? "Bỏ đánh dấu đã hiểu" : "✓ Em đã hiểu bài này"}
+          ${isDone ? "Bỏ đánh dấu đã hiểu" : "✓ Đã hiểu bài này"}
         </button>
         ${
           idx < lectures.length - 1
@@ -400,17 +400,17 @@
         summaryBox.style.background = "var(--ok-bg)";
         summaryBox.style.borderColor = "var(--ok-border)";
         summaryBox.style.color = "var(--ok-text)";
-        summaryBox.innerHTML = `<strong>🌟 Tuyệt đối ${right}/${checks.length} câu!</strong> Em đã nắm trọn từng đơn vị kiến thức của bài này rồi. Bấm <em>"✓ Em đã hiểu bài này"</em> hoặc sang bài tiếp theo luôn nhé!`;
+        summaryBox.innerHTML = `<strong>🌟 Tuyệt đối ${right}/${checks.length} câu!</strong> Bạn đã nắm trọn từng đơn vị kiến thức của bài này rồi. Bấm <em>"✓ Đã hiểu bài này"</em> hoặc sang bài tiếp theo luôn nhé!`;
       } else if (ratio >= 0.75) {
         summaryBox.style.background = "var(--info-bg)";
         summaryBox.style.borderColor = "var(--info-border)";
         summaryBox.style.color = "var(--info-text)";
-        summaryBox.innerHTML = `<strong>👍 Rất tốt (${right}/${checks.length} câu đúng)!</strong> Em chỉ cần liếc lại nhanh phần: <strong>${escapeHtml(uniqueMissed.join(" · "))}</strong> là vững 100% rồi.`;
+        summaryBox.innerHTML = `<strong>👍 Rất tốt (${right}/${checks.length} câu đúng)!</strong> Chỉ cần liếc lại nhanh phần: <strong>${escapeHtml(uniqueMissed.join(" · "))}</strong> là vững 100% rồi.`;
       } else {
         summaryBox.style.background = "var(--warn-bg)";
         summaryBox.style.borderColor = "var(--warn-border)";
         summaryBox.style.color = "var(--warn-text)";
-        summaryBox.innerHTML = `<strong>💛 Không sao đâu em (${right}/${checks.length} câu đúng)!</strong> Mình học chậm để chắc gốc — em kéo lên đọc chậm lại các mục: <strong>${escapeHtml(uniqueMissed.join(" · "))}</strong>, rồi bấm nút <em>"Làm lại"</em> thử sức lần 2 nhé!`;
+        summaryBox.innerHTML = `<strong>💛 Không sao đâu (${right}/${checks.length} câu đúng)!</strong> Học chậm để chắc gốc — kéo lên đọc lại các mục: <strong>${escapeHtml(uniqueMissed.join(" · "))}</strong>, rồi bấm nút <em>"Làm lại"</em> thử sức lần 2 nhé!`;
       }
       summaryBox.classList.add("show");
     }
@@ -1135,7 +1135,7 @@
       updateTimerDisplay();
       if (examRuntime.secondsLeft <= 0) {
         stopTimer();
-        alert("Hết 60 phút rồi em! Hệ thống sẽ tự động nộp bài và mở đáp án chi tiết của Cô Yến nhé.");
+        alert("Hết 60 phút rồi! Hệ thống sẽ tự động nộp bài và mở đáp án chi tiết ngay bây giờ.");
         submitExam();
       }
     }, 1000);
@@ -1607,7 +1607,7 @@
           ${trapsHtml}
         </div>
         <div class="explain-box" style="border-left-color:#059669;">
-          <strong>Đáp án chuẩn của Cô Yến:</strong>
+          <strong>Đáp án chuẩn tham khảo:</strong>
           <pre class="code-block" style="margin:0.45rem 0;">${escapeHtml(q.modelAnswer)}</pre>
           <p style="margin:0.35rem 0 0;color:var(--warn-text);"><strong>⚠ Lưu ý chấm bài:</strong> ${escapeHtml(q.note)}</p>
         </div>
@@ -1697,10 +1697,10 @@
     }
 
     let remark = "";
-    if (total >= 8.5) remark = "Xuất sắc lắm em! Em nắm chắc cả Chương 3 lẫn Chương 4 rồi, cứ giữ bình tĩnh vào phòng thi là A/A+ trong tầm tay!";
-    else if (total >= 7.0) remark = "Rất ổn em ạ! Em chỉ cần xem kỹ lại những câu trắc nghiệm sai và mấy bẫy NULL/phép chia là vượt mốc 8.5 dễ dàng.";
-    else if (total >= 5.0) remark = "Em đã qua mức an toàn rồi, cố lên một chút nữa! Hãy xem lại phần tự luận mình bị mất điểm ở barem nào và ôn lại đúng bài giảng đó ở Tab 1 nhé.";
-    else remark = "Không sao hết em nhé! Lần đầu làm đề tổng hợp hay bị quên là chuyện rất bình thường. Em cứ tích barem xong, đọc kỹ lời giải từng câu sai rồi quay lại Tab 1 ôn chậm lại 20 phút, làm lại lần 2 chắc chắn tăng vọt!";
+    if (total >= 8.5) remark = "Xuất sắc! Bạn đã nắm chắc cả Chương 3 lẫn Chương 4 rồi, cứ giữ bình tĩnh vào phòng thi là A/A+ trong tầm tay!";
+    else if (total >= 7.0) remark = "Kết quả rất ổn! Chỉ cần xem kỹ lại những câu trắc nghiệm sai và mấy bẫy NULL/phép chia là vượt mốc 8.5 dễ dàng.";
+    else if (total >= 5.0) remark = "Đã qua mức an toàn rồi, cố thêm một chút nữa! Xem lại phần tự luận bị mất điểm ở ý nào và ôn lại đúng bài giảng đó ở Tab 1 nhé.";
+    else remark = "Không sao hết! Lần đầu làm đề tổng hợp hay bị quên là chuyện rất bình thường. Đọc kỹ lời giải từng câu sai rồi quay lại Tab 1 ôn chậm lại 20 phút, làm lại lần 2 chắc chắn tăng vọt!";
 
     const banner = document.getElementById("exam-result-banner");
     banner.style.display = "block";
@@ -1729,7 +1729,7 @@
           </div>
         </div>
         <div class="callout callout-analogy" style="margin:0.5rem 0 0;">
-          <strong>Lời nhắn của Cô Yến:</strong> ${escapeHtml(remark)}
+          <strong>Nhận xét &amp; gợi ý ôn tiếp:</strong> ${escapeHtml(remark)}
         </div>
         <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.6rem;">
           <button type="button" class="btn btn-danger btn-sm" id="btn-roll-next-random">🎲 Trộn ngay 1 đề mới khác (60 phút)</button>
@@ -1795,7 +1795,7 @@
           <h4 style="margin:0 0 0.35rem;color:var(--uet-navy);">${escapeHtml(item.title)}</h4>
           <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">${escapeHtml(item.body)}</p>
           <details>
-            <summary>Xem đáp án &amp; giải thích chi tiết của Cô Yến</summary>
+            <summary>Xem đáp án &amp; giải thích chi tiết</summary>
             <div style="margin-top:0.5rem;">${item.answer}</div>
           </details>
         `;

@@ -69,9 +69,9 @@
       GV: {
         cols: ["Magv", "Hoten"],
         rows: [
-          ["GV1001", "TS. Vương Thị Hải Yến"], // teaches L01, L02 -> ALL classes of SV001!
-          ["GV1002", "TS. Lê Đức Hòa"],        // teaches L01, L03 -> shares L01 with GV1001, NOT L02!
-          ["GV1003", "ThS. Nguyễn Nam"]        // teaches L01, L02 -> also ALL classes of SV001!
+          ["GV1001", "Nguyễn Minh Tuấn"], // teaches L01, L02 -> ALL classes of SV001!
+          ["GV1002", "Trần Thu Hà"],      // teaches L01, L03 -> shares L01 with GV1001, NOT L02!
+          ["GV1003", "Lê Quốc Bảo"]       // teaches L01, L02 -> also ALL classes of SV001!
         ]
       },
       SV_LOP: {

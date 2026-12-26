@@ -500,12 +500,12 @@
         <div id="pc-grade-output">${gradedHtml}</div>
 
         <div id="pc-hint-box" class="callout callout-tip" style="display:none;margin-top:0.85rem;">
-          <div class="callout-title">💡 Gợi ý các bước theo barem Cô Yến (đọc hướng làm trước khi xem đáp án!)</div>
+          <div class="callout-title">💡 Gợi ý các bước theo barem chấm (đọc hướng làm trước khi xem đáp án!)</div>
           <ul style="margin:0.25rem 0 0;">${hintListHtml}</ul>
         </div>
 
         <div id="pc-solution-box" class="explain-box" style="display:none;border-left-color:#059669;margin-top:0.85rem;">
-          <strong>Đáp án chuẩn của Cô Yến:</strong>
+          <strong>Đáp án chuẩn tham khảo:</strong>
           <pre class="code-block" style="margin:0.45rem 0;">${escapeHtml(q.modelAnswer)}</pre>
           <p style="margin:0.35rem 0 0;color:var(--warn-text);"><strong>⚠ Lưu ý chấm bài:</strong> ${escapeHtml(q.note)}</p>
         </div>

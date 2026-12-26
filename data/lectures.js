@@ -1,7 +1,7 @@
 /* ============================================================================
    GIÁO ÁN GIẢNG CHẬM CHƯƠNG 3 & CHƯƠNG 4 — CSDL UET (INT2211)
-   Giảng viên: TS. Vương Thị Hải Yến (Khoa CNTT, ĐH Công nghệ - ĐHQGHN)
-   Biên soạn riêng cho sinh viên cần giải thích chậm, kỹ, ví dụ đời thường.
+   Học phần: Cơ sở dữ liệu (Khoa CNTT, ĐH Công nghệ - ĐHQGHN)
+   Biên soạn dễ hiểu, giải thích từng bước kèm ví dụ trực quan cho sinh viên.
    ============================================================================ */
 
 window.LECTURES_DATA = [
@@ -17,7 +17,7 @@ window.LECTURES_DATA = [
       <div class="lesson-section">
         <h3>1. "Quan hệ" nghe ghê thế, thực ra nó là cái gì?</h3>
         <div class="callout callout-analogy">
-          <div class="callout-title">💡 Cô Yến ví dụ đời thường</div>
+          <div class="callout-title">💡 Ví dụ đời thường dễ hình dung</div>
           <p>Em quên ngay từ "quan hệ" nghe toán học đi, hãy tưởng tượng một <strong>bảng Excel</strong> danh sách lớp mình ở UET! Trong môn CSDL, người ta đặt tên sang chảnh hơn cho từng bộ phận của cái bảng Excel đó:</p>
           <ul>
             <li><strong>Cả cái bảng</strong> → gọi là <strong>Quan hệ (Relation)</strong>. Ví dụ: <code class="inline-code">SINHVIEN</code>.</li>
@@ -200,7 +200,7 @@ window.LECTURES_DATA = [
       <div class="lesson-section">
         <h3>1. Công thức "vàng" đếm số bảng (để ăn trọn câu 12 điểm của UET!)</h3>
         <div class="callout callout-analogy">
-          <div class="callout-title">💡 Cô Yến chỉ cách nhớ như công thức nấu ăn</div>
+          <div class="callout-title">💡 Cách nhớ nhanh như công thức nấu ăn</div>
           <p>Mỗi lần gặp bài chuyển từ hình vẽ ER sang danh sách các bảng (lược đồ quan hệ), em chỉ cần đi đúng <strong>5 bước tuần tự</strong>, tuyệt đối không làm tắt:</p>
         </div>
 
@@ -219,7 +219,7 @@ window.LECTURES_DATA = [
           <ul>
             <li><strong>Liên kết 1 : 1</strong> → KHÔNG tạo bảng mới. Đem khóa chính của bảng này bỏ sang bảng kia làm khóa ngoại (ưu tiên bỏ sang bên tham gia toàn bộ <code class="inline-code">(1,1)</code> để ít bị NULL!) + thuộc tính liên kết.<br/>
             <em>Ví dụ:</em> <code class="inline-code">NHANVIEN</code> làm trưởng phòng <code class="inline-code">PHONGBAN</code> (mỗi phòng <strong>bắt buộc</strong> có 1 trưởng phòng, còn không phải NV nào cũng làm trưởng phòng) → bỏ <code class="inline-code">TRPHG</code> và <code class="inline-code">NGAYNHANCHUC</code> sang <code class="inline-code">PHONGBAN(<span class="pk">MAPHG</span>, TENPHG, <span class="fk">TRPHG</span>, NGAYNHANCHUC)</code>!</li>
-            <li><strong>Liên kết 1 : N</strong> → KHÔNG tạo bảng mới. Nhớ câu thần chú của cô: <strong>"Bỏ khóa bên 1 sang bên Nhiều (N)"</strong>! <em>Ví dụ:</em> 1 Phòng ban có N Nhân viên → nhét <code class="inline-code">MAPHG</code> sang bảng <code class="inline-code">NHANVIEN(<span class="pk">MANV</span>, TENNV, <span class="fk">MAPHG</span>)</code>.</li>
+            <li><strong>Liên kết 1 : N</strong> → KHÔNG tạo bảng mới. Nhớ câu thần chú: <strong>"Bỏ khóa bên 1 sang bên Nhiều (N)"</strong>! <em>Ví dụ:</em> 1 Phòng ban có N Nhân viên → nhét <code class="inline-code">MAPHG</code> sang bảng <code class="inline-code">NHANVIEN(<span class="pk">MANV</span>, TENNV, <span class="fk">MAPHG</span>)</code>.</li>
             <li><strong>Liên kết N : M</strong> → <strong>BẮT BUỘC tạo 1 bảng mới!</strong> Khóa chính là <strong>cặp khóa chính của 2 bảng</strong> + thuộc tính riêng của liên kết. <em>Ví dụ:</em> <code class="inline-code">PHANCONG(<span class="pk">MANV, MADA</span>, THOIGIAN)</code>.</li>
           </ul>
         </div>
@@ -535,7 +535,7 @@ window.LECTURES_DATA = [
       <div class="lesson-section">
         <h3>1. Đại số quan hệ là gì?</h3>
         <div class="callout callout-analogy">
-          <div class="callout-title">💡 Cô Yến giải thích siêu dễ</div>
+          <div class="callout-title">💡 Giải thích siêu dễ hiểu</div>
           <p>Hồi cấp 1 em học số học: đầu vào là các con số, toán tử là <code class="inline-code">+ − × ÷</code>, đầu ra lại là một con số.<br/>
           Trong CSDL, <strong>Đại số quan hệ</strong> y hệt như vậy: <strong>đầu vào là các bảng (quan hệ)</strong>, toán tử là <code class="inline-code">σ, π, ∪, ∩, −, ×, ⋈, ÷</code>, và <strong>đầu ra lại là một cái bảng mới</strong>! Nhờ đầu ra là bảng nên ta lồng phép toán này vào trong phép toán kia được.</p>
         </div>
@@ -1783,7 +1783,7 @@ DELETE FROM orders WHERE orderNumber = 10100;                            -- Thi�
       </div>
 
       <div class="lesson-section">
-        <h3>2. Danh sách "7 cạm bẫy MySQL" từ Slide Thực hành 1–4 của cô</h3>
+        <h3>2. Danh sách "7 cạm bẫy MySQL" từ Slide Thực hành 1–4</h3>
         <div class="table-wrap">
           <table class="uet-table">
             <thead>
@@ -2372,7 +2372,7 @@ GROUP BY MONTH(orderDate);</pre>
 
       <div class="lesson-section">
         <h3>2. Mẹo "Chia 3 rổ" để Tìm TẤT CẢ các Khóa (Không bao giờ bỏ sót!)</h3>
-        <p>Thuật toán trong Slide 53 chỉ tìm ra <em>1 khóa</em>. Nhưng đề thi UET (như Slide 55, 71, 80) luôn hỏi: <strong>"Tìm TẤT CẢ các khóa"</strong> và <strong>"Xác định thuộc tính khóa / không khóa"</strong>! Cô chỉ em mẹo 3 bước siêu dễ nhớ:</p>
+        <p>Thuật toán trong Slide 53 chỉ tìm ra <em>1 khóa</em>. Nhưng đề thi UET (như Slide 55, 71, 80) luôn hỏi: <strong>"Tìm TẤT CẢ các khóa"</strong> và <strong>"Xác định thuộc tính khóa / không khóa"</strong>! Áp dụng mẹo 3 bước siêu dễ nhớ sau:</p>
         <div class="step-box">
           <span class="step-num">B1</span> <strong>Tìm tập NGUỒN (N):</strong> Gồm các thuộc tính <strong>KHÔNG xuất hiện ở vế phải</strong> nào cả (tức chỉ nằm ở vế trái, hoặc đứng cô đơn không xuất hiện trong F).<br/>
           👉 <em>Định lý vàng (Slide 54):</em> <strong>MỌI khóa đều BẮT BUỘC phải chứa toàn bộ tập N!</strong><br/>
@@ -2707,7 +2707,7 @@ GROUP BY MONTH(orderDate);</pre>
       <div class="lesson-section">
         <h3>2. Mẹo nhận diện cực nhanh cho người hay bị lú giữa 2NF, 3NF, BCNF</h3>
         <div class="step-box">
-          <strong>Bước kiểm tra 10 giây của Cô Yến:</strong><br/>
+          <strong>Bước kiểm tra nhanh trong 10 giây:</strong><br/>
           1. Tìm <strong>TẤT CẢ các khóa</strong> của R → biết ngay đâu là <strong>Thuộc tính khóa</strong> (Prime) và đâu là <strong>Không khóa</strong> (Non-prime).<br/>
           2. Nếu mọi khóa đều chỉ có <strong>1 thuộc tính</strong> → <strong>chắc chắn đạt 2NF!</strong> (Vì 1 cột thì làm gì có "một phần"! <em>VD: <code class="inline-code">NHANVIEN(<u>MaNV</u>, TenNV, MaPhg, TenPhg)</code> có khóa 1 cột <code class="inline-code">MaNV</code> nên chắc chắn qua 2NF, chỉ cần kiểm tra 3NF/BCNF</em>).<br/>
           3. Duyệt từng phụ thuộc hàm không tầm thường <code class="inline-code">X → A</code> (đã tách vế phải 1 chữ):<br/>
@@ -2726,9 +2726,9 @@ GROUP BY MONTH(orderDate);</pre>
                 <table class="ex-tbl">
                   <thead><tr><th><u>MaSV</u></th><th><u>MaMon</u></th><th>TenSV</th><th>TenMon</th><th>MaGV</th><th>TenGV</th><th>Diem</th></tr></thead>
                   <tbody>
-                    <tr><td>SV1</td><td>M1</td><td class="cell-dup">An</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td><td class="cell-dup">Cô Yến</td><td>9.0</td></tr>
-                    <tr><td>SV1</td><td>M2</td><td class="cell-dup">An</td><td>TRR</td><td>GV2</td><td>Thầy Hòa</td><td>8.5</td></tr>
-                    <tr><td>SV2</td><td>M1</td><td>Bình</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td><td class="cell-dup">Cô Yến</td><td>8.0</td></tr>
+                    <tr><td>SV1</td><td>M1</td><td class="cell-dup">An</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td><td class="cell-dup">Cô Lan</td><td>9.0</td></tr>
+                    <tr><td>SV1</td><td>M2</td><td class="cell-dup">An</td><td>TRR</td><td>GV2</td><td>Thầy Nam</td><td>8.5</td></tr>
+                    <tr><td>SV2</td><td>M1</td><td>Bình</td><td class="cell-dup">CSDL</td><td class="cell-dup">GV1</td><td class="cell-dup">Cô Lan</td><td>8.0</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2762,7 +2762,7 @@ GROUP BY MONTH(orderDate);</pre>
               <div class="ex-card-title">4. GIANGVIEN <span class="ex-meta">BCNF ✓</span></div>
               <table class="ex-tbl">
                 <thead><tr><th><u>MaGV</u></th><th>TenGV</th></tr></thead>
-                <tbody><tr><td>GV1</td><td>Cô Yến</td></tr><tr><td>GV2</td><td>Thầy Hòa</td></tr></tbody>
+                <tbody><tr><td>GV1</td><td>Cô Lan</td></tr><tr><td>GV2</td><td>Thầy Nam</td></tr></tbody>
               </table>
             </div>
           </div>

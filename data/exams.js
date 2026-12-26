@@ -22,7 +22,7 @@ window.EXAMS_DATA = [
     subtitle: "CSDL tự luận: CÔNG TY (slide Chương 3.2) & classicmodels (slide Thực hành 2–4)",
     durationMinutes: 60,
     description:
-      "Bám sát 100% slide của cô Yến và các câu trắc nghiệm kinh điển của UET. Phù hợp để em làm quen nhịp 60 phút và kiểm tra xem mình còn hổng khái niệm nào không.",
+      "Bám sát 100% slide môn CSDL và các câu trắc nghiệm kinh điển của UET. Phù hợp để làm quen nhịp 60 phút và kiểm tra xem còn hổng khái niệm nào không.",
     specs: [
       "Thời gian: 60 phút (có đồng hồ đếm ngược & tạm dừng)",
       "Trắc nghiệm (5.0đ): 8 câu Chọn 1 (2.0đ) · 4 câu Chọn nhiều (2.0đ) · 4 câu Đúng/Sai (1.0đ)",
@@ -434,7 +434,7 @@ window.EXAMS_DATA = [
     featured: false,
     badge: "Đề chuẩn #2 · Sát đề cuối kỳ",
     title: "Đề Thi Thử Số 02 — Bẫy Nâng Cao & Thực Chiến BIKE STORE",
-    subtitle: "CSDL tự luận: SINHVIEN – LOP (slide Chương 3.2) & BIKE STORE (đề thi cuối kỳ của em)",
+    subtitle: "CSDL tự luận: SINHVIEN – LOP (slide Chương 3.2) & BIKE STORE (đề thi cuối kỳ UET)",
     durationMinutes: 60,
     description:
       "Chứa các câu hỏi bẫy sắc sảo hơn (tương đương câu 12 điểm ER, phủ tối thiểu, tìm khóa, bẫy COUNT/DISTINCT, tính doanh thu trung bình ngày) trên chính CSDL BIKE STORE.",
@@ -454,7 +454,7 @@ window.EXAMS_DATA = [
       <p style="margin:0.3rem 0 0;font-size:0.84rem;color:var(--text-secondary);"><em>Ghi chú:</em> Một sinh viên có thể đăng ký nhiều lớp; nếu chưa thi thì <code>Diem</code> có thể <code>NULL</code>.</p>
     `,
     sqlSchemaHtml: `
-      <p style="margin:0.35rem 0;"><strong>Cho lược đồ CSDL BIKE STORE (MySQL 8 — file mô tả của em):</strong></p>
+      <p style="margin:0.35rem 0;"><strong>Cho lược đồ CSDL BIKE STORE (MySQL 8 — đề thi thực hành UET):</strong></p>
       <ul style="margin:0.25rem 0;padding-left:1.25rem;font-family:var(--font-mono);font-size:0.88rem;">
         <li>brands(<span class="pk">brand_id</span>, brand_name)</li>
         <li>categories(<span class="pk">category_id</span>, category_name)</li>
@@ -894,20 +894,20 @@ window.PAST_EXAMS_DATA = [
         body: "Lưu thông tin về Tour du lịch và Khách hàng. Một khách hàng đăng ký 1 hoặc nhiều tour, mỗi tour cần có số lượng khách tối thiểu và tối đa được đăng ký. (File PDF ghi đáp án a và c giống hệt nhau: '...thuộc tính của Khách hàng'; b và d: '...thuộc tính của liên kết').",
         answer: `
           <p><strong>Đáp án chuẩn bản chất:</strong> Hai kiểu thực thể <code>Tour</code> và <code>KhachHang</code>, quan hệ <strong>n-n</strong> giữa chúng, cùng với <strong>số lượng tối thiểu và tối đa là thuộc tính của TOUR</strong>!</p>
-          <p><em>Cô Yến cảnh báo:</em> Trong file PDF chụp lại của em, câu <strong>a</strong> và câu <strong>c</strong> bị in trùng chữ <em>"Khách hàng"</em> — đề gốc chắc chắn 1 trong 2 câu đó là <em>"...của Tour"</em>! Khi đi thi gặp câu này, em chọn đúng dòng nào ghi <strong>"quan hệ n-n ... là thuộc tính của Tour"</strong> (vì mỗi tour có quy định tối thiểu/tối đa riêng, KHÔNG thuộc Khách hàng và KHÔNG thuộc từng lượt đăng ký của liên kết!).</p>
+          <p><em>⚠️ Lưu ý lỗi in đề:</em> Trong bản đề gốc lưu hành (file PDF), câu <strong>a</strong> và câu <strong>c</strong> bị in trùng chữ <em>"Khách hàng"</em> — đề chuẩn chắc chắn 1 trong 2 câu đó là <em>"...của Tour"</em>! Khi đi thi gặp câu này, hãy chọn đúng dòng nào ghi <strong>"quan hệ n-n ... là thuộc tính của Tour"</strong> (vì mỗi tour có quy định tối thiểu/tối đa riêng, KHÔNG thuộc Khách hàng và KHÔNG thuộc từng lượt đăng ký của liên kết!).</p>
         `
       },
       {
         title: "Câu 9 (12 điểm): Công ty thực hiện các dự án lớn",
         body: "Dự án phân rã thành nhiều phần. Mỗi phần giao cho 1 chi nhánh. Nhân viên tham gia bất kỳ phần việc nào. Phần việc dùng nhiều tài nguyên/component trong kho.",
         answer: `
-          <p><strong>Đếm theo đúng công thức cô dạy:</strong></p>
+          <p><strong>Đếm theo đúng công thức chuyển đổi ER:</strong></p>
           <ul>
             <li>5 kiểu thực thể: <code>DuAn</code>, <code>PhanViec</code>, <code>ChiNhanh</code>, <code>NhanVien</code>, <code>TaiNguyen</code>.</li>
             <li>2 liên kết 1-N: <code>DuAn (1)—(N) PhanViec</code>, <code>ChiNhanh (1)—(N) PhanViec</code> → <em>không thêm bảng</em>.</li>
             <li>2 liên kết M-N: <code>NhanVien (M)—(N) PhanViec</code>, <code>TaiNguyen (M)—(N) PhanViec</code> → <em>thêm 2 bảng</em>.</li>
           </ul>
-          <p>→ Tổng = 5 + 2 = <strong>7 quan hệ</strong>! So với 6 phương án a–f trong file PDF: a sai (ghi 1 M-N), b sai (ghi 4 thực thể), c sai (ghi 4 thực thể) → <strong>Đáp án đúng duy nhất là f. Mô hình quan hệ của bài toán gồm 7 quan hệ</strong> (khớp hoàn toàn với tờ bài chữa màu xanh em gửi!).</p>
+          <p>→ Tổng = 5 + 2 = <strong>7 quan hệ</strong>! So với 6 phương án a–f trong file đề gốc: a sai (ghi 1 M-N), b sai (ghi 4 thực thể), c sai (ghi 4 thực thể) → <strong>Đáp án đúng duy nhất là f. Mô hình quan hệ của bài toán gồm 7 quan hệ</strong>.</p>
         `
       }
     ]
