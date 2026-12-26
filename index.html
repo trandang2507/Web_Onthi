@@ -12,11 +12,21 @@
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">UET</div>
         <div class="brand-text">
-          <h1 class="brand-title">Phòng Học &amp; Ôn Thi Cơ Sở Dữ Liệu (INT2211)</h1>
-          <p class="brand-sub">Học phần Cơ sở dữ liệu (INT2211) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN) · Chương 3 &amp; Chương 4</p>
+          <h1 class="brand-title" id="brand-title">Phòng Học &amp; Ôn Thi Cơ Sở Dữ Liệu (INT2211)</h1>
+          <p class="brand-sub" id="brand-sub">Học phần Cơ sở dữ liệu (INT2211) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN) · Chương 3 &amp; Chương 4</p>
           <span class="mobile-cur-view" id="mobile-cur-view" aria-live="polite">1. Bài Giảng Chậm</span>
         </div>
       </div>
+
+      <div class="subject-switcher" role="group" aria-label="Chọn môn học">
+        <button type="button" class="subj-btn active" data-subject="csdl" aria-pressed="true">
+          <span class="subj-short">CSDL</span><span class="subj-full">🗄️ CSDL (INT2211)</span>
+        </button>
+        <button type="button" class="subj-btn" data-subject="xstk" aria-pressed="false">
+          <span class="subj-short">XSTK</span><span class="subj-full">📊 XSTK (MAT1052)</span>
+        </button>
+      </div>
+
       <div class="topbar-controls">
         <button id="btn-font-toggle" class="btn-ghost-light" type="button" aria-pressed="false">
           Cỡ chữ: Vừa
@@ -42,7 +52,11 @@
       <span class="mobile-nav-title">☰ Khu vực học tập</span>
       <button id="btn-close-nav" class="mobile-nav-close" type="button" aria-label="Đóng menu">✕</button>
     </div>
-    <div class="nav-tabs" role="tablist">
+    <div class="mobile-subject-bar" role="group" aria-label="Chuyển môn học trên điện thoại">
+      <button type="button" class="subj-btn-mobile active" data-subject="csdl" aria-pressed="true">🗄️ CSDL (INT2211)</button>
+      <button type="button" class="subj-btn-mobile" data-subject="xstk" aria-pressed="false">📊 XSTK (MAT1052)</button>
+    </div>
+    <div class="nav-tabs" id="nav-tabs-csdl" role="tablist">
       <button class="nav-tab" role="tab" id="tab-lectures" aria-selected="true" aria-controls="view-lectures" data-view="lectures">
         1. Bài Giảng Chậm
       </button>
@@ -65,6 +79,23 @@
         7. Lý Thuyết &amp; Mẹo
       </button>
     </div>
+    <div class="nav-tabs nav-tabs-hidden" id="nav-tabs-xstk" role="tablist">
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-lectures" aria-selected="true" aria-controls="xview-lectures" data-xview="x-lectures">
+        1. Bài Giảng Dễ Hiểu (14 Tuần)
+      </button>
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-quiz" aria-selected="false" aria-controls="xview-quiz" data-xview="x-quiz">
+        2. Trắc Nghiệm (Diễn giải &amp; Python)
+      </button>
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-samples" aria-selected="false" aria-controls="xview-samples" data-xview="x-samples">
+        3. Bộ Đề Mẫu Không Máy Tính
+      </button>
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-lab" aria-selected="false" aria-controls="xview-lab" data-xview="x-lab">
+        4. Máy Tính &amp; Mô Phỏng
+      </button>
+      <button class="xnav-tab nav-tab" role="tab" id="xtab-cheatsheet" aria-selected="false" aria-controls="xview-cheatsheet" data-xview="x-cheatsheet">
+        5. Sổ Tay Công Thức &amp; Python
+      </button>
+    </div>
     <div class="mobile-nav-footer">
       <button id="btn-font-toggle-mobile" class="mobile-util-btn" type="button" aria-pressed="false">
         Cỡ chữ: Vừa
@@ -75,7 +106,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container" id="subject-csdl">
     <!-- ==================== VIEW 1: LECTURES ==================== -->
     <section id="view-lectures" class="view-panel active" role="tabpanel" aria-labelledby="tab-lectures">
       <div class="teacher-banner">
@@ -539,6 +570,277 @@
     </section>
   </main>
 
+  <!-- ==================== SUBJECT 2: XSTK (MAT1052) ==================== -->
+  <main class="container" id="subject-xstk" style="display:none;">
+    <!-- XSTK VIEW 1: 14 EASY LESSONS (EVERY CONCEPT WITH AN EXAMPLE) -->
+    <section id="xview-lectures" class="xview-panel active" role="tabpanel" aria-labelledby="xtab-lectures">
+      <div class="teacher-banner">
+        <div class="teacher-avatar xstk-avatar" aria-hidden="true">XSTK</div>
+        <div>
+          <h2>Phòng Tự Học Xác Suất Thống Kê UET (MAT1052 — Không Máy Tính)</h2>
+          <p>
+            Trọn bộ <strong>14 tuần lý thuyết</strong> (Tuần 1–7 &amp; Tuần 9–15) được viết lại thật dễ hiểu:
+            <strong>MỖI đơn vị lý thuyết đều đi kèm ít nhất 1 ví dụ cụ thể</strong> có bảng số liệu nhỏ, cách tính tay từng bước (giữ phân số / tổ hợp / <code class="inline-code">Φ</code> đúng chuẩn thi cuối kỳ <em>không dùng máy tính bỏ túi</em>) và đoạn mã Python (<code class="inline-code">np, pd, scipy.stats</code>) tương ứng!
+          </p>
+        </div>
+      </div>
+
+      <div class="lecture-layout">
+        <aside class="sidebar-card" id="x-lecture-sidebar" aria-label="Danh mục 14 bài giảng XSTK">
+          <button type="button" class="mobile-drawer-toggle" id="btn-toggle-xlesson-nav" aria-expanded="false" aria-controls="xlesson-nav-body">
+            <span>📚 Danh mục 14 tuần XSTK (<span id="mobile-cur-xlesson">Tuần 1</span>)</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="sidebar-body" id="xlesson-nav-body">
+            <div class="progress-box">
+              <div class="progress-head">
+                <span>Tiến độ XSTK</span>
+                <span id="x-progress-text">0 / 14 tuần</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="x-progress-bar">
+                <div class="progress-fill" id="x-progress-fill"></div>
+              </div>
+            </div>
+            <div id="x-lesson-nav"></div>
+          </div>
+        </aside>
+
+        <article class="lesson-article" id="x-lesson-content" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- XSTK VIEW 2: PRACTICE QUIZ (INTERPRETATION ý d + PYTHON ý e + LECTURE CHECKS) -->
+    <section id="xview-quiz" class="xview-panel" role="tabpanel" aria-labelledby="xtab-quiz">
+      <div class="teacher-banner">
+        <div class="teacher-avatar xstk-avatar" aria-hidden="true">Luyện TN</div>
+        <div>
+          <h2>Phòng Luyện Trắc Nghiệm MAT1052 — Diễn Giải (ý d) &amp; Đọc Mã Python (ý e)</h2>
+          <p>
+            Tổng hợp đầy đủ <strong>trọn bộ 94 câu Trắc nghiệm từ 47 Mẫu đề cương chính thức</strong> (gồm 47 câu <em>Diễn giải khái niệm — ý d</em> + 47 câu <em>Đọc mã Python NumPy/Pandas/SciPy — ý e</em>) cùng bộ câu hỏi ôn tập 14 bài giảng! Chấm tức thì, giải thích từng dòng và tự gom câu làm sai để ôn lại.
+          </p>
+        </div>
+      </div>
+
+      <div class="practice-stats-bar" id="xq-stats-bar">
+        <div class="pstat-main">
+          <span>📊 Tiến độ XSTK: <strong id="xq-stat-total">0 / 0 câu đã làm</strong></span>
+          <span class="pill pill-navy" id="xq-stat-python">🐍 Python (ý e): 0 / 47</span>
+          <span class="pill pill-ok" id="xq-stat-right">Đúng: 0</span>
+          <span class="pill pill-red" id="xq-stat-wrong">Đang sai: 0</span>
+          <span class="pill pill-warn" id="xq-stat-streak">🔥 Chuỗi đúng: 0</span>
+        </div>
+        <div class="pstat-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="xq-btn-python-only">🐍 Chuyên đề Đọc mã Python (47)</button>
+          <button type="button" class="btn btn-danger btn-sm" id="xq-btn-wrong-only">🎯 Ôn câu làm sai (0)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="xq-btn-reset">↺ Xóa thống kê</button>
+        </div>
+      </div>
+
+      <div class="card pm-config-card">
+        <div class="practice-filter-bar pm-filters">
+          <div class="form-group">
+            <label for="xq-filter-mode">Chế độ luyện tập</label>
+            <select id="xq-filter-mode" class="select-input">
+              <option value="all">Luyện toàn bộ theo thứ tự tuần</option>
+              <option value="sprint10">Đề luyện nhanh 10 câu (ngẫu nhiên)</option>
+              <option value="sprint20">Đề luyện nhanh 20 câu (ngẫu nhiên)</option>
+              <option value="sprint30">Đề luyện nhanh 30 câu (ngẫu nhiên)</option>
+              <option value="wrong">🎯 Chỉ ôn các câu đang làm sai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xq-filter-part">Phạm vi kiến thức</label>
+            <select id="xq-filter-part" class="select-input">
+              <option value="all">Tất cả 15 tuần MAT1052</option>
+              <option value="p1">Phần 1: Dữ liệu, Biểu đồ &amp; Hồi quy (Tuần 1–4)</option>
+              <option value="p2">Phần 2: Xác suất, Biến ngẫu nhiên &amp; CLT (Tuần 5–8)</option>
+              <option value="p3">Phần 3: Khoảng tin cậy, Bootstrap &amp; Kiểm định (Tuần 9–11)</option>
+              <option value="p4">Phần 4: Nhân quả, Thí nghiệm &amp; Dự đoán (Tuần 12–15)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xq-filter-cat">Loại câu hỏi</label>
+            <select id="xq-filter-cat" class="select-input">
+              <option value="all">Tất cả (Diễn giải + Python + Bài giảng)</option>
+              <option value="interp">📖 Chỉ Trắc nghiệm Diễn giải (ý d · 47 câu)</option>
+              <option value="python">🐍 Chỉ Trắc nghiệm Đọc mã Python (ý e · 47 câu)</option>
+              <option value="lecture">📝 Chỉ câu ôn cuối 14 Bài giảng</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xq-filter-week">Lọc đúng từng Tuần</label>
+            <select id="xq-filter-week" class="select-input">
+              <option value="all">Mọi tuần</option>
+            </select>
+          </div>
+        </div>
+        <div class="pm-config-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="xq-btn-start">🎲 Bắt đầu / Trộn bộ câu hỏi</button>
+          <span class="pm-pool-hint" id="xq-pool-hint">Khớp 0 câu hỏi</span>
+        </div>
+      </div>
+
+      <div id="xq-session-wrap"></div>
+    </section>
+
+    <!-- XSTK VIEW 3: OFFICIAL NON-CALCULATOR SAMPLE PROBLEMS (47 MẪU) -->
+    <section id="xview-samples" class="xview-panel" role="tabpanel" aria-labelledby="xtab-samples">
+      <div class="teacher-banner">
+        <div class="teacher-avatar xstk-avatar" aria-hidden="true">Đề Mẫu</div>
+        <div>
+          <h2>Giải Chi Tiết Bộ Đề Mẫu Ôn Thi Cuối Kỳ MAT1052 (Không Máy Tính)</h2>
+          <p>
+            Gom toàn bộ các <strong>dạng bài mẫu chuẩn 5 ý (a–e)</strong> phủ đủ <strong>Tuần 1 → Tuần 15</strong> theo đúng giới hạn thi cuối kỳ không máy tính: hướng dẫn lập biểu thức bằng tay (giữ phân số, tổ hợp, <code class="inline-code">Φ</code>, <code class="inline-code">exp/ln</code>), giải thích bẫy diễn giải và đọc code Python.
+          </p>
+        </div>
+      </div>
+
+      <div class="handbook-toolbar">
+        <div class="subtab-group" id="xs-week-pills" role="tablist" aria-label="Lọc đề mẫu theo nhóm tuần">
+          <button type="button" class="btn btn-primary btn-sm xs-part-btn" data-xspart="all">Tất cả (15 Tuần)</button>
+          <button type="button" class="btn btn-secondary btn-sm xs-part-btn" data-xspart="p1">Tuần 1–4 (Mô tả &amp; HQ)</button>
+          <button type="button" class="btn btn-secondary btn-sm xs-part-btn" data-xspart="p2">Tuần 5–8 (Xác suất &amp; BNN)</button>
+          <button type="button" class="btn btn-secondary btn-sm xs-part-btn" data-xspart="p3">Tuần 9–11 (KTC &amp; Kiểm định)</button>
+          <button type="button" class="btn btn-secondary btn-sm xs-part-btn" data-xspart="p4">Tuần 12–15 (Nhân quả &amp; Dự đoán)</button>
+        </div>
+        <input id="xs-search" class="text-input hb-search" type="search" placeholder="Tìm nhanh dạng bài (vd: Bayes, Poisson, CLT, Bootstrap, ATE, logistic...)" aria-label="Tìm trong bộ đề mẫu" />
+      </div>
+
+      <div id="xs-samples-container"></div>
+    </section>
+
+    <!-- XSTK VIEW 4: INTERACTIVE CALCULATORS & VISUAL SIMULATORS -->
+    <section id="xview-lab" class="xview-panel" role="tabpanel" aria-labelledby="xtab-lab">
+      <div class="teacher-banner">
+        <div class="teacher-avatar xstk-avatar" aria-hidden="true">Mô Phỏng</div>
+        <div>
+          <h2>4 Công Cụ Mô Phỏng Trực Quan — Nhìn Tận Mắt Công Thức XSTK Chạy</h2>
+          <p>
+            Thử đổi số liệu, thêm giá trị ngoại lai, kéo ngưỡng phân loại logistic hay đổi tham số phân phối để thấy ngay <strong>Mean/Median, Bayes, PMF/CDF/SF (Python SciPy) và Ma trận nhầm lẫn</strong> thay đổi thế nào!
+          </p>
+        </div>
+      </div>
+
+      <!-- XSTK Tool 1: Descriptive Stats & Outlier Explorer -->
+      <div class="card">
+        <h3>Công cụ 1: Tóm tắt dữ liệu &amp; Thử nghiệm Giá trị Ngoại lai (Tuần 2)</h3>
+        <p style="margin-top:0;color:var(--text-secondary);">Nhập dãy số cách nhau bằng dấu phẩy, rồi thử bấm <strong>"+ Thêm ngoại lai lớn"</strong> để thấy <em>Trung bình &amp; SD nhảy vọt</em> trong khi <em>Trung vị &amp; IQR gần như đứng yên</em>!</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="xlab-nums">Dãy số liệu (vd: 4, 5, 6, 7, 8, 8, 9)</label>
+            <input id="xlab-nums" class="text-input" type="text" value="4, 5, 6, 7, 8, 8, 9" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="xlab-btn-stats">Tính từng bước</button>
+          <button type="button" class="btn btn-danger btn-sm" id="xlab-btn-outlier">+ Thêm ngoại lai (100)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="xlab-btn-reset-stats">↺ Dãy gốc sạch</button>
+        </div>
+        <div id="xlab-stats-out" class="trace-log" aria-live="polite"></div>
+      </div>
+
+      <!-- XSTK Tool 2: Bayes Theorem & 10,000-person Natural Frequency Table -->
+      <div class="card">
+        <h3>Công cụ 2: Máy giải Xác suất Toàn phần &amp; Công thức Bayes (Tuần 5)</h3>
+        <p style="margin-top:0;color:var(--text-secondary);">Thay vì sợ công thức Bayes, hãy đổi thành <strong>bảng 10.000 người thật</strong>! Thử bài toán kinh điển: xét nghiệm chính xác 95% nhưng bệnh chỉ có tỷ lệ 1% → xác suất thật sự bị bệnh khi dương tính chỉ ~16%!</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="xlab-pb">Tỷ lệ nền P(B) (vd: 0.01 = 1%)</label>
+            <input id="xlab-pb" class="text-input" type="number" step="0.005" min="0.001" max="0.999" value="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="xlab-sens">Độ nhạy P(+ | B) (vd: 0.95)</label>
+            <input id="xlab-sens" class="text-input" type="number" step="0.01" min="0" max="1" value="0.95" />
+          </div>
+          <div class="form-group">
+            <label for="xlab-fpr">Dương tính giả P(+ | không B) (vd: 0.05)</label>
+            <input id="xlab-fpr" class="text-input" type="number" step="0.01" min="0" max="1" value="0.05" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="xlab-btn-bayes">Tính Bayes &amp; Lập bảng 10.000 người</button>
+          <button type="button" class="btn btn-secondary btn-sm xlab-bayes-preset" data-pb="0.01" data-sens="0.95" data-fpr="0.05">Bệnh hiếm (1%)</button>
+          <button type="button" class="btn btn-secondary btn-sm xlab-bayes-preset" data-pb="0.2" data-sens="0.9" data-fpr="0.1">Email spam (20%)</button>
+        </div>
+        <div id="xlab-bayes-out"></div>
+      </div>
+
+      <!-- XSTK Tool 3: Discrete & Normal Distribution Visualizer + SciPy Code -->
+      <div class="card">
+        <h3>Công cụ 3: Biểu đồ Phân phối Xác suất &amp; Dịch sang Mã Python SciPy (Tuần 6–7)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="xlab-dist">Chọn mô hình phân phối</label>
+            <select id="xlab-dist" class="select-input">
+              <option value="binom">Nhị thức — Binomial(n, p)</option>
+              <option value="poisson">Poisson — Poisson(λ)</option>
+              <option value="hypergeom">Siêu bội — Hypergeom(N, K, n)</option>
+              <option value="norm">Chuẩn — Normal(μ, σ)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="xlab-p1" id="xlab-p1-lbl">n (số phép thử)</label>
+            <input id="xlab-p1" class="text-input" type="number" step="any" value="10" />
+          </div>
+          <div class="form-group">
+            <label for="xlab-p2" id="xlab-p2-lbl">p (xác suất thành công)</label>
+            <input id="xlab-p2" class="text-input" type="number" step="any" value="0.3" />
+          </div>
+          <div class="form-group" id="xlab-p3-wrap" style="display:none;">
+            <label for="xlab-p3" id="xlab-p3-lbl">n (cỡ mẫu rút)</label>
+            <input id="xlab-p3" class="text-input" type="number" step="any" value="5" />
+          </div>
+          <div class="form-group">
+            <label for="xlab-k" id="xlab-k-lbl">Giá trị k cần tính</label>
+            <input id="xlab-k" class="text-input" type="number" step="any" value="3" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="xlab-btn-dist">Vẽ phân phối &amp; Hiện mã SciPy</button>
+        <div id="xlab-dist-out" style="margin-top:0.85rem;"></div>
+      </div>
+
+      <!-- XSTK Tool 4: Logistic Threshold & Confusion Matrix Explorer -->
+      <div class="card">
+        <h3>Công cụ 4: Kéo Ngưỡng Phân Loại Logistic &amp; Ma Trận Nhầm Lẫn (Tuần 15 · Mẫu 15.3)</h3>
+        <p style="margin-top:0;color:var(--text-secondary);">Dữ liệu 8 giao dịch thật từ Mẫu 15.3 (FP tốn <strong>2đ</strong>, FN tốn <strong>10đ</strong>). Kéo thanh ngưỡng <code class="inline-code">t</code> để thấy ngay vì sao <em>hạ ngưỡng làm Recall tăng nhưng Precision có thể giảm</em> và tìm ngưỡng tối ưu chi phí!</p>
+        <div class="xlab-slider-row">
+          <label for="xlab-thresh"><strong>Ngưỡng quyết định t = <span id="xlab-thresh-val">0.50</span></strong></label>
+          <input id="xlab-thresh" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm xlab-th-btn" data-t="0.50">t = 0.5</button>
+            <button type="button" class="btn btn-secondary btn-sm xlab-th-btn" data-t="0.40">t = 0.4</button>
+            <button type="button" class="btn btn-secondary btn-sm xlab-th-btn" data-t="0.30">t = 0.3</button>
+          </div>
+        </div>
+        <div id="xlab-cm-out" style="margin-top:0.75rem;"></div>
+      </div>
+    </section>
+
+    <!-- XSTK VIEW 5: CHEATSHEET (FORMULAS + PYTHON + 15 TRAPS) -->
+    <section id="xview-cheatsheet" class="xview-panel" role="tabpanel" aria-labelledby="xtab-cheatsheet">
+      <div class="teacher-banner">
+        <div class="teacher-avatar xstk-avatar" aria-hidden="true">Sổ Tay</div>
+        <div>
+          <h2>Sổ Tay Công Thức Không Máy Tính, Mã Python &amp; 15 Bẫy Diễn Giải MAT1052</h2>
+          <p>
+            Tra cứu siêu tốc toàn bộ công thức 14 tuần (đánh dấu rõ công thức nào đề thi cho sẵn, công thức nào phải tự nhớ), từ điển đọc nhanh mã Python (<code class="inline-code">pmf/pdf/cdf/sf, ddof, rng.choice</code>) và 15 bẫy hay mất điểm nhất!
+          </p>
+        </div>
+      </div>
+
+      <div class="handbook-toolbar">
+        <div class="subtab-group" role="tablist" aria-label="Chọn mục sổ tay XSTK">
+          <button type="button" class="btn btn-primary btn-sm xcs-tab" data-xcs="formulas">A. Công Thức 14 Tuần (Tính tay)</button>
+          <button type="button" class="btn btn-secondary btn-sm xcs-tab" data-xcs="python">B. Từ Điển Đọc Mã Python (SciPy/NumPy/Pandas)</button>
+          <button type="button" class="btn btn-secondary btn-sm xcs-tab" data-xcs="traps">C. 15 Bẫy Diễn Giải Hay Mất Điểm</button>
+        </div>
+        <input id="xcs-search" class="text-input hb-search" type="search" placeholder="Tra nhanh (vd: Bayes, sf, ddof, p-value, Simpson, ATE, OR, RSE...)" aria-label="Tìm trong sổ tay XSTK" />
+      </div>
+
+      <div id="xcs-content"></div>
+    </section>
+  </main>
+
   <script src="data/lectures.js"></script>
   <script src="data/exams.js"></script>
   <script src="data/exams-more-1.js"></script>
@@ -551,5 +853,10 @@
   <script src="data/cheatsheet.js"></script>
   <script src="practice.js"></script>
   <script src="app.js"></script>
+  <script src="data/xstk-lectures.js"></script>
+  <script src="data/xstk-quiz.js"></script>
+  <script src="data/xstk-samples.js"></script>
+  <script src="data/xstk-cheatsheet.js"></script>
+  <script src="xstk.js"></script>
 </body>
 </html>

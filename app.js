@@ -164,7 +164,7 @@
     }
 
     function handleResetProgress() {
-      if (confirm("Em có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu không?")) {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu (cả CSDL & XSTK) không?")) {
         state.completedLessons = [];
         state.bestScores = {};
         state.randomHistory = [];
@@ -175,6 +175,9 @@
         if (window.PRACTICE_ROOMS && window.PRACTICE_ROOMS.resetAll) {
           window.PRACTICE_ROOMS.resetAll();
         }
+        if (window.XSTK_APP && window.XSTK_APP.resetAll) {
+          window.XSTK_APP.resetAll();
+        }
         setMobileNavOpen(false, false);
       }
     }
@@ -184,9 +187,14 @@
     if (btnReset) btnReset.addEventListener("click", handleResetProgress);
     if (btnResetMobile) btnResetMobile.addEventListener("click", handleResetProgress);
 
-    const tabs = Array.from(document.querySelectorAll(".nav-tab"));
+    const tabs = Array.from(document.querySelectorAll("#nav-tabs-csdl .nav-tab"));
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
+    });
+
+    // Multi-subject switcher (CSDL / XSTK)
+    document.querySelectorAll(".subj-btn, .subj-btn-mobile").forEach((btn) => {
+      btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
     });
 
     // Mobile hamburger menu drawer
@@ -231,16 +239,65 @@
     }
   }
 
+  function switchSubject(subj) {
+    const target = subj === "xstk" ? "xstk" : "csdl";
+    try { localStorage.setItem("uet_active_subject_v1", target); } catch (_) {}
+
+    const csdlMain = document.getElementById("subject-csdl");
+    const xstkMain = document.getElementById("subject-xstk");
+    const csdlNav = document.getElementById("nav-tabs-csdl");
+    const xstkNav = document.getElementById("nav-tabs-xstk");
+    const titleEl = document.getElementById("brand-title");
+    const subEl = document.getElementById("brand-sub");
+    const mobileCur = document.getElementById("mobile-cur-view");
+
+    if (csdlMain) csdlMain.style.display = target === "csdl" ? "block" : "none";
+    if (xstkMain) xstkMain.style.display = target === "xstk" ? "block" : "none";
+    if (csdlNav) csdlNav.classList.toggle("nav-tabs-hidden", target !== "csdl");
+    if (xstkNav) xstkNav.classList.toggle("nav-tabs-hidden", target !== "xstk");
+
+    document.querySelectorAll(".subj-btn, .subj-btn-mobile").forEach((b) => {
+      const active = b.dataset.subject === target;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+
+    if (target === "xstk") {
+      document.title = "Phòng Ôn Thi XSTK UET (MAT1052) — 14 Tuần Dễ Hiểu & Đề Mẫu Không Máy Tính";
+      if (titleEl) titleEl.textContent = "Phòng Học & Ôn Thi Xác Suất Thống Kê (MAT1052)";
+      if (subEl) subEl.textContent = "Học phần Xác suất thống kê (MAT1052) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN) · 14 Tuần trọng tâm";
+      if (window.XSTK_APP && window.XSTK_APP.ensureInit) window.XSTK_APP.ensureInit();
+      const activeX = document.querySelector('#nav-tabs-xstk .xnav-tab[aria-selected="true"]');
+      if (mobileCur && activeX) mobileCur.textContent = "XSTK · " + activeX.textContent.trim();
+    } else {
+      document.title = "Phòng Ôn Thi CSDL UET (INT2211) — Chương 3 & Chương 4";
+      if (titleEl) titleEl.textContent = "Phòng Học & Ôn Thi Cơ Sở Dữ Liệu (INT2211)";
+      if (subEl) subEl.textContent = "Học phần Cơ sở dữ liệu (INT2211) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN) · Chương 3 & Chương 4";
+      const activeC = document.querySelector('#nav-tabs-csdl .nav-tab[aria-selected="true"]');
+      if (mobileCur && activeC) mobileCur.textContent = activeC.textContent.trim();
+    }
+
+    try {
+      if (history.replaceState) history.replaceState(null, "", "#" + target);
+    } catch (_) {}
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.UET_STUDY_SHELL = {
+    switchSubject,
+    closeMobileNav: () => setMobileNavOpen(false, false)
+  };
+
   function switchView(viewName) {
     const mobileCur = document.getElementById("mobile-cur-view");
-    document.querySelectorAll(".nav-tab").forEach((t) => {
+    document.querySelectorAll("#nav-tabs-csdl .nav-tab").forEach((t) => {
       const active = t.dataset.view === viewName;
       t.setAttribute("aria-selected", String(active));
       if (active && mobileCur) {
         mobileCur.textContent = t.textContent.trim();
       }
     });
-    document.querySelectorAll(".view-panel").forEach((p) => {
+    document.querySelectorAll("#subject-csdl .view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === "view-" + viewName);
     });
     setMobileNavOpen(false, false);
@@ -1906,5 +1963,19 @@
     if (window.PRACTICE_ROOMS && window.PRACTICE_ROOMS.init) {
       window.PRACTICE_ROOMS.init();
     }
+    if (window.XSTK_APP && window.XSTK_APP.ensureInit) {
+      window.XSTK_APP.ensureInit();
+    }
+    // Restore subject from URL hash (#xstk / #csdl) or localStorage
+    let initSubj = "csdl";
+    try {
+      const h = (location.hash || "").replace("#", "").toLowerCase();
+      if (h === "xstk" || h === "csdl") initSubj = h;
+      else {
+        const saved = localStorage.getItem("uet_active_subject_v1");
+        if (saved === "xstk" || saved === "csdl") initSubj = saved;
+      }
+    } catch (_) {}
+    switchSubject(initSubj);
   });
 })();
