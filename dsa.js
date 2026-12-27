@@ -608,7 +608,9 @@
     if (g.kind === "heap") return G.gradeHeap(raw, g.expected, g.heapType);
     if (g.kind === "sequence") return G.gradeSequence(raw, g.expected, { mode: g.mode, partialCredit: !!g.partialCredit });
     if (g.kind === "bst") return G.gradeBST(raw, g);
+    if (g.kind === "avl") return G.gradeAVL(raw, g);
     if (g.kind === "hash-linear") return G.gradeHashLinear(raw, g);
+    if (g.kind === "hash-chaining") return G.gradeHashChaining(raw, g);
     if (g.kind === "topo") return G.gradeTopoOrder(raw, g);
     if (g.kind === "mst") return G.gradeMST(raw, g);
     if (g.kind === "dijkstra") return G.gradeDijkstraDist(raw, g);
@@ -625,7 +627,7 @@
     const elCnt = document.getElementById("dstat-exam-count");
     const elQ = document.getElementById("dstat-q-count");
     if (elCnt) elCnt.textContent = `${exams.length} đề chuẩn 2026`;
-    if (elQ) elQ.textContent = `${bank.length} câu chuyên biệt (6 mảng)`;
+    if (elQ) elQ.textContent = `${bank.length} câu chuyên biệt (10 mảng)`;
 
     const histWrap = document.getElementById("drand-history-wrap");
     if (histWrap) {
@@ -633,7 +635,7 @@
       histWrap.innerHTML = hist.length
         ? `<span style="font-size:0.82rem;color:var(--text-secondary);">Đề trộn gần đây:</span>` +
           hist.slice(0, 4).map((h) => `<span class="pill pill-navy">${escapeHtml(h.code)} (${h.min}p): ${h.score.toFixed(2)}/10</span>`).join("")
-        : `<span style="font-size:0.82rem;color:var(--text-muted);">Chưa làm đề trộn nào — bấm nút đỏ để bốc ngay 1 trong 46.656 đề!</span>`;
+        : `<span style="font-size:0.82rem;color:var(--text-muted);">Chưa làm đề trộn nào — bấm nút đỏ để bốc ngay 1 trong 60.466.176 tổ hợp đề 10 câu!</span>`;
     }
 
     if (!cards) return;
@@ -677,7 +679,7 @@
           id: ex.id,
           code: ex.code,
           title: ex.title,
-          subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 6 câu lớn · 10.0 điểm · Tự chấm chuẩn xác`,
+          subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 10 câu chuẩn 2026 (gồm 2 bài ứng dụng) · 10.0 điểm`,
           questions: ex.questionIds.map(getDQuestionById).filter(Boolean),
           minutes: mins,
           isRandom: false
@@ -693,7 +695,7 @@
 
     const bank = window.DSA_EXAM_BANK || [];
     const chosen = [];
-    for (let slot = 1; slot <= 6; slot++) {
+    for (let slot = 1; slot <= 10; slot++) {
       const cands = bank.filter((q) => q.slot === slot);
       if (cands.length) chosen.push(cands[Math.floor(Math.random() * cands.length)]);
     }
@@ -701,8 +703,8 @@
     startDExam({
       id: "drand-" + Date.now(),
       code,
-      title: `${code} — Đề Thi Thử CTDL&GT (${mins} phút)`,
-      subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 6 câu lớn đủ 4 mức độ · 10.0 điểm`,
+      title: `${code} — Đề Thi Thử CTDL&GT (${mins} phút · 10 câu)`,
+      subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 10 câu chuẩn 2026 (2 bài ứng dụng) · 10.0 điểm`,
       questions: chosen,
       minutes: mins,
       isRandom: true
@@ -711,8 +713,10 @@
 
   function isDQuestionAnswered(qIdx, q) {
     const a = dExamAnswers[qIdx] || {};
+    if (q.type === "multi-select") return q.items.every((_, i) => Array.isArray(a[i]) && a[i].length > 0);
     if (q.type === "mcq-pair") return q.items.every((_, i) => typeof a[i] === "number");
     if (q.type === "tf-group") return q.statements.every((_, i) => typeof a[i] === "boolean");
+    if (q.type === "sort-match") return q.rows.every((_, i) => typeof a[i] === "number");
     if (q.type === "fill-code") return q.blanks.every((_, i) => typeof a[i] === "number");
     if (q.type === "trace") return q.tasks.every((_, i) => (a[i] || "").trim().length > 0);
     if (q.type === "design") return typeof a.s1 === "number" && typeof a.s2 === "number" && (a.s3 || "").trim().length > 0 && (a.s4 || "").trim().length > 0;
@@ -771,7 +775,29 @@
       .map((q, qIdx) => {
         let bodyHtml = "";
 
-        if (q.type === "mcq-pair") {
+        if (q.type === "multi-select") {
+          bodyHtml = q.items
+            .map((it, i) => {
+              const opts = it.options
+                .map((opt, oIdx) => `
+                  <label class="opt-label dmulti-opt" data-dmulti="${qIdx}-${i}" data-oidx="${oIdx}">
+                    <input type="checkbox" name="dmulti-${qIdx}-${i}" value="${oIdx}" />
+                    <span><code>${escapeHtml(opt)}</code></span>
+                  </label>`)
+                .join("");
+              return `
+                <div class="xexam-part">
+                  <div class="xexam-part-head">
+                    <span class="q-num">Ý ${escapeHtml(it.label)})</span>
+                    <span class="pill pill-red">Chọn nhiều đáp án · ${it.pts.toFixed(2)} điểm</span>
+                  </div>
+                  <p class="q-prompt">${escapeHtml(it.prompt)}</p>
+                  <div class="dmulti-grid">${opts}</div>
+                  <div id="dgrade-${qIdx}-${i}"></div>
+                </div>`;
+            })
+            .join("");
+        } else if (q.type === "mcq-pair") {
           bodyHtml = q.items
             .map((it, i) => {
               const codeHtml = it.code ? `<pre class="x-py-box"><span class="x-py-tag">Mã nguồn</span>\n${escapeHtml(it.code)}</pre>` : "";
@@ -796,12 +822,13 @@
             })
             .join("");
         } else if (q.type === "tf-group") {
+          const eachPt = (q.pts / q.statements.length).toFixed(2);
           bodyHtml = q.statements
             .map((st, i) => `
               <div class="xexam-part">
                 <div class="xexam-part-head">
                   <span class="q-num">Mệnh đề ${String.fromCharCode(65 + i)})</span>
-                  <span class="pill pill-navy">0.30 điểm</span>
+                  <span class="pill pill-navy">${eachPt} điểm</span>
                 </div>
                 <p class="q-prompt">${escapeHtml(st.text)}</p>
                 <div class="tf-row">
@@ -815,6 +842,36 @@
                 <div id="dgrade-${qIdx}-${i}"></div>
               </div>`)
             .join("");
+        } else if (q.type === "sort-match") {
+          const rowHtml = q.rows
+            .map((r, i) => `
+              <tr id="dsort-row-${qIdx}-${i}">
+                <td><strong>${escapeHtml(r.id)}</strong></td>
+                <td><code class="dsort-arr">${r.arr.join(" &nbsp; ")}</code></td>
+                <td>
+                  <select class="select-input dsort-sel" data-qidx="${qIdx}" data-ridx="${i}">
+                    <option value="">-- Chọn thuật toán --</option>
+                    ${q.algOptions.map((alg, aIdx) => `<option value="${aIdx}">${escapeHtml(alg)}</option>`).join("")}
+                  </select>
+                </td>
+              </tr>`)
+            .join("");
+          bodyHtml = `
+            <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+            <div class="table-wrap">
+              <table class="ex-tbl dsort-match-tbl">
+                <thead>
+                  <tr><th>Dòng</th><th>Trạng thái mảng trung gian</th><th>Thuật toán tương ứng (0.20đ / dòng)</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="dsort-fixed-row"><td><strong>Ban đầu</strong></td><td><code class="dsort-arr">${q.initial.join(" &nbsp; ")}</code></td><td><em>Mảng đầu vào</em></td></tr>
+                  ${rowHtml}
+                  <tr class="dsort-fixed-row"><td><strong>Kết quả</strong></td><td><code class="dsort-arr">${q.sorted.join(" &nbsp; ")}</code></td><td><em>Sau khi sắp xếp xong</em></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="dgrade-${qIdx}-all"></div>
+          `;
         } else if (q.type === "fill-code") {
           const blanksHtml = q.blanks
             .map((b, i) => `
@@ -911,6 +968,25 @@
       .join("");
 
     // Wire all inputs cleanly
+    wrap.querySelectorAll('input[name^="dmulti-"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (dExamGraded) return;
+        const [, qIdx, i] = cb.name.split("-").map(Number);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        const checked = Array.from(wrap.querySelectorAll(`input[name="dmulti-${qIdx}-${i}"]:checked`)).map((el) => Number(el.value));
+        dExamAnswers[qIdx][i] = checked;
+        updateDExamPalette();
+      });
+    });
+    wrap.querySelectorAll(".dsort-sel").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(sel.dataset.qidx), rIdx = Number(sel.dataset.ridx);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx][rIdx] = sel.value === "" ? undefined : Number(sel.value);
+        updateDExamPalette();
+      });
+    });
     wrap.querySelectorAll('input[name^="dmcq-"]').forEach((r) => {
       r.addEventListener("change", () => {
         if (dExamGraded) return;
@@ -1018,8 +1094,31 @@
       const a = dExamAnswers[qIdx] || {};
       let qEarned = 0;
 
-      if (q.type === "mcq-pair") {
+      if (q.type === "multi-select") {
         theoryMax += q.pts;
+        q.items.forEach((it, i) => {
+          const picked = Array.isArray(a[i]) ? a[i] : [];
+          const res = window.DSA_GRADER.gradeMultiSelect(picked, it.answers);
+          const earned = Math.round(it.pts * res.ratio * 100) / 100;
+          qEarned += earned;
+          const corSet = new Set(it.answers);
+          const pickSet = new Set(picked);
+          wrap.querySelectorAll(`label[data-dmulti="${qIdx}-${i}"]`).forEach((lbl) => {
+            const o = Number(lbl.dataset.oidx);
+            if (corSet.has(o)) lbl.classList.add("is-correct");
+            else if (pickSet.has(o)) lbl.classList.add("is-wrong");
+          });
+          const ansText = it.answers.map((idx) => it.options[idx]).join(" , ");
+          const slot = document.getElementById(`dgrade-${qIdx}-${i}`);
+          if (slot) {
+            slot.innerHTML = `<div class="explain-box" style="border-left-color:${res.ok ? "#059669" : earned > 0 ? "#D97706" : "var(--uet-red)"};"><strong>${res.ok ? `✓ Chính xác tuyệt đối (+${earned.toFixed(2)}đ)` : `${earned > 0 ? `◐ Đúng một phần (+${earned.toFixed(2)} / ${it.pts.toFixed(2)}đ)` : `✗ Chưa đúng (0đ)`}`}</strong> · ${escapeHtml(res.msg)}<br/><span><strong>Tập đáp án đúng:</strong> <code>${escapeHtml(ansText)}</code></span><p style="margin:0.3rem 0 0;">${escapeHtml(it.explain)}</p></div>`;
+          }
+        });
+        theoryEarned += qEarned;
+      } else if (q.type === "mcq-pair") {
+        const isApplied = q.slot >= 9;
+        if (isApplied) designMax += q.pts;
+        else theoryMax += q.pts;
         q.items.forEach((it, i) => {
           const ok = a[i] === it.answer;
           if (ok) qEarned += it.pts;
@@ -1033,7 +1132,8 @@
             slot.innerHTML = `<div class="explain-box" style="border-left-color:${ok ? "#059669" : "var(--uet-red)"};"><strong>${ok ? `✓ Chính xác (+${it.pts.toFixed(2)}đ)` : `✗ Sai (0đ) — Đáp án đúng: ${letters[it.answer]}`}</strong><p style="margin:0.3rem 0 0;">${escapeHtml(it.explain)}</p></div>`;
           }
         });
-        theoryEarned += qEarned;
+        if (isApplied) designEarned += qEarned;
+        else theoryEarned += qEarned;
       } else if (q.type === "tf-group") {
         theoryMax += q.pts;
         const each = q.pts / q.statements.length;
@@ -1050,6 +1150,27 @@
             slot.innerHTML = `<div class="explain-box" style="border-left-color:${ok ? "#059669" : "var(--uet-red)"};"><strong>${ok ? `✓ Chính xác (+${each.toFixed(2)}đ)` : `✗ Sai (0đ) — Đáp án đúng: ${st.answer ? "ĐÚNG" : "SAI"}`}</strong><p style="margin:0.25rem 0 0;">${escapeHtml(st.explain)}</p></div>`;
           }
         });
+        theoryEarned += qEarned;
+      } else if (q.type === "sort-match") {
+        theoryMax += q.pts;
+        const each = q.pts / q.rows.length;
+        const fbRows = [];
+        q.rows.forEach((r, i) => {
+          const ok = a[i] === r.answer;
+          if (ok) qEarned += each;
+          const tr = document.getElementById(`dsort-row-${qIdx}-${i}`);
+          if (tr) tr.classList.add(ok ? "row-ok" : "row-bad");
+          fbRows.push(`<li class="${ok ? "ag-ok" : "ag-miss"}">${ok ? "✓" : "✗"} <strong>Dòng ${escapeHtml(r.id)} (${escapeHtml(q.algOptions[r.answer])}):</strong> ${escapeHtml(r.explain)}</li>`);
+        });
+        const slot = document.getElementById(`dgrade-${qIdx}-all`);
+        if (slot) {
+          const full = qEarned >= q.pts - 0.01;
+          slot.innerHTML = `
+            <div class="autograde-card ${full ? "ag-full" : qEarned > 0 ? "ag-partial" : "ag-zero"}">
+              <div class="ag-head"><strong>🤖 Chấm bảng nhận diện Sort: ${qEarned.toFixed(2)} / ${q.pts.toFixed(2)}đ</strong></div>
+              <ul class="ag-list">${fbRows.join("")}</ul>
+            </div>`;
+        }
         theoryEarned += qEarned;
       } else if (q.type === "fill-code") {
         theoryMax += q.pts;
@@ -1154,7 +1275,7 @@
     }
 
     let verdict = "Cần xem kỹ phần sai (đặc biệt các câu chạy tay & Đúng/Sai) rồi làm lại đề này nhé!";
-    if (total >= 8.5) verdict = "Xuất sắc! Đủ chắc tay đạt A/A+ kỳ thi CTDL&GT UET!";
+    if (total >= 8.5) verdict = "Xuất sắc! Đủ chắc tay đạt A/A+ kỳ thi CTDL&amp;GT UET!";
     else if (total >= 7.0) verdict = "Khá chắc! Vá nốt vài bẫy lý thuyết hoặc bước chạy tay là lên 8.5+ ngay.";
     else if (total >= 5.0) verdict = "Qua mốc an toàn, hãy luyện thêm ở Phòng Mô Phỏng & Luyện Trắc Nghiệm để tăng tốc.";
 
@@ -1174,15 +1295,15 @@
           </div>
           <div class="score-tile">
             <div class="score-val">${theoryEarned.toFixed(2)} / ${theoryMax.toFixed(1)}</div>
-            <div class="score-label">Nhớ &amp; Hiểu + Điền mã (C1–C3)</div>
+            <div class="score-label">Nhớ &amp; Hiểu · Sort · Mã giả (C1–C5)</div>
           </div>
           <div class="score-tile">
             <div class="score-val">${traceEarned.toFixed(2)} / ${traceMax.toFixed(1)}</div>
-            <div class="score-label">Chạy tay CTDL &amp; Đồ thị (C4–C5)</div>
+            <div class="score-label">Chạy tay Heap · Cây · Hash · Đồ thị (C6–C8)</div>
           </div>
           <div class="score-tile">
             <div class="score-val">${designEarned.toFixed(2)} / ${designMax.toFixed(1)}</div>
-            <div class="score-label">Thiết kế Ứng dụng (C6) · ${formatMMSS(elapsed)}</div>
+            <div class="score-label">2 Bài Ứng dụng (C9–C10) · ${formatMMSS(elapsed)}</div>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">

@@ -303,6 +303,15 @@ while (!s.isEmpty()) q.enqueue(s.pop());</pre>
           </div>
         </div>
       </div>
+
+      <div class="callout callout-trap">
+        <div class="callout-title">⚠️ 3 Bẫy thực tế từ Đề Giữa Kỳ 2026 về Linked List, Mảng vòng &amp; Kiểm tra ngoặc</div>
+        <ul style="margin:0.25rem 0 0;padding-left:1.2rem;">
+          <li><strong>Tìm kiếm trên Danh sách liên kết ĐÃ SẮP XẾP TĂNG DẦN (Câu 3 GK 2026):</strong> Tốc độ tăng trung bình vẫn là <strong>tuyến tính Θ(n)</strong> (KHÔNG phải <code>log n</code>!) vì DSLK không hỗ trợ truy nhập ngẫu nhiên <code>a[mid]</code> trong <code>O(1)</code> nên không chạy Binary Search được!</li>
+          <li><strong>Queue bằng Mảng vòng vs Mảng tuyến tính (Câu 4 GK 2026):</strong> Mảng vòng (<code>head/tail</code> quay về đầu mảng khi chạm cuối) giúp <strong>tận dụng tối đa không gian mảng đã cấp phát do tái sử dụng các ô đã giải phóng sau Dequeue</strong> mà không phải dịch cả mảng tốn <code>O(N)</code>!</li>
+          <li><strong>Kiểm tra biểu thức ngoặc <code>(), [], {}</code> (Câu 5 GK 2026):</strong> Gặp ngoặc mở thì <code>push</code>; gặp ngoặc đóng thì nếu <code>stack.isEmpty()</code> HOẶC đỉnh stack không khớp cặp (hoặc gặp ký tự lạ như <code>'2'</code>) lập tức <code>return false</code>; cuối vòng lặp trả về <code>stack.isEmpty()</code>!</li>
+        </ul>
+      </div>
     `,
     minichecks: [
       {
@@ -672,6 +681,25 @@ for (Edge e : edges) {
           </tbody>
         </table></div>
       </div>
+
+      <h3>4. Kỹ năng Nhận diện 5 dòng trạng thái trung gian của 5 thuật toán Sắp xếp (Đặc sản đề 2026!)</h3>
+      <p>
+        Đây là dạng câu hỏi kinh điển xuất hiện trong đề giữa kỳ 2026 &amp; COS226: cho mảng ban đầu và 5 dòng trạng thái ở một bước trung gian, yêu cầu ghép đúng tên 5 thuật toán!
+      </p>
+      <div class="callout callout-tip">
+        <div class="callout-title">💡 Ví dụ trực quan 5.4: Giải mẫu bảng 5 thuật toán Sort trên [6, 2, 8, 4, 1, 7, 3, 5] (Câu 8 Đề GK 2026)</div>
+        <div class="table-wrap"><table class="ex-tbl">
+          <thead><tr><th>Dòng trung gian</th><th>Mảng 8 số</th><th>Dấu hiệu nhận diện trong 3 giây!</th><th>Thuật toán</th></tr></thead>
+          <tbody>
+            <tr><td>Ban đầu</td><td><code>6, 2, 8, 4, 1, 7, 3, 5</code></td><td>—</td><td>Gốc</td></tr>
+            <tr><td>(1)</td><td><code><strong>1, 2, 4, 6, 8</strong> | 7, 3, 5</code></td><td>5 phần tử đầu sắp tăng <em>tương đối</em> ({6,2,8,4,1} → {1,2,4,6,8}), 3 số cuối y nguyên nhưng có <code>3</code> nhỏ hơn <code>4,6,8</code>!</td><td class="cell-hi"><strong>Insertion Sort</strong></td></tr>
+            <tr><td>(2)</td><td><code><strong>1, 2</strong> | 8, 4, 6, 7, 3, 5</code></td><td>2 số đầu là <strong>2 số nhỏ nhất toàn mảng</strong> đã đứng đúng vị trí cuối (đổi <code>6↔1</code>)</td><td class="cell-hi"><strong>Selection Sort</strong></td></tr>
+            <tr><td>(3)</td><td><code><strong>2, 6, 4, 8</strong> | 1, 7, 3, 5</code></td><td>Nửa trái đang trộn từng cặp <code>[2,6]</code> &amp; <code>[4,8]</code>, toàn bộ nửa phải <code>1,7,3,5</code> chưa đụng tới!</td><td class="cell-hi"><strong>Mergesort (top-down)</strong></td></tr>
+            <tr><td>(4)</td><td><code>3, 2, 5, 4, 1 | <strong>6</strong> | 7, 8</code></td><td>Chốt đầu <code>6</code> đứng đúng vị trí chia đôi: bên trái toàn <code>&lt; 6</code>, bên phải toàn <code>&gt; 6</code>!</td><td class="cell-hi"><strong>Quicksort</strong></td></tr>
+            <tr><td>(5)</td><td><code><strong>8</strong>, 5, 7, 4, 1, 6, 3, 2</code></td><td>Thỏa tính chất <strong>Max-Heap</strong>: <code>8 ≥ 5,7</code>; <code>5 ≥ 4,1</code>; <code>7 ≥ 6,3</code>; <code>4 ≥ 2</code>!</td><td class="cell-hi"><strong>Heapsort</strong></td></tr>
+          </tbody>
+        </table></div>
+      </div>
     `,
     minichecks: [
       {
@@ -838,8 +866,13 @@ for (Edge e : edges) {
       </div>
 
       <div class="callout callout-trap">
-        <div class="callout-title">⚠️ Bẫy kinh điển COS226 về Binary Heap!</div>
-        <p style="margin:0;">Trong Max-Heap, nếu <code>x</code> ở độ sâu 2 và <code>y</code> ở độ sâu 4, có CHẮC CHẮN <code>x ≥ y</code> không? <strong>KHÔNG!</strong> Tính chất heap chỉ ràng buộc <strong>cha ≥ con (và tổ tiên ≥ hậu duệ)</strong> trên CÙNG một nhánh; hai nút thuộc hai nhánh anh em khác nhau không có quan hệ thứ tự nào! (Ví dụ: nhánh trái <code>[100 → 90 → 80 → 70 → 60]</code>, nhánh phải <code>[100 → 50 → 10]</code> thì <code>x = 10</code> ở sâu 2 vẫn nhỏ hơn <code>y = 60</code> ở sâu 4!)</p>
+        <div class="callout-title">⚠️ Bẫy kinh điển COS226 &amp; Đề GK 2026 về Binary Heap!</div>
+        <ul style="margin:0.25rem 0 0;padding-left:1.2rem;">
+          <li><strong>Bẫy độ sâu:</strong> Trong Max-Heap, nếu <code>x</code> ở độ sâu 2 và <code>y</code> ở độ sâu 4, có CHẮC CHẮN <code>x ≥ y</code> không? <strong>KHÔNG!</strong> Tính chất heap chỉ ràng buộc <strong>cha ≥ con</strong> trên CÙNG một nhánh; hai nhánh khác nhau không ràng buộc thứ tự!</li>
+          <li><strong>Bẫy đếm chuỗi các key được SO SÁNH khi <code>swim()</code> (Câu 9 Đề GK 2026):</strong> Cho Max-Heap 11 nút <code>[80, 75, 70, 50, 40, 10, 15, 20, 10, 25, 25]</code>, chèn <code>79</code> vào vị trí <code>#12</code> (con trái của <code>#6 = 10</code>):
+            <code>79</code> so sánh <code>#6 (10)</code> → đổi; so sánh <code>#3 (70)</code> → đổi; <strong>và PHẢI so sánh thêm <code>#1 (80)</code> thấy <code>80 ≥ 79</code> rồi mới dừng!</strong>
+            ⇒ Thứ tự các key được so sánh là <strong><code>10, 70, 80</code></strong> (rất nhiều bạn quên ghi số dừng <code>80</code>!), mảng kết quả 12 ô: <code>[80, 75, 79, 50, 40, 70, 15, 20, 10, 25, 25, 10]</code>!</li>
+        </ul>
       </div>
     `,
     minichecks: [

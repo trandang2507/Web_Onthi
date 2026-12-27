@@ -499,6 +499,105 @@
     };
   }
 
+  // -------------------- 9. Real AVL Tree Builder & Grader --------------------
+  function avlHeight(n) { return n ? n.h : 0; }
+  function avlUpdate(n) { n.h = 1 + Math.max(avlHeight(n.left), avlHeight(n.right)); return n; }
+  function avlRotateRight(y) {
+    const x = y.left;
+    y.left = x.right;
+    x.right = y;
+    avlUpdate(y);
+    return avlUpdate(x);
+  }
+  function avlRotateLeft(x) {
+    const y = x.right;
+    x.right = y.left;
+    y.left = x;
+    avlUpdate(x);
+    return avlUpdate(y);
+  }
+  function avlInsert(node, key) {
+    if (!node) return { key, left: null, right: null, h: 1 };
+    if (key < node.key) node.left = avlInsert(node.left, key);
+    else if (key > node.key) node.right = avlInsert(node.right, key);
+    else return node;
+    avlUpdate(node);
+    const bf = avlHeight(node.left) - avlHeight(node.right);
+    if (bf > 1 && key < node.left.key) return avlRotateRight(node);
+    if (bf < -1 && key > node.right.key) return avlRotateLeft(node);
+    if (bf > 1 && key > node.left.key) { node.left = avlRotateLeft(node.left); return avlRotateRight(node); }
+    if (bf < -1 && key < node.right.key) { node.right = avlRotateRight(node.right); return avlRotateLeft(node); }
+    return node;
+  }
+  function buildAVL(keys) {
+    let root = null;
+    (keys || []).forEach((k) => { root = avlInsert(root, k); });
+    return root;
+  }
+  function gradeAVL(studentRaw, spec) {
+    const root = buildAVL(spec.insertKeys);
+    const exp = bstTraverse(root, spec.order || "preorder");
+    return gradeSequence(studentRaw, exp, { mode: "num" });
+  }
+
+  // -------------------- 10. Separate Chaining Bucket Grader --------------------
+  function simulateSeparateChaining(M, keys, hashFn) {
+    const buckets = Array.from({ length: M }, () => []);
+    const fn = hashFn || ((k) => ((k % M) + M) % M);
+    keys.forEach((k) => buckets[fn(k)].push(k));
+    return buckets;
+  }
+  function gradeHashChaining(studentRaw, spec) {
+    const buckets = simulateSeparateChaining(spec.M, spec.keys, spec.hashFn);
+    const targetIdx = spec.bucketIndex;
+    const exp = buckets[targetIdx] || [];
+    const student = parseNumberTokens(studentRaw);
+    if (!student.length && exp.length) {
+      return { ok: false, ratio: 0, msg: `Chưa nhập danh sách khóa trong ô #${targetIdx}.` };
+    }
+    // Accept either insertion order OR reverse order (head-insert in linked list!)
+    const rev = exp.slice().reverse();
+    const sameFwd = student.length === exp.length && student.every((v, i) => v === exp[i]);
+    const sameRev = student.length === rev.length && student.every((v, i) => v === rev[i]);
+    if (sameFwd || sameRev) {
+      return { ok: true, ratio: 1, msg: `Chính xác 100%! Ô #${targetIdx} chứa đúng các khóa [${student.join(" → ")}].` };
+    }
+    // Check same set but scrambled order
+    const sSet = student.slice().sort((a, b) => a - b);
+    const eSet = exp.slice().sort((a, b) => a - b);
+    if (sSet.length === eSet.length && sSet.every((v, i) => v === eSet[i])) {
+      return { ok: true, ratio: 1, msg: `Chính xác! Ô #${targetIdx} chứa đúng tập khóa {${exp.join(", ")}}.` };
+    }
+    return {
+      ok: false,
+      ratio: 0,
+      msg: `Chưa đúng cho ô #${targetIdx}: bạn ghi [${student.join(", ")}], đúng phải gồm các khóa [${exp.join(", ")}] (theo thứ tự chèn hoặc đảo ngược khi chèn đầu).`
+    };
+  }
+
+  // -------------------- 11. Multi-Select Grader (Câu 1–2 Midterm 2026) --------------------
+  function gradeMultiSelect(selectedArr, correctArr) {
+    const sel = new Set((selectedArr || []).map(Number));
+    const cor = new Set((correctArr || []).map(Number));
+    if (sel.size === 0 && cor.size > 0) {
+      return { ok: false, ratio: 0, msg: "Chưa chọn biểu thức nào." };
+    }
+    let rightHit = 0, wrongPick = 0;
+    sel.forEach((x) => { if (cor.has(x)) rightHit++; else wrongPick++; });
+    const missed = cor.size - rightHit;
+    if (missed === 0 && wrongPick === 0) {
+      return { ok: true, ratio: 1, msg: `Chính xác tuyệt đối! Đã chọn đủ toàn bộ ${cor.size} biểu thức đúng và không chọn nhầm.` };
+    }
+    // Partial scoring penalizing wrong picks cleanly (never rewards clicking all!)
+    const rawRatio = cor.size ? Math.max(0, (rightHit - wrongPick) / cor.size) : 0;
+    const ratio = Math.round(rawRatio * 100) / 100;
+    return {
+      ok: false,
+      ratio,
+      msg: `Đúng ${rightHit}/${cor.size} ý cần chọn${missed ? `, bỏ sót ${missed} ý đúng` : ""}${wrongPick ? `, chọn nhầm ${wrongPick} ý sai` : ""}.`
+    };
+  }
+
   // Expose live simulators too (for Visual Lab!)
   window.DSA_GRADER = {
     gradeSequence,
@@ -506,11 +605,16 @@
     gradeBST,
     buildBST,
     bstTraverse,
+    buildAVL,
+    gradeAVL,
     simulateLinearProbing,
+    simulateSeparateChaining,
     gradeHashLinear,
+    gradeHashChaining,
     gradeTopoOrder,
     gradeMST,
     gradeDijkstraDist,
+    gradeMultiSelect,
     gradeDesignPseudo
   };
 })();

@@ -3236,7 +3236,51 @@ pre.code-block {
 }
 
 .dexam-palette-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.dexam-palette-grid .pal-btn {
+  font-size: 0.72rem;
+  padding: 0.35rem 0.08rem;
+  white-space: nowrap;
+}
+
+.dmulti-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.45rem;
+}
+
+.dmulti-opt {
+  padding: 0.5rem 0.7rem;
+  align-items: center;
+}
+
+.dmulti-opt input {
+  margin-top: 0;
+}
+
+.dsort-match-tbl .dsort-arr {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.dsort-fixed-row {
+  background: #F1F5F9;
+}
+
+.dsort-sel {
+  min-width: 175px;
+  padding: 0.38rem 0.55rem;
+  font-size: 0.86rem;
+}
+
+tr.row-bad td {
+  background: #FEF2F2;
+  color: var(--err-text);
 }
 
 
