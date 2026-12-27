@@ -475,6 +475,26 @@
           <span class="pill pill-ok">Tỉ lệ chuẩn 50:50 (5.0đ TN : 5.0đ TL)</span>
         </div>
 
+        <details class="exam-struct-card" open>
+          <summary>📐 Cấu Trúc Đề Thi Cuối Kỳ CSDL (INT2211 · 60 Phút · Tỉ lệ 50:50)</summary>
+          <div class="exam-struct-body">
+            <div class="struct-kpi-grid">
+              <div class="struct-kpi"><strong>60 phút</strong><span>Thời gian làm bài</span></div>
+              <div class="struct-kpi"><strong>Chương 3 &amp; 4</strong><span>ĐSQH, SQL &amp; Chuẩn hóa</span></div>
+              <div class="struct-kpi"><strong>50% : 50%</strong><span>5.0đ TN · 5.0đ Tự luận</span></div>
+              <div class="struct-kpi"><strong>22p · 33p · 5p</strong><span>Chiến lược chia giờ</span></div>
+            </div>
+            <div class="table-wrap"><table class="ex-tbl">
+              <thead><tr><th>Phần thi</th><th>Dạng câu hỏi</th><th>Số câu &amp; Điểm</th><th>Lưu ý &amp; Mẹo ăn điểm</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Phần I · Trắc nghiệm</strong></td><td>3 dạng: Chọn 1 đáp án · Chọn nhiều (<em>có thể 0/4 hoặc 4/4</em>) · Đúng/Sai</td><td class="cell-hi"><strong>16 câu · 5.0đ</strong></td><td>Quét lý thuyết Chương 3, MySQL (mã lỗi, CHAR/VARCHAR, NULL) &amp; Chương 4 (bao đóng, khóa, 1NF–BCNF)</td></tr>
+                <tr><td><strong>Phần II · Tự luận ĐSQH</strong></td><td>Viết biểu thức Đại số quan hệ (<code>σ, π, ⋈, −, ∩, ÷, ℱ</code>)</td><td class="cell-hi"><strong>4 câu · 2.5đ</strong></td><td>Nên tách bước gán <code>←</code>; phép chia <code>÷</code> nhớ chiếu đúng 2 cột trước khi chia</td></tr>
+                <tr><td><strong>Phần III · Tự luận SQL</strong></td><td>Viết câu truy vấn MySQL 8 (<code>JOIN, GROUP BY, HAVING, NOT EXISTS</code>)</td><td class="cell-hi"><strong>4 câu · 2.5đ</strong></td><td>Cẩn thận bẫy <code>NOT IN</code> khi có <code>NULL</code>; lọc nhóm phải dùng <code>HAVING</code></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </details>
+
         <div class="random-exam-box" aria-label="Bộ trộn đề thi ngẫu nhiên 60 phút">
           <div class="random-exam-head">
             <div>
@@ -727,6 +747,28 @@
           <span>📚 Ngân hàng XSTK: <strong id="xstat-exam-count">6 đề chuẩn 90 phút</strong> · <strong id="xstat-prob-count">30 bài lớn</strong> · <strong>150 ý (a–e)</strong></span>
           <span class="pill pill-ok">Chuẩn Không Máy Tính · Tự chấm TN + Barem tay</span>
         </div>
+
+        <details class="exam-struct-card" open>
+          <summary>📐 Cấu Trúc Đề Thi Cuối Kỳ XSTK (MAT1052 · 90 Phút · Không Máy Tính 2026–2027)</summary>
+          <div class="exam-struct-body">
+            <div class="struct-kpi-grid">
+              <div class="struct-kpi"><strong>90 phút</strong><span>Không dùng máy tính bỏ túi</span></div>
+              <div class="struct-kpi"><strong>5 bài × 2.0đ</strong><span>Tổng 10.0 điểm · 25 ý (a–e)</span></div>
+              <div class="struct-kpi"><strong>70% Tay · 30% TN</strong><span>a–c tính tay · d–e trắc nghiệm</span></div>
+              <div class="struct-kpi"><strong>Tham số d ∈ {0..9}</strong><span>Chữ số cuối ngày sinh</span></div>
+            </div>
+            <div class="table-wrap"><table class="ex-tbl">
+              <thead><tr><th>Mảng đề (1 bài / mảng)</th><th>Phạm vi tuần</th><th>Cấu trúc 5 ý trong mỗi bài (2.0đ)</th><th>Quy tắc trình bày không máy tính</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bài 1</strong></td><td>Tuần 1–4 (Mô tả, Biểu đồ, OLS)</td><td><code>a (0.5đ) + b (0.5đ) + c (0.4đ)</code>: Tính tay</td><td rowspan="5">Được giữ <strong>phân số tối giản</strong>, tổ hợp <code>C(n,k)</code>, <code>√</code>, <code>e^(-λ)</code>, <code>ln</code>, <code>Φ(z)</code>. Các giá trị tra bảng chuẩn tắc <code>Φ(z)</code> &amp; Student <code>t_α</code> có sẵn trong <strong>Phụ lục đề thi</strong>!</td></tr>
+                <tr><td><strong>Bài 2</strong></td><td>Tuần 5–6 (Bayes, BNN rời rạc)</td><td><code>d (0.3đ)</code>: Trắc nghiệm <strong>Diễn giải</strong></td></tr>
+                <tr><td><strong>Bài 3</strong></td><td>Tuần 7–8 (PDF/CDF, Chuẩn, CLT)</td><td><code>e (0.3đ)</code>: Trắc nghiệm <strong>Đọc mã Python</strong></td></tr>
+                <tr><td><strong>Bài 4</strong></td><td>Tuần 9–11 (KTC, Bootstrap, Kiểm định)</td><td>Có thể có bài cá nhân hóa theo ngày sinh <code>d</code></td></tr>
+                <tr><td><strong>Bài 5</strong></td><td>Tuần 12–15 (Nhân quả, A/B, R²/RSE, Logistic)</td><td>Gợi ý chia giờ: <strong>~16 phút / bài</strong> + 10p soát</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </details>
 
         <div class="random-exam-box" aria-label="Bộ trộn đề thi XSTK 90 phút ngẫu nhiên">
           <div class="random-exam-head">
@@ -1107,6 +1149,35 @@
           <span>📚 Ngân hàng CTDL&amp;GT: <strong id="dstat-exam-count">6 đề chuẩn 2026</strong> · <strong id="dstat-q-count">36 câu chuyên biệt (6 mảng)</strong></span>
           <span class="pill pill-ok">🤖 Tự chấm thật Heap · BST · Hash · Topo · MST · Dijkstra · Mã giả</span>
         </div>
+
+        <details class="exam-struct-card" open>
+          <summary>📐 Cấu Trúc Đề Thi Cuối Kỳ CTDL&amp;GT (Theo chuẩn hướng dẫn ôn thi 2026 — DSA_On_Thi.pdf)</summary>
+          <div class="exam-struct-body">
+            <div class="struct-kpi-grid">
+              <div class="struct-kpi"><strong>75p (UET.CS) / 90p (INT)</strong><span>3 tín chỉ: 75p · 4 tín chỉ: 90p</span></div>
+              <div class="struct-kpi"><strong>60% · 30% · 10%</strong><span>Nhớ+Hiểu · Áp dụng · Phân tích</span></div>
+              <div class="struct-kpi"><strong>Thi viết (Không tài liệu)</strong><span>Đề dài · Ưu tiên câu chắc trước</span></div>
+              <div class="struct-kpi"><strong>Lời giải tối ưu</strong><span>Mặc định yêu cầu tốt nhất</span></div>
+            </div>
+            <div class="table-wrap"><table class="ex-tbl">
+              <thead><tr><th>Phần / Câu trong đề thử</th><th>Mức độ</th><th>Điểm &amp; Nội dung trọng tâm</th><th>Phân bổ thời gian gợi ý</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Câu 1 · Độ phức tạp &amp; Bộ nhớ</strong></td><td>Nhớ &amp; Hiểu</td><td>Đếm phép toán đoạn mã (<code>~, O, Ω, Θ</code>) &amp; tính bộ nhớ cấu trúc dữ liệu (64-bit / bậc tăng) — <strong>1.5đ</strong></td><td>8–10 phút</td></tr>
+                <tr><td><strong>Câu 2 · 5 Mệnh đề Đúng/Sai</strong></td><td>Nhớ &amp; Hiểu</td><td>Kiểu COS226: <code>stable/in-place</code>, ưu nhược với dữ liệu đặc biệt, Heap, BST/LLRB, Hash, Đồ thị — <strong>1.5đ</strong></td><td>8–10 phút</td></tr>
+                <tr><td><strong>Câu 3 · Hoàn thiện mã giả</strong></td><td>Hiểu &amp; Áp dụng</td><td>Điền 5 ô trống <code>[1]..[5]</code> vào thuật toán cốt lõi (Binary Search, <code>sink</code>, <code>partition</code>, <code>floor</code>, Kahn, Dijkstra) — <strong>1.5đ</strong></td><td>10–12 phút</td></tr>
+                <tr><td><strong>Câu 4 · Chạy tay CTDL &amp; Sort</strong></td><td>Áp dụng</td><td>Chạy tay từng bước: Stack/Queue, Quicksort Partition, Insertion/Selection, Max-Heap, BST Insert/Delete, Hash Table — <strong>1.5đ</strong></td><td>12–15 phút</td></tr>
+                <tr><td><strong>Câu 5 · Chạy tay Đồ thị</strong></td><td>Áp dụng</td><td>Chạy tay DFS/BFS, Sắp xếp Tô pô, Cây bao trùm min (Kruskal/Prim), Đường đi ngắn nhất (Dijkstra / Acyclic SP) — <strong>2.0đ</strong></td><td>15–18 phút</td></tr>
+                <tr class="row-ok"><td><strong>Câu 6 · Thiết kế Thuật toán Ứng dụng</strong></td><td>Phân tích &amp; Thiết kế</td><td>Trình bày 4 bước: (1) Mô hình hóa đỉnh/cạnh/CTDL → (2) Ý tưởng 1–2 dòng → (3) Mã giả → (4) Độ phức tạp — <strong>2.0đ</strong></td><td>18–22 phút (+ soát bài)</td></tr>
+              </tbody>
+            </table></div>
+            <p class="ex-note" style="margin:0.6rem 0 0;">
+              <strong>📌 Quy tắc quan trọng từ đề cương:</strong>
+              (1) <strong>Cây cân bằng:</strong> được tự chọn <strong>AVL</strong> hoặc <strong>2-3 / Red-Black</strong>;
+              (2) <strong>Union-Find (<code>UF</code>):</strong> không bắt buộc học cài đặt để thi, nhưng <strong>được phép gọi dùng tự do</strong> trong bài ứng dụng;
+              (3) <strong>Viết mã giả:</strong> nếu đề không yêu cầu tường minh cài lại thuật toán đã học (như <code>Dijkstra</code>, <code>Kruskal</code>, <code>Topological</code>, <code>min(a[])</code>) thì được gọi dùng trực tiếp!
+            </p>
+          </div>
+        </details>
 
         <div class="random-exam-box" aria-label="Bộ trộn đề thi CTDL&GT ngẫu nhiên">
           <div class="random-exam-head">
