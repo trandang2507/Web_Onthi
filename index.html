@@ -20,10 +20,13 @@
 
       <div class="subject-switcher" role="group" aria-label="Chọn môn học">
         <button type="button" class="subj-btn active" data-subject="csdl" aria-pressed="true">
-          <span class="subj-short">CSDL</span><span class="subj-full">🗄️ CSDL (INT2211)</span>
+          <span class="subj-short">CSDL</span><span class="subj-full">🗄️ CSDL</span>
         </button>
         <button type="button" class="subj-btn" data-subject="xstk" aria-pressed="false">
-          <span class="subj-short">XSTK</span><span class="subj-full">📊 XSTK (MAT1052)</span>
+          <span class="subj-short">XSTK</span><span class="subj-full">📊 XSTK</span>
+        </button>
+        <button type="button" class="subj-btn" data-subject="dsa" aria-pressed="false">
+          <span class="subj-short">CTDL</span><span class="subj-full">⚡ CTDL&amp;GT</span>
         </button>
       </div>
 
@@ -53,8 +56,9 @@
       <button id="btn-close-nav" class="mobile-nav-close" type="button" aria-label="Đóng menu">✕</button>
     </div>
     <div class="mobile-subject-bar" role="group" aria-label="Chuyển môn học trên điện thoại">
-      <button type="button" class="subj-btn-mobile active" data-subject="csdl" aria-pressed="true">🗄️ CSDL (INT2211)</button>
-      <button type="button" class="subj-btn-mobile" data-subject="xstk" aria-pressed="false">📊 XSTK (MAT1052)</button>
+      <button type="button" class="subj-btn-mobile active" data-subject="csdl" aria-pressed="true">🗄️ CSDL</button>
+      <button type="button" class="subj-btn-mobile" data-subject="xstk" aria-pressed="false">📊 XSTK</button>
+      <button type="button" class="subj-btn-mobile" data-subject="dsa" aria-pressed="false">⚡ CTDL</button>
     </div>
     <div class="nav-tabs" id="nav-tabs-csdl" role="tablist">
       <button class="nav-tab" role="tab" id="tab-lectures" aria-selected="true" aria-controls="view-lectures" data-view="lectures">
@@ -97,6 +101,23 @@
       </button>
       <button class="xnav-tab nav-tab" role="tab" id="xtab-cheatsheet" aria-selected="false" aria-controls="xview-cheatsheet" data-xview="x-cheatsheet">
         6. Sổ Tay &amp; Python
+      </button>
+    </div>
+    <div class="nav-tabs nav-tabs-hidden" id="nav-tabs-dsa" role="tablist">
+      <button class="dnav-tab nav-tab" role="tab" id="dtab-lectures" aria-selected="true" aria-controls="dview-lectures" data-dview="d-lectures">
+        1. Bài Giảng (12 Bài)
+      </button>
+      <button class="dnav-tab nav-tab" role="tab" id="dtab-quiz" aria-selected="false" aria-controls="dview-quiz" data-dview="d-quiz">
+        2. Luyện Trắc Nghiệm
+      </button>
+      <button class="dnav-tab nav-tab" role="tab" id="dtab-exam" aria-selected="false" aria-controls="dview-exam" data-dview="d-exam">
+        3. Thi Thử 75p / 90p
+      </button>
+      <button class="dnav-tab nav-tab" role="tab" id="dtab-lab" aria-selected="false" aria-controls="dview-lab" data-dview="d-lab">
+        4. Mô Phỏng Trực Quan
+      </button>
+      <button class="dnav-tab nav-tab" role="tab" id="dtab-cheatsheet" aria-selected="false" aria-controls="dview-cheatsheet" data-dview="d-cheatsheet">
+        5. Sổ Tay Độ Phức Tạp
       </button>
     </div>
     <div class="mobile-nav-footer">
@@ -958,6 +979,333 @@
     </section>
   </main>
 
+  <!-- ==================== SUBJECT 3: CTDL&GT (INT2210 / CS1081) ==================== -->
+  <main class="container" id="subject-dsa" style="display:none;">
+    <!-- DSA VIEW 1: 12 DETAILED LESSONS (1 UNIT = 1 VISUAL EXAMPLE) -->
+    <section id="dview-lectures" class="dview-panel active" role="tabpanel" aria-labelledby="dtab-lectures">
+      <div class="teacher-banner">
+        <div class="teacher-avatar dsa-avatar" aria-hidden="true">CTDL</div>
+        <div>
+          <h2>Phòng Tự Học Cấu Trúc Dữ Liệu &amp; Giải Thuật UET (INT2210 / CS1081)</h2>
+          <p>
+            Trọn bộ <strong>12 bài giảng chi tiết đầy đủ mọi đơn vị kiến thức</strong> theo đúng Đề cương ôn thi cuối kỳ (<em>Algorithms 4th — Sedgewick &amp; Princeton COS226</em>):
+            <strong>mỗi đơn vị lý thuyết đi kèm 1 ví dụ trực quan có bảng trạng thái, vết chạy từng bước</strong> (từ Độ phức tạp &amp; Bộ nhớ 64-bit, Stack/Queue, 6 thuật toán Sort, Binary Heap, BST, AVL &amp; 2-3/Red-Black, Hash Table đến Đồ thị DFS/BFS, Topo, MST &amp; Dijkstra/DAG/Bellman–Ford)!
+          </p>
+        </div>
+      </div>
+
+      <div class="lecture-layout">
+        <aside class="sidebar-card" id="d-lecture-sidebar" aria-label="Danh mục 12 bài giảng CTDL&GT">
+          <button type="button" class="mobile-drawer-toggle" id="btn-toggle-dlesson-nav" aria-expanded="false" aria-controls="dlesson-nav-body">
+            <span>📚 Danh mục 12 bài CTDL&amp;GT (<span id="mobile-cur-dlesson">Bài 1</span>)</span>
+            <span class="drawer-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="sidebar-body" id="dlesson-nav-body">
+            <div class="progress-box">
+              <div class="progress-head">
+                <span>Tiến độ CTDL&amp;GT</span>
+                <span id="d-progress-text">0 / 12 bài</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="d-progress-bar">
+                <div class="progress-fill" id="d-progress-fill"></div>
+              </div>
+            </div>
+            <div id="d-lesson-nav"></div>
+          </div>
+        </aside>
+
+        <article class="lesson-article" id="d-lesson-content" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- DSA VIEW 2: PRACTICE QUIZ ROOM (120 QUESTIONS) -->
+    <section id="dview-quiz" class="dview-panel" role="tabpanel" aria-labelledby="dtab-quiz">
+      <div class="teacher-banner">
+        <div class="teacher-avatar dsa-avatar" aria-hidden="true">Luyện TN</div>
+        <div>
+          <h2>Phòng Luyện Trắc Nghiệm CTDL&amp;GT — Chuẩn COS226 &amp; UET (120 Câu)</h2>
+          <p>
+            Tổng hợp <strong>62 câu chuyên sâu từ hệ thống COS226 &amp; đề thi UET</strong> (gồm toàn bộ bẫy Đúng/Sai, tính bộ nhớ 64-bit, nhận diện vết chạy Sort, chọn CTDL tối ưu) cùng <strong>58 câu ôn tập 12 bài giảng</strong>. Chấm tức thì, giải thích từng bước và gom câu sai để ôn lại!
+          </p>
+        </div>
+      </div>
+
+      <div class="practice-stats-bar" id="dq-stats-bar">
+        <div class="pstat-main">
+          <span>📊 Tiến độ CTDL: <strong id="dq-stat-total">0 / 120 câu đã làm</strong></span>
+          <span class="pill pill-navy" id="dq-stat-cos">🎓 COS226/UET: 0 / 62</span>
+          <span class="pill pill-ok" id="dq-stat-right">Đúng: 0</span>
+          <span class="pill pill-red" id="dq-stat-wrong">Đang sai: 0</span>
+          <span class="pill pill-warn" id="dq-stat-streak">🔥 Chuỗi đúng: 0</span>
+        </div>
+        <div class="pstat-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="dq-btn-comp-only">⏱ Chuyên đề Độ phức tạp &amp; Bộ nhớ</button>
+          <button type="button" class="btn btn-danger btn-sm" id="dq-btn-wrong-only">🎯 Ôn câu làm sai (0)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="dq-btn-reset">↺ Xóa thống kê</button>
+        </div>
+      </div>
+
+      <div class="card pm-config-card">
+        <div class="practice-filter-bar pm-filters">
+          <div class="form-group">
+            <label for="dq-filter-mode">Chế độ luyện tập</label>
+            <select id="dq-filter-mode" class="select-input">
+              <option value="all">Luyện toàn bộ theo thứ tự chủ đề</option>
+              <option value="sprint10">Đề luyện nhanh 10 câu (ngẫu nhiên)</option>
+              <option value="sprint20">Đề luyện nhanh 20 câu (ngẫu nhiên)</option>
+              <option value="sprint30">Đề luyện nhanh 30 câu (ngẫu nhiên)</option>
+              <option value="wrong">🎯 Chỉ ôn các câu đang làm sai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dq-filter-part">Phạm vi kiến thức</label>
+            <select id="dq-filter-part" class="select-input">
+              <option value="all">Tất cả 12 bài CTDL&amp;GT</option>
+              <option value="p1">Phần I: Độ phức tạp, Stack/Queue &amp; UF</option>
+              <option value="p2">Phần II: Sắp xếp &amp; Hàng đợi ưu tiên (Heap)</option>
+              <option value="p3">Phần III: BST, Cây cân bằng &amp; Bảng băm</option>
+              <option value="p4">Phần IV: Đồ thị, Topo, MST &amp; Đường ngắn nhất</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dq-filter-cat">Loại câu hỏi</label>
+            <select id="dq-filter-cat" class="select-input">
+              <option value="all">Tất cả (Lý thuyết + Độ phức tạp + Áp dụng + Bài giảng)</option>
+              <option value="theory">📖 Chỉ Lý thuyết &amp; Đúng/Sai COS226</option>
+              <option value="complexity">⏱ Chỉ Độ phức tạp &amp; Bộ nhớ 64-bit</option>
+              <option value="apply">⚙️ Chỉ Áp dụng &amp; Chọn CTDL / Thuật toán</option>
+              <option value="lecture">📝 Chỉ câu ôn cuối 12 bài giảng</option>
+            </select>
+          </div>
+        </div>
+        <div class="pm-config-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="dq-btn-start">🎲 Bắt đầu / Trộn bộ câu hỏi</button>
+          <span class="pm-pool-hint" id="dq-pool-hint">Khớp 120 câu hỏi</span>
+        </div>
+      </div>
+
+      <div id="dq-session-wrap"></div>
+    </section>
+
+    <!-- DSA VIEW 3: 75p / 90p EXAM ROOM WITH REAL DETERMINISTIC AUTO-GRADER -->
+    <section id="dview-exam" class="dview-panel" role="tabpanel" aria-labelledby="dtab-exam">
+      <div id="dexam-lobby">
+        <div class="teacher-banner">
+          <div class="teacher-avatar dsa-avatar" aria-hidden="true">Thi Thử</div>
+          <div>
+            <h2>Phòng Thi Thử CTDL&amp;GT UET — Chuẩn Đề Cương 2026 (Tự Chấm Chuẩn Xác!)</h2>
+            <p>
+              Thiết kế bám sát 100% <strong>Hướng dẫn ôn thi cuối kỳ (DSA_On_Thi.pdf)</strong>: hỗ trợ 2 chế độ giờ thi thật (<strong>90 phút hệ INT 4 tín chỉ</strong> &amp; <strong>75 phút hệ UET.CS 3 tín chỉ</strong>), cấu trúc <strong>6 câu lớn = 10.0 điểm</strong> đúng tỷ lệ <em>(Nhớ + Hiểu) 60% → Áp dụng 30% → Phân tích &amp; Thiết kế 10%</em>.
+            </p>
+            <p>
+              <strong>Cơ chế tự chấm thật (Deterministic Grader):</strong> Tự chạy mô phỏng kiểm chứng chính xác từng phần tử mảng Heap, phép duyệt BST (kể cả xóa nút 2 con), từng ô bảng băm Linear Probing, <strong>kiểm tra toán học MỌI thứ tự Tô pô hợp lệ</strong> và <strong>kiểm tra Union-Find cho MỌI cây khung MST hợp lệ</strong> — báo chính xác vị trí/cạnh sai nếu bạn làm lệch!
+            </p>
+          </div>
+        </div>
+
+        <div class="bank-stats-bar">
+          <span>📚 Ngân hàng CTDL&amp;GT: <strong id="dstat-exam-count">6 đề chuẩn 2026</strong> · <strong id="dstat-q-count">36 câu chuyên biệt (6 mảng)</strong></span>
+          <span class="pill pill-ok">🤖 Tự chấm thật Heap · BST · Hash · Topo · MST · Dijkstra · Mã giả</span>
+        </div>
+
+        <div class="random-exam-box" aria-label="Bộ trộn đề thi CTDL&GT ngẫu nhiên">
+          <div class="random-exam-head">
+            <div>
+              <span class="pill pill-red">46.656 tổ hợp đề chuẩn 10.0đ</span>
+              <h3 style="margin:0.45rem 0 0.25rem;color:var(--uet-navy);">🎲 Máy Trộn Đề Thi CTDL&amp;GT Ngẫu Nhiên &amp; Chọn Hệ Thi (75p / 90p)</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">
+                Tự động bốc 1 câu từ mỗi trong 6 mảng (Độ phức tạp &amp; Bộ nhớ → 5 Đúng/Sai COS226 → Điền mã giả → Chạy tay CTDL → Chạy tay Đồ thị → Thiết kế Ứng dụng 4 bước) thành đề mới đúng 10.0 điểm!
+              </p>
+            </div>
+          </div>
+
+          <div class="random-controls-grid xrand-grid">
+            <div class="form-group">
+              <label for="drand-minutes">Thời lượng thi theo hệ đào tạo (chuẩn DSA_On_Thi.pdf)</label>
+              <select id="drand-minutes" class="select-input">
+                <option value="90" selected>90 phút — Lớp INT (4 tín chỉ)</option>
+                <option value="75">75 phút — Lớp UET.CS (3 tín chỉ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="random-actions-row">
+            <button type="button" id="btn-start-drand-exam" class="btn btn-danger">🎲 Tạo &amp; Bắt Đầu Đề Trộn Mới</button>
+            <div id="drand-history-wrap" class="history-chips"></div>
+          </div>
+        </div>
+
+        <h3 style="margin:1.35rem 0 0.25rem;color:var(--uet-navy);font-size:1.12rem;">📋 Bộ 6 Đề Thi Thử Cố Định (Chuẩn Đề Cương 2026 · Luyện từ Đề 01 đến Đề 06)</h3>
+        <div class="exam-lobby-grid" id="dexam-cards"></div>
+      </div>
+
+      <div id="dexam-active" style="display:none;">
+        <div class="exam-header-sticky">
+          <div>
+            <strong id="dexam-active-title" style="color:var(--uet-navy);font-size:1.05rem;"></strong>
+            <div style="font-size:0.84rem;color:var(--text-secondary);" id="dexam-active-subtitle"></div>
+          </div>
+          <div class="exam-sticky-actions">
+            <div class="timer-box" id="dexam-timer" aria-live="off">90:00</div>
+            <button type="button" id="btn-toggle-dexam-palette" class="btn btn-secondary btn-sm mobile-only-btn" aria-expanded="false">🗺️ Phiếu 6 câu</button>
+            <button type="button" id="btn-dexam-pause" class="btn btn-secondary btn-sm">Tạm dừng</button>
+            <button type="button" id="btn-dexam-submit" class="btn btn-danger btn-sm">Nộp bài &amp; Tự chấm</button>
+            <button type="button" id="btn-dexam-exit" class="btn btn-secondary btn-sm">Về sảnh đề</button>
+          </div>
+        </div>
+
+        <div id="dexam-result-banner" style="display:none;"></div>
+
+        <div class="exam-workspace">
+          <div id="dexam-questions-container"></div>
+          <aside class="exam-palette" id="dexam-palette" aria-label="Phiếu điều hướng 6 câu đề thi CTDL">
+            <h4 style="margin:0 0 0.25rem;color:var(--uet-navy);">Phiếu 6 câu (10.0 điểm)</h4>
+            <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">Bấm số câu để nhảy nhanh</p>
+            <div class="palette-grid dexam-palette-grid" id="dexam-palette-grid"></div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.25rem;">
+              <span>⬜ Chưa đủ ý &nbsp; 🟦 Đã làm đủ</span>
+              <span>🟨 Đánh dấu xem lại</span>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border-light);margin:0.85rem 0;" />
+            <div style="font-size:0.84rem;color:var(--text-primary);" id="dexam-palette-stats"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- DSA VIEW 4: 4 INTERACTIVE VISUALIZERS -->
+    <section id="dview-lab" class="dview-panel" role="tabpanel" aria-labelledby="dtab-lab">
+      <div class="teacher-banner">
+        <div class="teacher-avatar dsa-avatar" aria-hidden="true">Mô Phỏng</div>
+        <div>
+          <h2>4 Phòng Mô Phỏng Trực Quan CTDL&amp;GT — Tự Nhập Số &amp; Xem Vết Chạy Từng Bước</h2>
+          <p>
+            Kiểm chứng ngay bài chạy tay của bạn: xem từng bước đổi chỗ của <strong>Sort / Quicksort Partition / Heapsort</strong>, tương tác <strong>Insert / DelMax trên Max-Heap &amp; duyệt BST</strong>, so sánh <strong>Separate Chaining vs Linear Probing</strong>, và chạy <strong>BFS / DFS / Kruskal MST / Dijkstra</strong> trên đồ thị thật!
+          </p>
+        </div>
+      </div>
+
+      <!-- Tool 1: Sorting Visualizer -->
+      <div class="card">
+        <h3>Công cụ 1: Mô Phỏng Vết Chạy Thuật Toán Sắp Xếp (Bài 4–6)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dlab-sort-alg">Thuật toán</label>
+            <select id="dlab-sort-alg" class="select-input">
+              <option value="quick-partition">Quicksort — Phân hoạch đầu tiên (pivot = a[0])</option>
+              <option value="selection">Selection Sort (vết từng bước i)</option>
+              <option value="insertion">Insertion Sort (vết từng bước i)</option>
+              <option value="heapsort">Heapsort (Build Max-Heap + Sortdown)</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:2;">
+            <label for="dlab-sort-arr">Mảng số nguyên (mặc định: mảng Đề CK2 2025–2026)</label>
+            <input id="dlab-sort-arr" class="text-input" type="text" value="40, 20, 10, 80, 60, 50, 7, 30, 100" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="dlab-btn-sort" style="margin-bottom:0.75rem;">Chạy từng bước &amp; Đếm so sánh</button>
+        <div id="dlab-sort-out"></div>
+      </div>
+
+      <!-- Tool 2: Binary Heap & BST Lab -->
+      <div class="card">
+        <h3>Công cụ 2: Phòng Thử Binary Max-Heap (Insert/DelMax) &amp; Cây BST (Bài 6–7)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dlab-heap-val">Giá trị Insert vào Max-Heap</label>
+            <input id="dlab-heap-val" class="text-input" type="number" value="8" />
+          </div>
+          <div class="form-group" style="flex:2;">
+            <label for="dlab-bst-keys">Chuỗi khóa chèn vào BST (mặc định: Đề CK1 2025–2026)</label>
+            <input id="dlab-bst-keys" class="text-input" type="text" value="80, 20, 40, 30, 10, 100, 70, 90, 60, 50" />
+          </div>
+          <div class="form-group">
+            <label for="dlab-bst-del">Xóa 1 khóa BST (tùy chọn)</label>
+            <input id="dlab-bst-del" class="text-input" type="text" placeholder="vd: 20" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="dlab-btn-h-ins">+ Heap insert()</button>
+          <button type="button" class="btn btn-danger btn-sm" id="dlab-btn-h-del">− Heap delMax()</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="dlab-btn-h-reset">↺ Reset Heap mẫu</button>
+          <button type="button" class="btn btn-ok btn-sm" id="dlab-btn-bst">Dựng &amp; Duyệt BST</button>
+        </div>
+        <div id="dlab-hb-out"></div>
+      </div>
+
+      <!-- Tool 3: Hash Table Lab -->
+      <div class="card">
+        <h3>Công cụ 3: Bảng Băm — So Sánh Separate Chaining vs Linear Probing (Bài 9)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dlab-hash-m">Kích thước bảng M (h(k) = k mod M)</label>
+            <input id="dlab-hash-m" class="text-input" type="number" min="3" max="23" value="11" />
+          </div>
+          <div class="form-group" style="flex:3;">
+            <label for="dlab-hash-keys">Chuỗi khóa nguyên chèn lần lượt (mặc định: Đề CK1 2024–2025)</label>
+            <input id="dlab-hash-keys" class="text-input" type="text" value="34, 45, 14, 11, 0, 28, 22, 78, 20, 5, 33" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="dlab-btn-hash" style="margin-bottom:0.75rem;">Băm &amp; So sánh xung đột</button>
+        <div id="dlab-hash-out"></div>
+      </div>
+
+      <!-- Tool 4: Graph Lab -->
+      <div class="card">
+        <h3>Công cụ 4: Phòng Chạy Đồ Thị — BFS, DFS, Kruskal MST &amp; Dijkstra (Bài 10–12)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem;">
+          <button type="button" class="btn btn-secondary btn-sm dlab-g-preset" data-preset="ck2">Đề CK2 2025–2026 (6 đỉnh)</button>
+          <button type="button" class="btn btn-secondary btn-sm dlab-g-preset" data-preset="bai43">Bài 1 Chủ đề 4.3 (8 đỉnh)</button>
+          <button type="button" class="btn btn-secondary btn-sm dlab-g-preset" data-preset="heli">Đảo trực thăng CK1 24-25</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:2;">
+            <label for="dlab-g-edges">Danh sách cạnh vô hướng (mỗi dòng: <code>u v w</code>)</label>
+            <textarea id="dlab-g-edges" class="essay-area" style="min-height:110px;">A B 4
+A C 2
+B C 1
+B D 5
+C D 8
+C E 10
+D E 2
+D F 6
+E F 3</textarea>
+          </div>
+          <div class="form-group">
+            <label for="dlab-g-src">Đỉnh xuất phát</label>
+            <input id="dlab-g-src" class="text-input" type="text" value="A" />
+            <button type="button" class="btn btn-primary btn-sm" id="dlab-btn-graph" style="margin-top:0.65rem;width:100%;">Chạy BFS · DFS · MST · Dijkstra</button>
+          </div>
+        </div>
+        <div id="dlab-g-out" style="margin-top:0.75rem;"></div>
+      </div>
+    </section>
+
+    <!-- DSA VIEW 5: CHEATSHEET -->
+    <section id="dview-cheatsheet" class="dview-panel" role="tabpanel" aria-labelledby="dtab-cheatsheet">
+      <div class="teacher-banner">
+        <div class="teacher-avatar dsa-avatar" aria-hidden="true">Sổ Tay</div>
+        <div>
+          <h2>Sổ Tay Độ Phức Tạp, Mẫu 4 Bước Ứng Dụng &amp; 15 Bẫy Cuối Kỳ CTDL&amp;GT</h2>
+          <p>
+            Tra cứu trong 2 giây toàn bộ bảng so sánh độ phức tạp (Sort, Heap, BST/AVL/LLRB, Hash, Đồ thị), quy tắc tính byte 64-bit, 5 mẫu giải bài toán thiết kế ứng dụng và 15 cái bẫy Đúng/Sai kinh điển!
+          </p>
+        </div>
+      </div>
+
+      <div class="handbook-toolbar">
+        <div class="subtab-group" role="tablist" aria-label="Chọn mục sổ tay CTDL">
+          <button type="button" class="btn btn-primary btn-sm dcs-tab" data-dcs="tables">A. 4 Bảng Độ Phức Tạp &amp; Bộ Nhớ</button>
+          <button type="button" class="btn btn-secondary btn-sm dcs-tab" data-dcs="templates">B. 5 Mẫu Giải Bài Ứng Dụng (4 Bước)</button>
+          <button type="button" class="btn btn-secondary btn-sm dcs-tab" data-dcs="traps">C. 15 Bẫy Đúng/Sai Kinh Điển</button>
+        </div>
+        <input id="dcs-search" class="text-input hb-search" type="search" placeholder="Tra nhanh (vd: Heapsort, LLRB, Linear Probing, Dijkstra, Kruskal, 64-bit...)" aria-label="Tìm trong sổ tay CTDL" />
+      </div>
+
+      <div id="dcs-content"></div>
+    </section>
+  </main>
+
   <script src="data/lectures.js"></script>
   <script src="data/exams.js"></script>
   <script src="data/exams-more-1.js"></script>
@@ -976,5 +1324,12 @@
   <script src="data/xstk-samples.js"></script>
   <script src="data/xstk-cheatsheet.js"></script>
   <script src="xstk.js"></script>
+  <script src="data/dsa-grader.js"></script>
+  <script src="data/dsa-lectures-1.js"></script>
+  <script src="data/dsa-lectures-2.js"></script>
+  <script src="data/dsa-quiz.js"></script>
+  <script src="data/dsa-exams.js"></script>
+  <script src="data/dsa-cheatsheet.js"></script>
+  <script src="dsa.js"></script>
 </body>
 </html>

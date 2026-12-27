@@ -2652,8 +2652,8 @@ pre.code-block {
   }
 
   .subj-btn {
-    padding: 0.3rem 0.52rem;
-    font-size: 0.76rem;
+    padding: 0.28rem 0.42rem;
+    font-size: 0.72rem;
   }
 
   .subj-btn .subj-full {
@@ -2666,8 +2666,8 @@ pre.code-block {
 
   .mobile-subject-bar {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
     padding: 0.65rem 0.65rem 0.55rem;
     background: #F1F5F9;
     border-bottom: 1px solid var(--border-light);
@@ -3197,4 +3197,44 @@ pre.code-block {
   .xexam-palette-grid {
     grid-template-columns: repeat(5, 1fr);
   }
+}
+
+
+/* ---------- Subject 3: CTDL&GT (INT2210 / CS1081) ---------- */
+.dview-panel {
+  display: none;
+}
+
+.dview-panel.active {
+  display: block;
+}
+
+.dsa-avatar {
+  background: linear-gradient(135deg, #065F46, #0D9488);
+}
+
+.dfill-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.dfill-row {
+  background: #F8FAFC;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dfill-row label {
+  font-size: 0.88rem;
+  color: var(--uet-navy);
+}
+
+.dexam-palette-grid {
+  grid-template-columns: repeat(3, 1fr);
 }

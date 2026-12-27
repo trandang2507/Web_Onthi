@@ -164,7 +164,7 @@
     }
 
     function handleResetProgress() {
-      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu (cả CSDL & XSTK) không?")) {
+      if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ bài đã học, phòng luyện và điểm thi thử đã lưu (CSDL, XSTK & CTDL&GT) không?")) {
         state.completedLessons = [];
         state.bestScores = {};
         state.randomHistory = [];
@@ -177,6 +177,9 @@
         }
         if (window.XSTK_APP && window.XSTK_APP.resetAll) {
           window.XSTK_APP.resetAll();
+        }
+        if (window.DSA_APP && window.DSA_APP.resetAll) {
+          window.DSA_APP.resetAll();
         }
         setMobileNavOpen(false, false);
       }
@@ -240,21 +243,25 @@
   }
 
   function switchSubject(subj) {
-    const target = subj === "xstk" ? "xstk" : "csdl";
+    const target = subj === "xstk" ? "xstk" : subj === "dsa" ? "dsa" : "csdl";
     try { localStorage.setItem("uet_active_subject_v1", target); } catch (_) {}
 
     const csdlMain = document.getElementById("subject-csdl");
     const xstkMain = document.getElementById("subject-xstk");
+    const dsaMain = document.getElementById("subject-dsa");
     const csdlNav = document.getElementById("nav-tabs-csdl");
     const xstkNav = document.getElementById("nav-tabs-xstk");
+    const dsaNav = document.getElementById("nav-tabs-dsa");
     const titleEl = document.getElementById("brand-title");
     const subEl = document.getElementById("brand-sub");
     const mobileCur = document.getElementById("mobile-cur-view");
 
     if (csdlMain) csdlMain.style.display = target === "csdl" ? "block" : "none";
     if (xstkMain) xstkMain.style.display = target === "xstk" ? "block" : "none";
+    if (dsaMain) dsaMain.style.display = target === "dsa" ? "block" : "none";
     if (csdlNav) csdlNav.classList.toggle("nav-tabs-hidden", target !== "csdl");
     if (xstkNav) xstkNav.classList.toggle("nav-tabs-hidden", target !== "xstk");
+    if (dsaNav) dsaNav.classList.toggle("nav-tabs-hidden", target !== "dsa");
 
     document.querySelectorAll(".subj-btn, .subj-btn-mobile").forEach((b) => {
       const active = b.dataset.subject === target;
@@ -263,12 +270,19 @@
     });
 
     if (target === "xstk") {
-      document.title = "Phòng Ôn Thi XSTK UET (MAT1052) — 14 Tuần Dễ Hiểu & Đề Mẫu Không Máy Tính";
+      document.title = "Phòng Ôn Thi XSTK UET (MAT1052) — 14 Tuần Dễ Hiểu & Thi Thử 90p";
       if (titleEl) titleEl.textContent = "Phòng Học & Ôn Thi Xác Suất Thống Kê (MAT1052)";
       if (subEl) subEl.textContent = "Học phần Xác suất thống kê (MAT1052) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN) · 14 Tuần trọng tâm";
       if (window.XSTK_APP && window.XSTK_APP.ensureInit) window.XSTK_APP.ensureInit();
       const activeX = document.querySelector('#nav-tabs-xstk .xnav-tab[aria-selected="true"]');
       if (mobileCur && activeX) mobileCur.textContent = "XSTK · " + activeX.textContent.trim();
+    } else if (target === "dsa") {
+      document.title = "Phòng Ôn Thi CTDL&GT UET (INT2210 / CS1081) — 12 Bài Chi Tiết & Tự Chấm Chuẩn Xác";
+      if (titleEl) titleEl.textContent = "Phòng Học & Ôn Thi Cấu Trúc Dữ Liệu & Giải Thuật (INT2210)";
+      if (subEl) subEl.textContent = "Học phần Cấu trúc dữ liệu và Giải thuật (INT2210 / CS1081) — Khoa CNTT, ĐH Công nghệ (ĐHQGHN)";
+      if (window.DSA_APP && window.DSA_APP.ensureInit) window.DSA_APP.ensureInit();
+      const activeD = document.querySelector('#nav-tabs-dsa .dnav-tab[aria-selected="true"]');
+      if (mobileCur && activeD) mobileCur.textContent = "CTDL · " + activeD.textContent.trim();
     } else {
       document.title = "Phòng Ôn Thi CSDL UET (INT2211) — Chương 3 & Chương 4";
       if (titleEl) titleEl.textContent = "Phòng Học & Ôn Thi Cơ Sở Dữ Liệu (INT2211)";
@@ -1966,14 +1980,17 @@
     if (window.XSTK_APP && window.XSTK_APP.ensureInit) {
       window.XSTK_APP.ensureInit();
     }
-    // Restore subject from URL hash (#xstk / #csdl) or localStorage
+    if (window.DSA_APP && window.DSA_APP.ensureInit) {
+      window.DSA_APP.ensureInit();
+    }
+    // Restore subject from URL hash (#csdl / #xstk / #dsa) or localStorage
     let initSubj = "csdl";
     try {
       const h = (location.hash || "").replace("#", "").toLowerCase();
-      if (h === "xstk" || h === "csdl") initSubj = h;
+      if (h === "xstk" || h === "csdl" || h === "dsa") initSubj = h;
       else {
         const saved = localStorage.getItem("uet_active_subject_v1");
-        if (saved === "xstk" || saved === "csdl") initSubj = saved;
+        if (saved === "xstk" || saved === "csdl" || saved === "dsa") initSubj = saved;
       }
     } catch (_) {}
     switchSubject(initSubj);
