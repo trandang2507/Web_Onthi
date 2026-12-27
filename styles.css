@@ -3283,6 +3283,14 @@ tr.row-bad td {
   color: var(--err-text);
 }
 
+.ddes-code-area {
+  min-height: 145px;
+  font-family: var(--font-mono);
+  font-size: 0.89rem;
+  line-height: 1.5;
+  tab-size: 4;
+}
+
 
 /* ---------- Exam Structure Card (All 3 Subjects) ---------- */
 .exam-struct-card {

@@ -451,51 +451,115 @@
     };
   }
 
-  // -------------------- 8. Strict Structural Pseudocode Grader --------------------
+  // -------------------- 8. Strict Structural Code (Java/C++/Python) & Pseudocode Grader --------------------
+  function stripComments(raw) {
+    return String(raw || "")
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/\/\/[^\n\r]*/g, " ")
+      .replace(/(^|\s)#[^\n\r]*/g, "$1 ");
+  }
+
+  function detectAlgoFormat(raw) {
+    const src = String(raw || "");
+    const javaScore = [
+      /\b(?:public|private|protected)\s+(?:static\s+)?(?:void|int|double|boolean|long|class|List|Map|Set|Queue|Deque|Key|\w+\[\])/i,
+      /\bnew\s+(?:PriorityQueue|ArrayDeque|LinkedList|ArrayList|TreeSet|TreeMap|HashSet|HashMap|Stack|Queue|UF|WeightedQuickUnionUF|MinPQ|IndexMinPQ|int\[|double\[|boolean\[)/,
+      /\b(?:Arrays\.(?:sort|fill)|Collections\.sort|Math\.(?:max|min|round|sqrt)|Integer\.MAX_VALUE|Double\.POSITIVE_INFINITY|Comparator\.)/,
+      /\b(?:List|Queue|Deque|PriorityQueue|TreeSet|TreeMap|Set|Map)<[^>]+>/,
+      /\b(?:int|double|boolean|long|char)\[\]\s*\w+/
+    ].filter((re) => re.test(src)).length;
+
+    if (javaScore >= 1) {
+      return { id: "java", label: "☕ Code Java" };
+    }
+    const otherCode = /\b(?:def\s+\w+\s*\(|import\s+heapq|from\s+collections|vector<|priority_queue<|#include|std::)\b/.test(src);
+    if (otherCode) {
+      return { id: "code", label: "💻 Code (C++ / Python)" };
+    }
+    return { id: "pseudo", label: "📝 Mã giả (Pseudocode)" };
+  }
+
+  function checkBracketBalance(codeOnly) {
+    let curly = 0, paren = 0;
+    for (let i = 0; i < codeOnly.length; i++) {
+      const ch = codeOnly[i];
+      if (ch === "{") curly++;
+      else if (ch === "}") curly--;
+      else if (ch === "(") paren++;
+      else if (ch === ")") paren--;
+    }
+    const notes = [];
+    if (curly !== 0) notes.push(`dấu ngoặc nhọn { } chưa cân bằng (lệch ${Math.abs(curly)})`);
+    if (paren !== 0) notes.push(`dấu ngoặc tròn ( ) chưa cân bằng (lệch ${Math.abs(paren)})`);
+    return notes;
+  }
+
+  function matchRule(rule, fullNorm, codeNorm, rawOrig) {
+    const anyHit = (rule.any || []).some((tok) => {
+      const t = foldVi(tok);
+      return fullNorm.includes(t) || codeNorm.includes(t);
+    });
+    if (anyHit) return true;
+    const patHit = (rule.patterns || []).some((re) => re.test(fullNorm) || re.test(codeNorm) || re.test(rawOrig));
+    return patHit;
+  }
+
   function gradeDesignPseudo(studentRaw, spec) {
     const raw = String(studentRaw || "").trim();
-    const norm = foldVi(raw).replace(/\s+/g, " ");
+    const fullNorm = foldVi(raw).replace(/\s+/g, " ");
+    const codeOnly = stripComments(raw);
+    const codeNorm = foldVi(codeOnly).replace(/\s+/g, " ");
+    const format = detectAlgoFormat(raw);
     const minLen = spec.minLen || 30;
-    if (norm.length < minLen) {
+
+    if (fullNorm.length < minLen) {
       return {
         ok: false,
         ratio: 0,
+        format,
         matched: [],
         missed: (spec.mustGroups || []).map((g) => g.label),
-        msg: `Mã giả / ý tưởng quá ngắn (${norm.length} ký tự, cần trình bày rõ các bước thuật toán ≥ ${minLen} ký tự).`
+        traps: [],
+        syntaxNotes: [],
+        msg: `Bài viết quá ngắn (${fullNorm.length} ký tự, cần trình bày rõ các bước bằng Code Java hoặc Mã giả ≥ ${minLen} ký tự).`
       };
     }
 
-    // Check forbidden naive/wrong patterns if any
+    // Check forbidden naive/wrong patterns ONLY on comment-stripped code (or full text if spec.checkComments)
     const traps = [];
     (spec.forbid || []).forEach((f) => {
-      const hit = f.any.some((tok) => norm.includes(foldVi(tok)));
-      if (hit) traps.push(f.msg);
+      const targetStr = f.codeOnly === false ? fullNorm : codeNorm;
+      const hitAny = (f.any || []).some((tok) => targetStr.includes(foldVi(tok)));
+      const hitPat = (f.patterns || []).some((re) => re.test(targetStr) || re.test(codeOnly));
+      if (hitAny || hitPat) traps.push(f.msg);
     });
 
     const groups = spec.mustGroups || [];
     const matched = [];
     const missed = [];
     groups.forEach((g) => {
-      const ok = g.any.some((tok) => norm.includes(foldVi(tok)));
-      if (ok) matched.push(g.label);
+      if (matchRule(g, fullNorm, codeNorm, raw)) matched.push(g.label);
       else missed.push(g.label);
     });
 
+    const syntaxNotes = format.id !== "pseudo" ? checkBracketBalance(codeOnly) : [];
+
     let ratio = groups.length ? matched.length / groups.length : 0;
-    if (traps.length) ratio = Math.max(0, ratio - 0.4);
+    if (traps.length) ratio = Math.max(0, ratio - 0.4 * traps.length);
     ratio = Math.round(ratio * 100) / 100;
 
     return {
       ok: missed.length === 0 && traps.length === 0,
       ratio,
+      format,
       matched,
       missed,
       traps,
+      syntaxNotes,
       msg:
         missed.length === 0 && traps.length === 0
-          ? `Đạt đầy đủ ${matched.length}/${groups.length} bước logic bắt buộc!`
-          : `Đạt ${matched.length}/${groups.length} bước logic.${missed.length ? " Còn thiếu: " + missed.join("; ") + "." : ""}${traps.length ? " ⚠️ Lỗi: " + traps.join("; ") : ""}`
+          ? `Đạt đầy đủ ${matched.length}/${groups.length} bước logic bắt buộc (${format.label})!`
+          : `Đạt ${matched.length}/${groups.length} bước logic (${format.label}).${missed.length ? " Còn thiếu: " + missed.join("; ") + "." : ""}${traps.length ? " ⚠️ Lỗi thuật toán: " + traps.join("; ") : ""}`
     };
   }
 

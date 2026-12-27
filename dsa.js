@@ -940,9 +940,9 @@
               <div id="dgrade-${qIdx}-s3"></div>
             </div>
             <div class="xexam-part">
-              <div class="xexam-part-head"><span class="q-num">Bước 4 · Ý tưởng &amp; Mã giả (chuẩn DSA_On_Thi.pdf)</span><span class="pill pill-navy">🤖 Chấm cấu trúc bước logic · ${q.step4.pts.toFixed(2)}đ</span></div>
+              <div class="xexam-part-head"><span class="q-num">Bước 4 · Ý tưởng &amp; Mã giả / Code Java (C++, Python)</span><span class="pill pill-navy">🤖 Chấm cả Code Java &amp; Mã giả · ${q.step4.pts.toFixed(2)}đ</span></div>
               <p class="q-prompt">${escapeHtml(q.step4.prompt)}</p>
-              <textarea class="essay-area xexam-essay-area ddes-s4" data-qidx="${qIdx}" placeholder="${escapeHtml(q.step4.placeholder)}"></textarea>
+              <textarea class="essay-area ddes-code-area ddes-s4" data-qidx="${qIdx}" spellcheck="false" placeholder="${escapeHtml(q.step4.placeholder)}"></textarea>
               <div id="dgrade-${qIdx}-s4"></div>
             </div>
           `;
@@ -1238,20 +1238,23 @@
             <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);"><strong>Giải thích:</strong> ${escapeHtml(q.step3.explain)}</p>
           </div>`;
 
-        // Step 4 (strict multi-group pseudocode check)
+        // Step 4 (strict multi-group Java / C++ / Python / Pseudocode check)
         const r4 = window.DSA_GRADER.gradeDesignPseudo(a.s4 || "", q.step4.pseudoSpec);
         const p4 = Math.round(q.step4.pts * r4.ratio * 100) / 100;
         qEarned += p4;
         const listItems = []
           .concat(r4.matched.map((m) => `<li class="ag-ok">✓ ${escapeHtml(m)}</li>`))
           .concat(r4.missed.map((m) => `<li class="ag-miss">✗ Thiếu: ${escapeHtml(m)}</li>`))
+          .concat((r4.traps || []).map((t) => `<li class="ag-miss">⚠️ ${escapeHtml(t)}</li>`))
+          .concat((r4.syntaxNotes || []).map((n) => `<li style="color:#B45309;">ℹ️ Lưu ý cú pháp: ${escapeHtml(n)}</li>`))
           .join("");
+        const fmtPill = r4.format ? `<span class="pill pill-navy">${escapeHtml(r4.format.label)}</span>` : "";
         document.getElementById(`dgrade-${qIdx}-s4`).innerHTML = `
           <div class="autograde-card ${r4.ok ? "ag-full" : p4 > 0 ? "ag-partial" : "ag-zero"}">
-            <div class="ag-head"><strong>🤖 Tự chấm cấu trúc Mã giả: ${p4.toFixed(2)} / ${q.step4.pts.toFixed(2)}đ</strong></div>
+            <div class="ag-head"><strong>🤖 Tự chấm Code Java / Mã giả: ${p4.toFixed(2)} / ${q.step4.pts.toFixed(2)}đ</strong>${fmtPill}</div>
             <p style="margin:0 0 0.35rem;font-size:0.89rem;">${escapeHtml(r4.msg)}</p>
             <ul class="ag-list">${listItems}</ul>
-            <pre class="x-py-box" style="margin-top:0.55rem;"><span class="x-py-tag">Mã giả mẫu chuẩn DSA_On_Thi.pdf</span>\n${escapeHtml(q.step4.modelPseudo)}</pre>
+            <pre class="x-py-box" style="margin-top:0.55rem;"><span class="x-py-tag">Lời giải mẫu (Mã giả / Code Java chuẩn DSA_On_Thi.pdf)</span>\n${escapeHtml(q.step4.modelPseudo)}</pre>
           </div>`;
         designEarned += qEarned;
       }

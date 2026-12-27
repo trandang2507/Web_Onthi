@@ -1600,15 +1600,31 @@ B→C: -3 |  B→D: 9  |  C→A: -2  |  D→C: 7</pre>
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn (1–2 dòng) và Mã giả đầy đủ (được phép gọi trực tiếp UF và sort):",
-      placeholder: "Trình bày ngắn gọn: tạo đồ thị, sort cạnh tăng dần, khởi tạo UF(n), count=n, vòng lặp hợp nhất đến khi count == k...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn (1–2 dòng) và Mã giả hoặc Code Java (C++, Python) đầy đủ (được phép gọi trực tiếp UF và sort):",
+      placeholder: "Chấp nhận cả Code Java (Arrays.sort/Collections.sort/PriorityQueue + UF) hoặc Mã giả: tạo đồ thị, sắp xếp cạnh tăng dần, khởi tạo UF(n), hợp nhất đến khi còn k cụm...",
       pseudoSpec: {
-        minLen: 45,
+        minLen: 40,
         mustGroups: [
-          { label: "Sắp xếp danh sách cạnh theo khoảng cách tăng dần", any: ["sort", "sap xep", "tang dan"] },
-          { label: "Dùng Union-Find (UF) quản lý n thành phần", any: ["uf", "union", "find", "connected"] },
-          { label: "Điều kiện dừng khi số cụm / count == k (hoặc > k)", any: ["count", "cum", "> k", "== k", "k"] },
-          { label: "Hợp nhất hai đỉnh chưa liên thông và giảm count", any: ["union(", "hop nhat", "count--", "count -"] }
+          {
+            label: "Sắp xếp cạnh tăng dần theo khoảng cách (hoặc dùng MinPQ / PriorityQueue)",
+            any: ["sort", "sap xep", "tang dan", "priorityqueue", "minpq", "heapq", "priority_queue"],
+            patterns: [/\b(?:arrays|collections)\.sort\b/i, /\bdelmin\s*\(|\bpoll\s*\(/i]
+          },
+          {
+            label: "Dùng Union-Find (UF / DSU / mảng parent) quản lý n thành phần",
+            any: ["uf", "union", "dsu", "disjoint", "connected", "weightedquickunion"],
+            patterns: [/\bfind\s*\(|\bparent\s*\[/i]
+          },
+          {
+            label: "Điều kiện dừng khi số thành phần == k (hoặc đã gộp n − k cạnh)",
+            any: ["count", "components", "cum", "tplt", "n - k", "n-k"],
+            patterns: [/(?:==|<=|>|!=)\s*k\b/i, /\b(?:so\s*cum|so\s*thanh\s*phan)\b/i]
+          },
+          {
+            label: "Hợp nhất 2 đỉnh chưa liên thông và cập nhật bộ đếm cụm/cạnh",
+            any: ["union(", "hop nhat", "merge(", "count--", "count -=", "components--", "parent["],
+            patterns: [/\b(?:union|unite|merge)\s*\(/i, /\b(?:count|comp\w*|cnt)\s*(?:--|-=\s*1|\+\+|\+=\s*1)/i]
+          }
         ]
       },
       modelPseudo:
@@ -1673,14 +1689,25 @@ for (Edge e : edges) {
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả (được phép gọi hàm Dijkstra(G, S) hoặc viết bước relax):",
-      placeholder: "Trình bày bước dựng danh sách kề, chạy Dijkstra từ S, tìm max distTo[] và kiểm tra trường hợp ∞ → -1...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả hoặc Code Java (được phép gọi trực tiếp Dijkstra(G, S) hoặc tự cài với PriorityQueue):",
+      placeholder: "Chấp nhận cả Code Java (PriorityQueue<int[]> / Dijkstra) hoặc Mã giả: tìm distTo[] từ S, kiểm tra đỉnh không tới được (INF / MAX_VALUE -> -1) và trả về max(distTo[])...",
       pseudoSpec: {
         minLen: 40,
         mustGroups: [
-          { label: "Sử dụng thuật toán Dijkstra từ nguồn S", any: ["dijkstra", "relax", "pq", "min-heap"] },
-          { label: "Duyệt distTo[] để kiểm tra đỉnh không tới được (∞ → -1)", any: ["inf", "vo cung", "-1", "khong den"] },
-          { label: "Lấy giá trị lớn nhất max(distTo[]) làm đáp số", any: ["max", "lon nhat"] }
+          {
+            label: "Sử dụng Dijkstra từ nguồn S (gọi trực tiếp hoặc tự cài PriorityQueue / relax)",
+            any: ["dijkstra", "relax", "priorityqueue", "priority_queue", "minpq", "indexminpq", "min-heap", "minheap", "heapq"],
+            patterns: [/\bpq\b/i, /\b(?:dist|d|distto)\s*\[\s*\w+\s*\]\s*\+\s*[^<]+<\s*(?:dist|d|distto)\s*\[/i]
+          },
+          {
+            label: "Kiểm tra đỉnh không tới được (INF / Integer.MAX_VALUE → trả về -1)",
+            any: ["inf", "max_value", "1e9", "vo cung", "-1", "khong den", "khong toi", "unreach", "positive_infinity"]
+          },
+          {
+            label: "Lấy thời gian lớn nhất max(distTo[]) làm đáp số",
+            any: ["max(", "math.max", "lon nhat", "max_val"],
+            patterns: [/\bmax\b/i, />\s*(?:ans|res|result|best|maxtime)\b/i]
+          }
         ]
       },
       modelPseudo:
@@ -1740,15 +1767,28 @@ return ans;`
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả BFS tìm số bước ngắn nhất:",
-      placeholder: "Viết mã giả dùng Queue, mảng visited/dist, duyệt 8 hướng nhảy (dr, dc), kiểm tra biên & ô cấm...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả hoặc Code Java cho BFS tìm số bước ngắn nhất:",
+      placeholder: "Chấp nhận cả Code Java (Queue/ArrayDeque/LinkedList + mảng dist/visited + 8 hướng) hoặc Mã giả BFS...",
       pseudoSpec: {
-        minLen: 45,
+        minLen: 40,
         mustGroups: [
-          { label: "Dùng Hàng đợi Queue (BFS) đẩy ô xuất phát (sr, sc)", any: ["queue", "bfs", "enqueue", "push"] },
-          { label: "Đánh dấu visited / dist để không thăm lặp ô", any: ["visited", "marked", "dist"] },
-          { label: "Duyệt 8 hướng di chuyển hợp lệ (trong biên & không bị khóa)", any: ["8", "dr", "dc", "huong", "ke", "hop le"] },
-          { label: "Trả về số bước khi gặp đích hoặc -1 khi Queue rỗng", any: ["return", "tr", "tc", "-1"] }
+          {
+            label: "Dùng Hàng đợi Queue (ArrayDeque / LinkedList / BFS) xuất phát từ (sr, sc)",
+            any: ["queue", "arraydeque", "linkedlist", "deque", "bfs", "hang doi", "enqueue", "offer(", "poll("]
+          },
+          {
+            label: "Đánh dấu mảng visited / dist để không thăm lặp lại ô",
+            any: ["visited", "marked", "dist", "seen", "da tham"]
+          },
+          {
+            label: "Duyệt 8 hướng di chuyển chữ L hợp lệ (trong biên bàn cờ & không bị khóa)",
+            any: ["dr", "dc", "dx", "dy", "dirs", "moves", "huong", "ke", "hop le", "blocked"],
+            patterns: [/-2\s*,\s*-?1|\b8\b|inboard|inbounds|>=\s*0/i]
+          },
+          {
+            label: "Trả về số bước khi gặp đích (tr, tc) hoặc trả về -1 khi không đi được",
+            any: ["return", "tr", "tc", "target", "dich", "-1"]
+          }
         ]
       },
       modelPseudo:
@@ -1817,14 +1857,33 @@ return -1;`
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả Multi-Source Dijkstra:",
-      placeholder: "Khởi tạo distTo=INF, với mọi s trong S đặt distTo[s]=0 và đẩy vào MinPQ, vòng lặp rút min & relax cạnh kề...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả hoặc Code Java cho Multi-Source Dijkstra:",
+      placeholder: "Chấp nhận cả Code Java (PriorityQueue + khởi tạo dist[s]=0 cho mọi s ∈ S hoặc siêu nguồn ảo) hoặc Mã giả...",
       pseudoSpec: {
-        minLen: 45,
+        minLen: 40,
         mustGroups: [
-          { label: "Khởi tạo dist[s] = 0 cho mọi căn cứ s ∈ S (hoặc siêu nguồn 0)", any: ["dist[s] = 0", "distto[s] = 0", "sieu nguon", "super", "for (s", "moi s"] },
-          { label: "Dùng Min-Heap / Priority Queue chạy Dijkstra 1 lần", any: ["pq", "heap", "dijkstra", "priority"] },
-          { label: "Thao tác relax cập nhật dist[w] = dist[u] + w nếu nhỏ hơn", any: ["relax", "dist[u] +", "distto[u] +", "nho hon"] }
+          {
+            label: "Khởi tạo dist[s] = 0 và đưa đồng thời MỌI căn cứ s ∈ S vào hàng đợi (hoặc nối siêu nguồn 0)",
+            any: ["sieu nguon", "super", "virtual", "moi s", "moi can cu", "moi san bay", "tat ca"],
+            patterns: [
+              /\b(?:dist|distto|d)\s*\[\s*\w+\s*\]\s*=\s*0\b/i,
+              /for\s*\([^)]*(?::|in)\s*(?:s|sources?|bases?|starts?)\b/i
+            ]
+          },
+          {
+            label: "Dùng Min-Heap / PriorityQueue chạy đúng 1 lần Dijkstra",
+            any: ["priorityqueue", "priority_queue", "minpq", "indexminpq", "heap", "dijkstra", "heapq"],
+            patterns: [/\bpq\b/i]
+          },
+          {
+            label: "Thao tác relax cập nhật dist[v] = dist[u] + w khi tìm được đường ngắn hơn",
+            any: ["relax", "nho hon", "decreasekey", "cap nhat"],
+            patterns: [
+              /\+\s*(?:w|weight|e\.\w+|edge\.\w+|cost|len|\w+\[1\])\s*<\s*(?:dist|distto|d)\s*\[/i,
+              /\b(?:dist|distto|d)\s*\[[^\]]+\]\s*\+\s*[^<)]+<\s*(?:dist|distto|d)\s*\[/i,
+              /\b(?:nd|newdist|cand)\s*<\s*(?:dist|distto|d)\s*\[/i
+            ]
+          }
         ]
       },
       modelPseudo:
@@ -1894,15 +1953,39 @@ return distTo;`
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả lớp UniStack (hai phương thức push và pop):",
-      placeholder: "Khai báo Stack (LinkedList) và BalancedBST seen; viết logic push(x) kiểm tra !seen.contains(x) và pop() không xóa khỏi seen...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả hoặc Code Java lớp UniStack (push và pop đạt O(log n) worst-case):",
+      placeholder: "Chấp nhận cả Code Java (Deque/LinkedList/Stack + TreeSet/TreeMap/AVL) hoặc Mã giả: push(x) kiểm tra chưa có trong seen rồi mới thêm; pop() không xóa khỏi seen...",
       pseudoSpec: {
-        minLen: 45,
+        minLen: 40,
         mustGroups: [
-          { label: "Dùng Stack (LinkedList) lưu thứ tự LIFO", any: ["stack", "ngan xep", "linked"] },
-          { label: "Dùng Cây cân bằng (AVL / Red-Black / TreeSet) lưu tập seen", any: ["avl", "red-black", "treeset", "can bang", "balanced", "seen"] },
-          { label: "Trong push(x): kiểm tra chưa có trong seen rồi mới thêm cả hai", any: ["contains", "chua co", "if (!", "seen.add", "seen.insert"] },
-          { label: "Trong pop(): chỉ rút từ Stack, KHÔNG xóa khỏi seen", any: ["pop", "return"] }
+          {
+            label: "Dùng Stack / Deque (LinkedList / ArrayDeque) quản lý thứ tự LIFO",
+            any: ["stack", "deque", "arraydeque", "linkedlist", "ngan xep", "linked", "lifo"]
+          },
+          {
+            label: "Dùng Cây cân bằng (TreeSet / TreeMap / AVL / Red-Black) lưu tập lịch sử seen",
+            any: ["treeset", "treemap", "avl", "red-black", "redblack", "rbt", "2-3", "can bang", "balanced", "std::set"]
+          },
+          {
+            label: "Trong push(x): chỉ đẩy vào Stack khi x chưa từng xuất hiện trong seen",
+            any: ["contains", "chua co", "chua tung", "khong co", ".add(", ".insert(", ".put("],
+            patterns: [/if\s*\(\s*!|if\s*\(\s*\w+\.add\s*\(/i]
+          },
+          {
+            label: "Trong pop(): chỉ lấy ra từ Stack và KHÔNG xóa khỏi tập lịch sử",
+            any: ["pop(", "removefirst(", "polllast(", "remove(", "pop"],
+            patterns: [/\bpop\s*\(/i]
+          }
+        ],
+        forbid: [
+          {
+            patterns: [/\b(?:hashset|hashmap|unordered_set|unordered_map)\b/i],
+            msg: "HashSet/HashMap chỉ đạt O(1) trung bình nhưng XẤU NHẤT là O(n), không đảm bảo O(log n) worst-case — hãy dùng TreeSet / AVL / Red-Black!"
+          },
+          {
+            patterns: [/\bseen\.(?:remove|delete|erase)\s*\(/i],
+            msg: "Không được gọi seen.remove()/delete() trong pop(), vì đề yêu cầu nhớ cả phần tử ĐÃ TỪNG bị pop()!"
+          }
         ]
       },
       modelPseudo:
@@ -1969,15 +2052,36 @@ class UniStack {
     },
     step4: {
       pts: 0.4,
-      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả tìm điểm hạng k trong Θ(N):",
-      placeholder: "Khởi tạo count[201], ánh xạ idx = round(score * 20), đếm tần suất, duyệt ngược i từ 200 về 0 cộng dồn sum >= k...",
+      prompt: "Bước 4 — Viết Ý tưởng ngắn và Mã giả hoặc Code Java tìm điểm hạng k trong Θ(N):",
+      placeholder: "Chấp nhận cả Code Java (int[] count = new int[201] + Math.round(s * 20) + duyệt ngược 200..0) hoặc Mã giả Counting...",
       pseudoSpec: {
-        minLen: 45,
+        minLen: 40,
         mustGroups: [
-          { label: "Dùng mảng đếm count kích thước 201", any: ["count", "dem", "201", "tan suat"] },
-          { label: "Ánh xạ điểm sang chỉ số nguyên (score * 20 hoặc / 0.05)", any: ["* 20", "*20", "0.05", "idx"] },
-          { label: "Duyệt ngược từ mức điểm cao nhất (200 về 0) cộng dồn", any: ["200", "i--", "nguoc", "giam dan"] },
-          { label: "Dừng và trả về i / 20.0 ngay khi tổng >= k", any: [">= k", "sum", "tong", "/ 20"] }
+          {
+            label: "Dùng mảng đếm tần suất kích thước 201 (count / freq / bucket)",
+            any: ["count", "freq", "cnt", "bucket", "dem", "201", "tan suat"]
+          },
+          {
+            label: "Ánh xạ điểm số sang chỉ số nguyên 0..200 (× 20 hoặc ÷ 0.05)",
+            any: ["* 20", "*20", "0.05", "round(", "idx"],
+            patterns: [/\*\s*20\b|\/\s*0\.05|\*\s*100\s*\/\s*5/i]
+          },
+          {
+            label: "Duyệt ngược từ mức điểm cao nhất (200 về 0) để cộng dồn",
+            any: ["200", "i--", "--i", "-= 1", "nguoc", "giam dan", "cao xuong", "range(200"],
+            patterns: [/for\s*\([^)]*200[^)]*(?:--|>=)/i]
+          },
+          {
+            label: "Dừng và quy đổi về điểm thực (i / 20.0 hoặc i * 0.05) khi đủ k thí sinh",
+            any: [">= k", "sum", "tong", "acc", "/ 20", "* 0.05", "*0.05"],
+            patterns: [/(?:>=|==)\s*k\b|k\s*-=|k\s*<=\s*0/i]
+          }
+        ],
+        forbid: [
+          {
+            patterns: [/\b(?:arrays\.sort|collections\.sort|mergesort|quicksort|timsort)\b/i],
+            msg: "Sắp xếp so sánh (Arrays.sort / Mergesort / Quicksort) mất Θ(N log N), vi phạm yêu cầu tuyến tính Θ(N)!"
+          }
         ]
       },
       modelPseudo:
