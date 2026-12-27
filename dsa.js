@@ -626,8 +626,8 @@
 
     const elCnt = document.getElementById("dstat-exam-count");
     const elQ = document.getElementById("dstat-q-count");
-    if (elCnt) elCnt.textContent = `${exams.length} đề chuẩn 2026`;
-    if (elQ) elQ.textContent = `${bank.length} câu chuyên biệt (10 mảng)`;
+    if (elCnt) elCnt.textContent = `${exams.length} đề thật chuẩn UET`;
+    if (elQ) elQ.textContent = `${bank.length} câu (12 mảng chuẩn UET)`;
 
     const histWrap = document.getElementById("drand-history-wrap");
     if (histWrap) {
@@ -635,7 +635,7 @@
       histWrap.innerHTML = hist.length
         ? `<span style="font-size:0.82rem;color:var(--text-secondary);">Đề trộn gần đây:</span>` +
           hist.slice(0, 4).map((h) => `<span class="pill pill-navy">${escapeHtml(h.code)} (${h.min}p): ${h.score.toFixed(2)}/10</span>`).join("")
-        : `<span style="font-size:0.82rem;color:var(--text-muted);">Chưa làm đề trộn nào — bấm nút đỏ để bốc ngay 1 trong 60.466.176 tổ hợp đề 10 câu!</span>`;
+        : `<span style="font-size:0.82rem;color:var(--text-muted);">Chưa làm đề trộn nào — bấm nút đỏ để bốc ngay 1 trong 2,17 tỷ tổ hợp đề 12 câu!</span>`;
     }
 
     if (!cards) return;
@@ -647,7 +647,14 @@
             ? `<span class="pill ${best >= 8 ? "pill-ok" : best >= 5 ? "pill-warn" : "pill-red"}">Điểm cao nhất: ${best.toFixed(2)} / 10</span>`
             : `<span class="pill pill-navy">Chưa làm</span>`;
         const qs = ex.questionIds.map(getDQuestionById).filter(Boolean);
-        const topics = qs.map((q, i) => `<li><strong>Câu ${i + 1} (${q.pts.toFixed(1)}đ):</strong> ${escapeHtml(q.topic)}</li>`).join("");
+        const p1 = qs.slice(0, 6);
+        const p2 = qs.slice(6, 10);
+        const p3 = qs.slice(10, 12);
+        const summaryList = `
+          <li><strong>Phần I (C1–C6 · 4.8đ):</strong> ${escapeHtml(p1[1]?.topic || "")} · ${escapeHtml(p1[5]?.topic || "")}</li>
+          <li><strong>Phần II — Chạy tay (C7–C10 · 3.0đ):</strong> ${p2.map((q) => escapeHtml(q.topic.split("(")[0].trim())).join(" · ")}</li>
+          <li><strong>Phần III — 2 Bài Ứng Dụng (C11–C12 · 2.2đ):</strong> ${p3.map((q) => escapeHtml(q.topic.split("(")[0].trim())).join(" ✦ ")}</li>
+        `;
         return `
           <div class="exam-card">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
@@ -657,11 +664,11 @@
             <h4 style="margin:0.15rem 0 0.25rem;color:var(--uet-navy);font-size:1.05rem;">${escapeHtml(ex.title)}</h4>
             <div style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:0.5rem;">${escapeHtml(ex.subtitle)}</div>
             <p style="margin:0 0 0.55rem;font-size:0.88rem;color:var(--text-primary);">${escapeHtml(ex.description)}</p>
-            <ul style="margin:0 0 0.85rem;padding-left:1.1rem;font-size:0.82rem;color:var(--text-secondary);line-height:1.45;">
-              ${topics}
+            <ul style="margin:0 0 0.85rem;padding-left:1.1rem;font-size:0.82rem;color:var(--text-secondary);line-height:1.5;">
+              ${summaryList}
             </ul>
             <button type="button" class="btn btn-primary btn-sm btn-start-dexam" data-dexam-id="${escapeHtml(ex.id)}" style="width:100%;">
-              Bắt đầu làm ${escapeHtml(ex.code)} (${dState.examMinutes} phút · Tự chấm chuẩn xác)
+              Bắt đầu làm ${escapeHtml(ex.code)} (${dState.examMinutes} phút · 12 câu · Tự chấm thật)
             </button>
           </div>
         `;
@@ -679,7 +686,7 @@
           id: ex.id,
           code: ex.code,
           title: ex.title,
-          subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 10 câu chuẩn 2026 (gồm 2 bài ứng dụng) · 10.0 điểm`,
+          subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 12 câu chuẩn UET (gồm 2 bài thiết kế ứng dụng) · 10.0 điểm`,
           questions: ex.questionIds.map(getDQuestionById).filter(Boolean),
           minutes: mins,
           isRandom: false
@@ -695,7 +702,7 @@
 
     const bank = window.DSA_EXAM_BANK || [];
     const chosen = [];
-    for (let slot = 1; slot <= 10; slot++) {
+    for (let slot = 1; slot <= 12; slot++) {
       const cands = bank.filter((q) => q.slot === slot);
       if (cands.length) chosen.push(cands[Math.floor(Math.random() * cands.length)]);
     }
@@ -703,8 +710,8 @@
     startDExam({
       id: "drand-" + Date.now(),
       code,
-      title: `${code} — Đề Thi Thử CTDL&GT (${mins} phút · 10 câu)`,
-      subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 10 câu chuẩn 2026 (2 bài ứng dụng) · 10.0 điểm`,
+      title: `${code} — Đề Thi Thử CTDL&GT (${mins} phút · 12 câu)`,
+      subtitle: `${mins} phút (${mins === 75 ? "hệ UET.CS 3TC" : "hệ INT 4TC"}) · 12 câu chuẩn UET (2 bài thiết kế ứng dụng) · 10.0 điểm`,
       questions: chosen,
       minutes: mins,
       isRandom: true
@@ -714,11 +721,14 @@
   function isDQuestionAnswered(qIdx, q) {
     const a = dExamAnswers[qIdx] || {};
     if (q.type === "multi-select") return q.items.every((_, i) => Array.isArray(a[i]) && a[i].length > 0);
+    if (q.type === "short-fill") return q.fields.every((_, i) => (a[i] || "").trim().length > 0);
     if (q.type === "mcq-pair") return q.items.every((_, i) => typeof a[i] === "number");
     if (q.type === "tf-group") return q.statements.every((_, i) => typeof a[i] === "boolean");
     if (q.type === "sort-match") return q.rows.every((_, i) => typeof a[i] === "number");
     if (q.type === "fill-code") return q.blanks.every((_, i) => typeof a[i] === "number");
+    if (q.type === "code-short") return (a.code || "").trim().length > 0;
     if (q.type === "trace") return q.tasks.every((_, i) => (a[i] || "").trim().length > 0);
+    if (q.type === "design-compact") return typeof a.s1 === "number" && (a.s2 || "").trim().length > 0 && (a.s3 || "").trim().length > 0;
     if (q.type === "design") return typeof a.s1 === "number" && typeof a.s2 === "number" && (a.s3 || "").trim().length > 0 && (a.s4 || "").trim().length > 0;
     return false;
   }
@@ -889,6 +899,34 @@
             <pre class="x-py-box"><span class="x-py-tag">Hoàn thiện mã giả [1]..[5]</span>\n${escapeHtml(q.codeTemplate)}</pre>
             <div class="dfill-grid">${blanksHtml}</div>
           `;
+        } else if (q.type === "short-fill") {
+          const fHtml = q.fields
+            .map((f, i) => `
+              <div class="dshort-item">
+                <div class="xexam-part-head" style="margin-bottom:0.35rem;">
+                  <label for="dshort-${qIdx}-${i}"><strong>${escapeHtml(f.label)}</strong></label>
+                  <span class="pill pill-ok">${f.pts.toFixed(2)}đ</span>
+                </div>
+                <input type="text" id="dshort-${qIdx}-${i}" class="text-input dshort-inp" data-qidx="${qIdx}" data-fidx="${i}" placeholder="${escapeHtml(f.placeholder)}" autocomplete="off" />
+                <div id="dgrade-${qIdx}-${i}"></div>
+              </div>`)
+            .join("");
+          bodyHtml = `
+            <div class="xexam-stem">${q.stemHtml}</div>
+            <div class="dshort-grid">${fHtml}</div>
+          `;
+        } else if (q.type === "code-short") {
+          bodyHtml = `
+            <div class="xexam-stem">${q.stemHtml}</div>
+            <div class="xexam-part">
+              <div class="xexam-part-head">
+                <span class="q-num">Viết Code Java (C++, Python) hoặc Mã giả</span>
+                <span class="pill pill-navy">🤖 Chấm cả Code Java &amp; Mã giả · ${q.pts.toFixed(2)}đ</span>
+              </div>
+              <textarea class="essay-area ddes-code-area dcode-short-inp" data-qidx="${qIdx}" spellcheck="false" placeholder="${escapeHtml(q.placeholder)}"></textarea>
+              <div id="dgrade-${qIdx}-code"></div>
+            </div>
+          `;
         } else if (q.type === "trace") {
           bodyHtml =
             `<div class="xexam-stem">${q.stemHtml}</div>` +
@@ -904,6 +942,35 @@
                   <div id="dgrade-${qIdx}-${i}"></div>
                 </div>`)
               .join("");
+        } else if (q.type === "design-compact") {
+          const s1Opts = q.step1.options
+            .map((opt, oIdx) => `
+              <label class="opt-label" data-dd1c="${qIdx}" data-oidx="${oIdx}">
+                <input type="radio" name="dd1c-${qIdx}" value="${oIdx}" />
+                <span><strong>${letters[oIdx]}.</strong> ${escapeHtml(opt)}</span>
+              </label>`)
+            .join("");
+          bodyHtml = `
+            <div class="xexam-stem">${q.stemHtml}</div>
+            <div class="xexam-part">
+              <div class="xexam-part-head"><span class="q-num">Bước 1 · Chọn CTDL &amp; Thuật toán tối ưu</span><span class="pill pill-red">${q.step1.pts.toFixed(2)}đ</span></div>
+              <p class="q-prompt">${escapeHtml(q.step1.prompt)}</p>
+              <div class="opt-list">${s1Opts}</div>
+              <div id="dgrade-${qIdx}-s1"></div>
+            </div>
+            <div class="xexam-part">
+              <div class="xexam-part-head"><span class="q-num">Bước 2 · Kiểm chứng trên ví dụ cụ thể</span><span class="pill pill-ok">🤖 Tự chấm chính xác · ${q.step2.pts.toFixed(2)}đ</span></div>
+              <p class="q-prompt">${escapeHtml(q.step2.prompt)}</p>
+              <input type="text" class="text-input ddesc-s2" data-qidx="${qIdx}" placeholder="${escapeHtml(q.step2.placeholder)}" autocomplete="off" />
+              <div id="dgrade-${qIdx}-s2"></div>
+            </div>
+            <div class="xexam-part">
+              <div class="xexam-part-head"><span class="q-num">Bước 3 · Ý tưởng &amp; Mã giả / Code Java (C++, Python)</span><span class="pill pill-navy">🤖 Chấm cả Code Java &amp; Mã giả · ${q.step3.pts.toFixed(2)}đ</span></div>
+              <p class="q-prompt">${escapeHtml(q.step3.prompt)}</p>
+              <textarea class="essay-area ddes-code-area ddesc-s3" data-qidx="${qIdx}" spellcheck="false" placeholder="${escapeHtml(q.step3.placeholder)}"></textarea>
+              <div id="dgrade-${qIdx}-s3"></div>
+            </div>
+          `;
         } else if (q.type === "design") {
           const s1Opts = q.step1.options
             .map((opt, oIdx) => `
@@ -948,7 +1015,12 @@
           `;
         }
 
-        return `
+        let partDivider = "";
+        if (qIdx === 0) partDivider = `<div class="dexam-part-divider">PHẦN I — NHỚ, HIỂU, NHẬN DIỆN SORT &amp; VIẾT HÀM NGẮN (Câu 1–6 · 4.8 điểm)</div>`;
+        else if (qIdx === 6) partDivider = `<div class="dexam-part-divider">PHẦN II — CHẠY TAY TRỰC QUAN CTDL &amp; ĐỒ THỊ (Câu 7–10 · 3.0 điểm)</div>`;
+        else if (qIdx === 10) partDivider = `<div class="dexam-part-divider dexam-part-app">PHẦN III — 2 BÀI THIẾT KẾ THUẬT TOÁN ỨNG DỤNG (Câu 11–12 · 2.2 điểm)</div>`;
+
+        return `${partDivider}
           <div class="xexam-problem-card" id="dqcard-${qIdx}">
             <div class="xexam-prob-head">
               <div class="xexam-part-badge">
@@ -968,6 +1040,51 @@
       .join("");
 
     // Wire all inputs cleanly
+    wrap.querySelectorAll(".dshort-inp").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(inp.dataset.qidx), fIdx = Number(inp.dataset.fidx);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx][fIdx] = inp.value;
+        updateDExamPalette();
+      });
+    });
+    wrap.querySelectorAll(".dcode-short-inp").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(ta.dataset.qidx);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx].code = ta.value;
+        updateDExamPalette();
+      });
+    });
+    wrap.querySelectorAll('input[name^="dd1c-"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(r.name.replace("dd1c-", ""));
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx].s1 = Number(r.value);
+        updateDExamPalette();
+      });
+    });
+    wrap.querySelectorAll(".ddesc-s2").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(inp.dataset.qidx);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx].s2 = inp.value;
+        updateDExamPalette();
+      });
+    });
+    wrap.querySelectorAll(".ddesc-s3").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        if (dExamGraded) return;
+        const qIdx = Number(ta.dataset.qidx);
+        dExamAnswers[qIdx] = dExamAnswers[qIdx] || {};
+        dExamAnswers[qIdx].s3 = ta.value;
+        updateDExamPalette();
+      });
+    });
     wrap.querySelectorAll('input[name^="dmulti-"]').forEach((cb) => {
       cb.addEventListener("change", () => {
         if (dExamGraded) return;
@@ -1090,6 +1207,28 @@
     let traceEarned = 0, traceMax = 0;
     let designEarned = 0, designMax = 0;
 
+    function renderPseudoGradeCard(res, earned, maxPts, modelPseudo) {
+      const listItems = []
+        .concat(res.matched.map((m) => `<li class="ag-ok">✓ ${escapeHtml(m)}</li>`))
+        .concat(res.missed.map((m) => `<li class="ag-miss">✗ Thiếu: ${escapeHtml(m)}</li>`))
+        .concat((res.traps || []).map((t) => `<li class="ag-miss">⚠️ ${escapeHtml(t)}</li>`))
+        .concat((res.syntaxNotes || []).map((n) => `<li style="color:#B45309;">ℹ️ Lưu ý cú pháp: ${escapeHtml(n)}</li>`))
+        .join("");
+      const fmtPill = res.format ? `<span class="pill pill-navy">${escapeHtml(res.format.label)}</span>` : "";
+      const pathPill = res.pathName ? `<span class="pill ${res.ok ? "pill-ok" : "pill-warn"}">${escapeHtml(res.pathName)}</span>` : "";
+      const cls = res.ok ? "ag-full" : earned > 0 ? "ag-partial" : "ag-zero";
+      return `
+        <div class="autograde-card ${cls}">
+          <div class="ag-head">
+            <strong>🤖 Tự chấm Code Java / Mã giả: ${earned.toFixed(2)} / ${maxPts.toFixed(2)}đ</strong>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">${fmtPill}${pathPill}</div>
+          </div>
+          <p style="margin:0 0 0.35rem;font-size:0.89rem;">${escapeHtml(res.msg)}</p>
+          <ul class="ag-list">${listItems}</ul>
+          <pre class="x-py-box" style="margin-top:0.55rem;"><span class="x-py-tag">Lời giải mẫu (Mã giả / Code Java chuẩn UET)</span>\n${escapeHtml(modelPseudo)}</pre>
+        </div>`;
+    }
+
     dExamCurrent.questions.forEach((q, qIdx) => {
       const a = dExamAnswers[qIdx] || {};
       let qEarned = 0;
@@ -1115,8 +1254,28 @@
           }
         });
         theoryEarned += qEarned;
+      } else if (q.type === "short-fill") {
+        theoryMax += q.pts;
+        q.fields.forEach((f, i) => {
+          const res = window.DSA_GRADER.gradeComplexityText(a[i] || "", f.grader);
+          const pts = res.ok ? f.pts : 0;
+          qEarned += pts;
+          const slot = document.getElementById(`dgrade-${qIdx}-${i}`);
+          if (slot) {
+            slot.innerHTML = `<div class="explain-box" style="margin-top:0.4rem;padding:0.55rem 0.75rem;border-left-color:${res.ok ? "#059669" : "var(--uet-red)"};"><strong>${res.ok ? `✓ Chính xác (+${pts.toFixed(2)}đ)` : `✗ Chưa đúng (0đ) — Đáp án: ${escapeHtml(f.grader.displayAnswer)}`}</strong><p style="margin:0.2rem 0 0;">${escapeHtml(f.explain)}</p></div>`;
+          }
+        });
+        theoryEarned += qEarned;
+      } else if (q.type === "code-short") {
+        theoryMax += q.pts;
+        const rc = window.DSA_GRADER.gradeDesignPseudo(a.code || "", q.pseudoSpec);
+        const pc = Math.round(q.pts * rc.ratio * 100) / 100;
+        qEarned += pc;
+        const slot = document.getElementById(`dgrade-${qIdx}-code`);
+        if (slot) slot.innerHTML = renderPseudoGradeCard(rc, pc, q.pts, q.modelPseudo);
+        theoryEarned += qEarned;
       } else if (q.type === "mcq-pair") {
-        const isApplied = q.slot >= 9;
+        const isApplied = q.slot >= 11;
         if (isApplied) designMax += q.pts;
         else theoryMax += q.pts;
         q.items.forEach((it, i) => {
@@ -1205,6 +1364,32 @@
           }
         });
         traceEarned += qEarned;
+      } else if (q.type === "design-compact") {
+        designMax += q.pts;
+        const ok1 = a.s1 === q.step1.answer;
+        if (ok1) qEarned += q.step1.pts;
+        wrap.querySelectorAll(`label[data-dd1c="${qIdx}"]`).forEach((lbl) => {
+          const o = Number(lbl.dataset.oidx);
+          if (o === q.step1.answer) lbl.classList.add("is-correct");
+          else if (o === a.s1 && !ok1) lbl.classList.add("is-wrong");
+        });
+        document.getElementById(`dgrade-${qIdx}-s1`).innerHTML = `<div class="explain-box" style="border-left-color:${ok1 ? "#059669" : "var(--uet-red)"};"><strong>${ok1 ? `✓ Đúng (+${q.step1.pts.toFixed(2)}đ)` : `✗ Sai (0đ) — Đáp án đúng: ${letters[q.step1.answer]}`}</strong><p style="margin:0.25rem 0 0;">${escapeHtml(q.step1.explain)}</p></div>`;
+
+        const r2 = runTraceGrader(a.s2 || "", q.step2.grader);
+        const p2 = Math.round(q.step2.pts * r2.ratio * 100) / 100;
+        qEarned += p2;
+        document.getElementById(`dgrade-${qIdx}-s2`).innerHTML = `
+          <div class="autograde-card ${r2.ok ? "ag-full" : p2 > 0 ? "ag-partial" : "ag-zero"}">
+            <div class="ag-head"><strong>🤖 Tự chấm ví dụ: ${p2.toFixed(2)} / ${q.step2.pts.toFixed(2)}đ</strong></div>
+            <p style="margin:0 0 0.35rem;font-size:0.89rem;">${escapeHtml(r2.msg)}</p>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);"><strong>Giải thích:</strong> ${escapeHtml(q.step2.explain)}</p>
+          </div>`;
+
+        const r3 = window.DSA_GRADER.gradeDesignPseudo(a.s3 || "", q.step3.pseudoSpec);
+        const p3 = Math.round(q.step3.pts * r3.ratio * 100) / 100;
+        qEarned += p3;
+        document.getElementById(`dgrade-${qIdx}-s3`).innerHTML = renderPseudoGradeCard(r3, p3, q.step3.pts, q.step3.modelPseudo);
+        designEarned += qEarned;
       } else if (q.type === "design") {
         designMax += q.pts;
         // Step 1
@@ -1242,20 +1427,7 @@
         const r4 = window.DSA_GRADER.gradeDesignPseudo(a.s4 || "", q.step4.pseudoSpec);
         const p4 = Math.round(q.step4.pts * r4.ratio * 100) / 100;
         qEarned += p4;
-        const listItems = []
-          .concat(r4.matched.map((m) => `<li class="ag-ok">✓ ${escapeHtml(m)}</li>`))
-          .concat(r4.missed.map((m) => `<li class="ag-miss">✗ Thiếu: ${escapeHtml(m)}</li>`))
-          .concat((r4.traps || []).map((t) => `<li class="ag-miss">⚠️ ${escapeHtml(t)}</li>`))
-          .concat((r4.syntaxNotes || []).map((n) => `<li style="color:#B45309;">ℹ️ Lưu ý cú pháp: ${escapeHtml(n)}</li>`))
-          .join("");
-        const fmtPill = r4.format ? `<span class="pill pill-navy">${escapeHtml(r4.format.label)}</span>` : "";
-        document.getElementById(`dgrade-${qIdx}-s4`).innerHTML = `
-          <div class="autograde-card ${r4.ok ? "ag-full" : p4 > 0 ? "ag-partial" : "ag-zero"}">
-            <div class="ag-head"><strong>🤖 Tự chấm Code Java / Mã giả: ${p4.toFixed(2)} / ${q.step4.pts.toFixed(2)}đ</strong>${fmtPill}</div>
-            <p style="margin:0 0 0.35rem;font-size:0.89rem;">${escapeHtml(r4.msg)}</p>
-            <ul class="ag-list">${listItems}</ul>
-            <pre class="x-py-box" style="margin-top:0.55rem;"><span class="x-py-tag">Lời giải mẫu (Mã giả / Code Java chuẩn DSA_On_Thi.pdf)</span>\n${escapeHtml(q.step4.modelPseudo)}</pre>
-          </div>`;
+        document.getElementById(`dgrade-${qIdx}-s4`).innerHTML = renderPseudoGradeCard(r4, p4, q.step4.pts, q.step4.modelPseudo);
         designEarned += qEarned;
       }
 
@@ -1298,15 +1470,15 @@
           </div>
           <div class="score-tile">
             <div class="score-val">${theoryEarned.toFixed(2)} / ${theoryMax.toFixed(1)}</div>
-            <div class="score-label">Nhớ &amp; Hiểu · Sort · Mã giả (C1–C5)</div>
+            <div class="score-label">Phần I: Nhớ, Hiểu &amp; Mã ngắn (C1–C6)</div>
           </div>
           <div class="score-tile">
             <div class="score-val">${traceEarned.toFixed(2)} / ${traceMax.toFixed(1)}</div>
-            <div class="score-label">Chạy tay Heap · Cây · Hash · Đồ thị (C6–C8)</div>
+            <div class="score-label">Phần II: Chạy tay CTDL &amp; Đồ thị (C7–C10)</div>
           </div>
           <div class="score-tile">
             <div class="score-val">${designEarned.toFixed(2)} / ${designMax.toFixed(1)}</div>
-            <div class="score-label">2 Bài Ứng dụng (C9–C10) · ${formatMMSS(elapsed)}</div>
+            <div class="score-label">Phần III: 2 Bài Ứng dụng (C11–C12) · ${formatMMSS(elapsed)}</div>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">

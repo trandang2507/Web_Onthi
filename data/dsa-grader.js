@@ -34,6 +34,8 @@
 
   function parseWordTokens(raw) {
     const cleaned = String(raw || "")
+      .replace(/[−–—]/g, "-")
+      .replace(/×/g, "*")
       .replace(/->|→|=>|,|;|\[|\]|\(|\)|\{|\}|\|/g, " ")
       .trim();
     if (!cleaned) return [];
@@ -191,6 +193,7 @@
 
   function gradeBST(studentRaw, spec) {
     const order = spec.order || "preorder";
+    const mode = (spec.insertKeys && typeof spec.insertKeys[0] === "string") ? "word" : "num";
     const rSucc = buildBST(spec.insertKeys, spec.deleteKeys, false);
     const expSucc = bstTraverse(rSucc, order);
     const alts = [];
@@ -198,7 +201,7 @@
       const rPred = buildBST(spec.insertKeys, spec.deleteKeys, true);
       alts.push(bstTraverse(rPred, order));
     }
-    return gradeSequence(studentRaw, expSucc, { mode: "num", alternatives: alts });
+    return gradeSequence(studentRaw, expSucc, { mode, alternatives: alts });
   }
 
   // -------------------- 4. Hash Table (Linear Probing) Grader --------------------
@@ -437,8 +440,10 @@
     const diffs = [];
     let rightCnt = 0;
     verts.forEach((v) => {
-      if (parsed[v] === expMap[v]) rightCnt++;
-      else diffs.push(`dist[${v}]: bạn ghi ${parsed[v] === undefined ? "thiếu" : parsed[v]}, đúng là ${expMap[v]}`);
+      const pv = parsed[v], ev = expMap[v];
+      const same = pv === ev || (typeof pv === "number" && typeof ev === "number" && Math.abs(pv - ev) < 1e-6);
+      if (same) rightCnt++;
+      else diffs.push(`dist[${v}]: bạn ghi ${pv === undefined ? "thiếu" : pv}, đúng là ${ev}`);
     });
 
     if (!diffs.length) {
@@ -504,37 +509,16 @@
     return patHit;
   }
 
-  function gradeDesignPseudo(studentRaw, spec) {
-    const raw = String(studentRaw || "").trim();
-    const fullNorm = foldVi(raw).replace(/\s+/g, " ");
-    const codeOnly = stripComments(raw);
-    const codeNorm = foldVi(codeOnly).replace(/\s+/g, " ");
-    const format = detectAlgoFormat(raw);
-    const minLen = spec.minLen || 30;
-
-    if (fullNorm.length < minLen) {
-      return {
-        ok: false,
-        ratio: 0,
-        format,
-        matched: [],
-        missed: (spec.mustGroups || []).map((g) => g.label),
-        traps: [],
-        syntaxNotes: [],
-        msg: `Bài viết quá ngắn (${fullNorm.length} ký tự, cần trình bày rõ các bước bằng Code Java hoặc Mã giả ≥ ${minLen} ký tự).`
-      };
-    }
-
-    // Check forbidden naive/wrong patterns ONLY on comment-stripped code (or full text if spec.checkComments)
+  function gradeSinglePath(raw, fullNorm, codeOnly, codeNorm, format, pathSpec) {
     const traps = [];
-    (spec.forbid || []).forEach((f) => {
+    (pathSpec.forbid || []).forEach((f) => {
       const targetStr = f.codeOnly === false ? fullNorm : codeNorm;
       const hitAny = (f.any || []).some((tok) => targetStr.includes(foldVi(tok)));
       const hitPat = (f.patterns || []).some((re) => re.test(targetStr) || re.test(codeOnly));
       if (hitAny || hitPat) traps.push(f.msg);
     });
 
-    const groups = spec.mustGroups || [];
+    const groups = pathSpec.mustGroups || [];
     const matched = [];
     const missed = [];
     groups.forEach((g) => {
@@ -542,24 +526,111 @@
       else missed.push(g.label);
     });
 
-    const syntaxNotes = format.id !== "pseudo" ? checkBracketBalance(codeOnly) : [];
-
-    let ratio = groups.length ? matched.length / groups.length : 0;
+    const maxRatio = typeof pathSpec.maxRatio === "number" ? pathSpec.maxRatio : 1;
+    let ratio = groups.length ? (matched.length / groups.length) * maxRatio : 0;
     if (traps.length) ratio = Math.max(0, ratio - 0.4 * traps.length);
     ratio = Math.round(ratio * 100) / 100;
 
     return {
-      ok: missed.length === 0 && traps.length === 0,
+      ok: missed.length === 0 && traps.length === 0 && maxRatio >= 0.99,
+      partialOptimal: missed.length === 0 && traps.length === 0 && maxRatio < 0.99,
       ratio,
+      pathName: pathSpec.name || "",
+      note: pathSpec.note || "",
       format,
       matched,
       missed,
       traps,
-      syntaxNotes,
-      msg:
-        missed.length === 0 && traps.length === 0
-          ? `Đạt đầy đủ ${matched.length}/${groups.length} bước logic bắt buộc (${format.label})!`
-          : `Đạt ${matched.length}/${groups.length} bước logic (${format.label}).${missed.length ? " Còn thiếu: " + missed.join("; ") + "." : ""}${traps.length ? " ⚠️ Lỗi thuật toán: " + traps.join("; ") : ""}`
+      syntaxNotes: format.id !== "pseudo" ? checkBracketBalance(codeOnly) : []
+    };
+  }
+
+  function gradeDesignPseudo(studentRaw, spec) {
+    const raw = String(studentRaw || "").trim();
+    const fullNorm = foldVi(raw).replace(/\s+/g, " ");
+    const codeOnly = stripComments(raw);
+    const codeNorm = foldVi(codeOnly).replace(/\s+/g, " ");
+    const format = detectAlgoFormat(raw);
+    const minLen = spec.minLen || 25;
+
+    if (fullNorm.length < minLen) {
+      const fallbackMissed = spec.solutionPaths
+        ? (spec.solutionPaths[0].mustGroups || []).map((g) => g.label)
+        : (spec.mustGroups || []).map((g) => g.label);
+      return {
+        ok: false,
+        ratio: 0,
+        format,
+        matched: [],
+        missed: fallbackMissed,
+        traps: [],
+        syntaxNotes: [],
+        msg: `Bài viết quá ngắn (${fullNorm.length} ký tự, cần trình bày rõ các bước bằng Code Java hoặc Mã giả ≥ ${minLen} ký tự).`
+      };
+    }
+
+    const paths = spec.solutionPaths && spec.solutionPaths.length ? spec.solutionPaths : [spec];
+    let best = null;
+    paths.forEach((p) => {
+      const res = gradeSinglePath(raw, fullNorm, codeOnly, codeNorm, format, p);
+      if (!best || res.ratio > best.ratio || (res.ratio === best.ratio && res.traps.length < best.traps.length)) {
+        best = res;
+      }
+    });
+
+    const pathTag = best.pathName ? ` · Cách giải: ${best.pathName}` : "";
+    let msg = "";
+    if (best.ok) {
+      msg = `Đạt đầy đủ ${best.matched.length}/${best.matched.length} bước logic bắt buộc (${format.label}${pathTag})!`;
+    } else if (best.partialOptimal) {
+      msg = `Đúng thuật toán hợp lệ (${format.label}${pathTag}) — ${best.note || "đạt điểm bán phần vì chưa tối ưu nhất."}`;
+    } else {
+      const totalG = best.matched.length + best.missed.length;
+      msg = `Đạt ${best.matched.length}/${totalG} bước logic (${format.label}${pathTag}).${best.missed.length ? " Còn thiếu: " + best.missed.join("; ") + "." : ""}${best.traps.length ? " ⚠️ Lỗi thuật toán: " + best.traps.join("; ") : ""}`;
+    }
+    best.msg = msg;
+    return best;
+  }
+
+  // -------------------- 8b. Short Complexity / Formula Answer Grader (Câu 7 GK 2026 & Câu 1 CK) --------------------
+  function normalizeExpr(raw) {
+    return foldVi(raw)
+      .replace(/θ/g, "theta")
+      .replace(/ω/g, "omega")
+      .replace(/²/g, "^2")
+      .replace(/³/g, "^3")
+      .replace(/[×·•]/g, "*")
+      .replace(/−|–|—/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compactExpr(raw) {
+    return normalizeExpr(raw)
+      .replace(/^(?:big-?o|o|theta|omega|~)\s*\(\s*(.+)\s*\)$/i, "$1")
+      .replace(/^(?:big-?o|o|theta|omega|~)\s+/i, "")
+      .replace(/log_?2/g, "log")
+      .replace(/lg\b/g, "log")
+      .replace(/ln\b/g, "log")
+      .replace(/\s+/g, "")
+      .replace(/\*/g, "");
+  }
+
+  function gradeComplexityText(studentRaw, spec) {
+    const raw = String(studentRaw || "").trim();
+    if (!raw) return { ok: false, ratio: 0, msg: "Chưa nhập câu trả lời." };
+    const norm = normalizeExpr(raw);
+    const comp = compactExpr(raw);
+
+    const exactHit = (spec.acceptCompact || []).some((a) => compactExpr(a) === comp);
+    const patHit = (spec.patterns || []).some((re) => re.test(norm) || re.test(comp) || re.test(raw));
+    if (exactHit || patHit) {
+      return { ok: true, ratio: 1, msg: `Chính xác! (${raw})` };
+    }
+    return {
+      ok: false,
+      ratio: 0,
+      msg: `Chưa khớp (bạn ghi "${raw}", đáp án chuẩn là ${spec.displayAnswer}).`
     };
   }
 
@@ -599,9 +670,10 @@
     return root;
   }
   function gradeAVL(studentRaw, spec) {
+    const mode = (spec.insertKeys && typeof spec.insertKeys[0] === "string") ? "word" : "num";
     const root = buildAVL(spec.insertKeys);
     const exp = bstTraverse(root, spec.order || "preorder");
-    return gradeSequence(studentRaw, exp, { mode: "num" });
+    return gradeSequence(studentRaw, exp, { mode });
   }
 
   // -------------------- 10. Separate Chaining Bucket Grader --------------------
@@ -679,6 +751,7 @@
     gradeMST,
     gradeDijkstraDist,
     gradeMultiSelect,
+    gradeComplexityText,
     gradeDesignPseudo
   };
 })();
