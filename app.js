@@ -140,7 +140,138 @@
     }
   }
 
+  function positionSubjectSlider() {
+    const switcher = document.getElementById("subject-switcher");
+    const slider = document.getElementById("subj-slider");
+    if (!switcher || !slider) return;
+    const activeBtn = switcher.querySelector(".subj-btn.active");
+    if (!activeBtn) return;
+    const w = activeBtn.offsetWidth;
+    const x = activeBtn.offsetLeft;
+    if (w > 0) {
+      slider.style.width = w + "px";
+      slider.style.transform = `translateX(${x}px)`;
+      switcher.classList.add("has-slider");
+    }
+  }
+
+  function initThemeAndMotion() {
+    const btnDesk = document.getElementById("btn-theme-toggle");
+    const btnQuick = document.getElementById("btn-theme-toggle-quick");
+    const btnMob = document.getElementById("btn-theme-toggle-mobile");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (btnDesk) {
+        btnDesk.setAttribute("aria-pressed", String(isDark));
+        const lbl = btnDesk.querySelector(".theme-label");
+        if (lbl) lbl.textContent = isDark ? "Sáng" : "Tối";
+      }
+      if (btnQuick) btnQuick.setAttribute("aria-pressed", String(isDark));
+      if (btnMob) {
+        btnMob.setAttribute("aria-pressed", String(isDark));
+        btnMob.textContent = isDark ? "☀️ Chế độ Sáng (Light Mode)" : "🌙 Chế độ Tối (Dark Mode)";
+      }
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0B1120" : "#142B52");
+    }
+
+    function applyTheme(next, triggerEl) {
+      const commit = () => {
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("uet_theme_v1", next); } catch (_) {}
+        syncThemeUI();
+      };
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !reduced && triggerEl) {
+        const rect = triggerEl.getBoundingClientRect();
+        const cx = Math.round(rect.left + rect.width / 2);
+        const cy = Math.round(rect.top + rect.height / 2);
+        const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+        const vt = document.startViewTransition(commit);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${maxR}px at ${cx}px ${cy}px)`] },
+            { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        }).catch(() => {});
+      } else {
+        commit();
+      }
+    }
+
+    function onToggle(ev) {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark", ev.currentTarget);
+    }
+
+    syncThemeUI();
+    [btnDesk, btnQuick, btnMob].forEach((b) => { if (b) b.addEventListener("click", onToggle); });
+
+    // Scroll progress hairline + Back-to-Top pill (rAF throttled)
+    const progressEl = document.getElementById("scroll-progress-bar");
+    const topBtn = document.getElementById("btn-back-to-top");
+    let ticking = false;
+    function updateScrollFX() {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const y = window.scrollY || doc.scrollTop || 0;
+      if (progressEl) {
+        const ratio = maxScroll > 40 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (topBtn) topBtn.classList.toggle("visible", y > 360);
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateScrollFX); }
+    }, { passive: true });
+    window.addEventListener("resize", () => {
+      requestAnimationFrame(positionSubjectSlider);
+      updateScrollFX();
+    }, { passive: true });
+    const swEl = document.getElementById("subject-switcher");
+    if (swEl && typeof ResizeObserver === "function") {
+      new ResizeObserver(() => requestAnimationFrame(positionSubjectSlider)).observe(swEl);
+    }
+    if (topBtn) {
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionSubjectSlider).catch(() => {});
+    }
+    updateScrollFX();
+  }
+
+  function animateNumber(el, target, decimals) {
+    if (!el || typeof target !== "number" || isNaN(target)) return;
+    const dec = typeof decimals === "number" ? decimals : 2;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || target <= 0) {
+      el.textContent = target.toFixed(dec);
+      return;
+    }
+    const dur = 580;
+    const start = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if (t < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function pulseSwap(el) {
+    if (!el) return;
+    el.classList.remove("anim-swap");
+    void el.offsetWidth;
+    el.classList.add("anim-swap");
+  }
+
   function initTopControls() {
+    initThemeAndMotion();
     const btnFont = document.getElementById("btn-font-toggle");
     const btnReset = document.getElementById("btn-reset-progress");
     const btnFontMobile = document.getElementById("btn-font-toggle-mobile");
@@ -244,6 +375,7 @@
 
   function switchSubject(subj) {
     const target = subj === "xstk" ? "xstk" : subj === "dsa" ? "dsa" : "csdl";
+    document.documentElement.setAttribute("data-subject", target);
     try { localStorage.setItem("uet_active_subject_v1", target); } catch (_) {}
 
     const csdlMain = document.getElementById("subject-csdl");
@@ -294,12 +426,15 @@
     try {
       if (history.replaceState) history.replaceState(null, "", "#" + target);
     } catch (_) {}
+    requestAnimationFrame(positionSubjectSlider);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   window.UET_STUDY_SHELL = {
     switchSubject,
-    closeMobileNav: () => setMobileNavOpen(false, false)
+    closeMobileNav: () => setMobileNavOpen(false, false),
+    animateNumber,
+    pulseSwap
   };
 
   function switchView(viewName) {
@@ -397,6 +532,7 @@
       : [];
 
     const article = document.getElementById("lesson-content");
+    pulseSwap(article);
     article.innerHTML = `
       <div class="lesson-meta">
         ${tagsHtml}
@@ -1152,7 +1288,7 @@
           </ul>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;padding-top:0.75rem;border-top:1px solid var(--border-light);">
-          <span style="font-size:0.88rem;font-weight:700;color:${best !== undefined ? "#047857" : "var(--text-muted)"};">
+          <span style="font-size:0.88rem;font-weight:700;color:${best !== undefined ? "var(--ok-text)" : "var(--text-muted)"};">
             ${best !== undefined ? `Điểm cao nhất: ${best.toFixed(2)} / 10` : "Chưa làm lần nào"}
           </span>
           <button type="button" class="btn btn-primary btn-start-exam" data-id="${ex.id}">Bắt đầu làm bài (60 phút)</button>

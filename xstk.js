@@ -172,6 +172,9 @@
     const checks = lec.minichecks || [];
     const article = document.getElementById("x-lesson-content");
     if (!article) return;
+    if (window.UET_STUDY_SHELL && window.UET_STUDY_SHELL.pulseSwap) {
+      window.UET_STUDY_SHELL.pulseSwap(article);
+    }
 
     const tagsHtml = lec.tags
       .map((t, i) => `<span class="pill ${i === 0 ? "pill-navy" : "pill-ok"}">${escapeHtml(t)}</span>`)
@@ -1064,7 +1067,7 @@
         <p style="margin:0.4rem 0 0;color:var(--text-secondary);font-size:0.92rem;">${verdict} <em>(Tích/bỏ tích các ô barem tự luận bên dưới để cập nhật điểm chính xác theo cách giải tương đương của bạn!)</em></p>
         <div class="score-grid">
           <div class="score-tile">
-            <div class="score-val" style="color:${totalScore >= 8 ? "#047857" : totalScore >= 5 ? "#B45309" : "var(--uet-red)"};">${totalScore.toFixed(2)}</div>
+            <div class="score-val" id="xexam-total-num" style="color:${totalScore >= 8 ? "var(--ok-text)" : totalScore >= 5 ? "var(--warn-text)" : "var(--uet-red)"};">${totalScore.toFixed(2)}</div>
             <div class="score-label">Tổng điểm (trên 10.0)</div>
           </div>
           <div class="score-tile">

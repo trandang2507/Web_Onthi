@@ -174,6 +174,9 @@
     const checks = lec.minichecks || [];
     const article = document.getElementById("d-lesson-content");
     if (!article) return;
+    if (window.UET_STUDY_SHELL && window.UET_STUDY_SHELL.pulseSwap) {
+      window.UET_STUDY_SHELL.pulseSwap(article);
+    }
 
     const tagsHtml = lec.tags
       .map((t, i) => `<span class="pill ${i === 0 ? "pill-navy" : "pill-ok"}">${escapeHtml(t)}</span>`)
@@ -1212,7 +1215,7 @@
         .concat(res.matched.map((m) => `<li class="ag-ok">✓ ${escapeHtml(m)}</li>`))
         .concat(res.missed.map((m) => `<li class="ag-miss">✗ Thiếu: ${escapeHtml(m)}</li>`))
         .concat((res.traps || []).map((t) => `<li class="ag-miss">⚠️ ${escapeHtml(t)}</li>`))
-        .concat((res.syntaxNotes || []).map((n) => `<li style="color:#B45309;">ℹ️ Lưu ý cú pháp: ${escapeHtml(n)}</li>`))
+        .concat((res.syntaxNotes || []).map((n) => `<li style="color:var(--warn-text);">ℹ️ Lưu ý cú pháp: ${escapeHtml(n)}</li>`))
         .join("");
       const fmtPill = res.format ? `<span class="pill pill-navy">${escapeHtml(res.format.label)}</span>` : "";
       const pathPill = res.pathName ? `<span class="pill ${res.ok ? "pill-ok" : "pill-warn"}">${escapeHtml(res.pathName)}</span>` : "";
@@ -1465,7 +1468,7 @@
         <p style="margin:0.4rem 0 0;color:var(--text-secondary);font-size:0.92rem;">${verdict}</p>
         <div class="score-grid">
           <div class="score-tile">
-            <div class="score-val" style="color:${total >= 8 ? "#047857" : total >= 5 ? "#B45309" : "var(--uet-red)"};">${total.toFixed(2)}</div>
+            <div class="score-val" id="dexam-total-num" style="color:${total >= 8 ? "var(--ok-text)" : total >= 5 ? "var(--warn-text)" : "var(--uet-red)"};">${total.toFixed(2)}</div>
             <div class="score-label">Tổng điểm / 10.0</div>
           </div>
           <div class="score-tile">
@@ -1489,6 +1492,9 @@
     `;
     document.getElementById("btn-dexam-retry").addEventListener("click", () => startDExam(Object.assign({}, dExamCurrent)));
     document.getElementById("btn-dexam-back").addEventListener("click", exitDExamToLobby);
+    if (window.UET_STUDY_SHELL && window.UET_STUDY_SHELL.animateNumber) {
+      window.UET_STUDY_SHELL.animateNumber(document.getElementById("dexam-total-num"), total, 2);
+    }
 
     updateDExamPalette(results);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1687,7 +1693,7 @@
       <div class="ex-row">
         <div class="ex-card ex-ok" style="flex:1 1 300px;">
           <div class="ex-card-title">Binary Max-Heap (1-indexed · N = ${labHeap.length})</div>
-          ${msg ? `<p class="ex-note" style="margin:0 0 0.45rem;color:#065F46;font-weight:600;">${escapeHtml(msg)}</p>` : ""}
+          ${msg ? `<p class="ex-note" style="margin:0 0 0.45rem;color:var(--ok-text);font-weight:600;">${escapeHtml(msg)}</p>` : ""}
           <p style="margin:0 0 0.45rem;">Mảng: <code class="inline-code">[ ${labHeap.join(", ")} ]</code></p>
           <div class="table-wrap"><table class="ex-tbl">
             <thead><tr><th>Idx k</th><th>Giá trị</th><th>Cha (k/2)</th><th>Trái (2k)</th><th>Phải (2k+1)</th></tr></thead>

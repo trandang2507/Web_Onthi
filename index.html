@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#142B52" />
   <title>Phòng Ôn Thi CSDL UET (INT2211) — Chương 3 &amp; Chương 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("uet_theme_v1");
+        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (preferDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var hash = (location.hash || "").replace("#", "");
+        var subj = (hash === "xstk" || hash === "dsa" || hash === "csdl") ? hash : (localStorage.getItem("uet_active_subject_v1") || "csdl");
+        document.documentElement.setAttribute("data-subject", subj);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-subject", "csdl");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,7 +38,8 @@
         </div>
       </div>
 
-      <div class="subject-switcher" role="group" aria-label="Chọn môn học">
+      <div class="subject-switcher" id="subject-switcher" role="group" aria-label="Chọn môn học">
+        <span class="subj-slider" id="subj-slider" aria-hidden="true"></span>
         <button type="button" class="subj-btn active" data-subject="csdl" aria-pressed="true">
           <span class="subj-short">CSDL</span><span class="subj-full">🗄️ CSDL</span>
         </button>
@@ -31,21 +52,37 @@
       </div>
 
       <div class="topbar-controls">
+        <button id="btn-theme-toggle" class="btn-ghost-light theme-toggle-btn" type="button" aria-pressed="false" aria-label="Chuyển chế độ Sáng / Tối" title="Chuyển chế độ Sáng / Tối (Dark Mode)">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </span>
+          <span class="theme-label">Tối</span>
+        </button>
         <button id="btn-font-toggle" class="btn-ghost-light" type="button" aria-pressed="false">
           Cỡ chữ: Vừa
         </button>
         <button id="btn-reset-progress" class="btn-ghost-light" type="button" title="Đặt lại tiến độ học tập">
-          Học lại từ đầu
+          Học lại
         </button>
       </div>
-      <button id="btn-hamburger" class="hamburger-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="main-nav">
-        <span class="hamburger-box" aria-hidden="true">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </span>
-      </button>
+      <div class="mobile-header-actions">
+        <button id="btn-theme-toggle-quick" class="hamburger-btn theme-quick-btn" type="button" aria-pressed="false" aria-label="Chuyển chế độ Sáng / Tối">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </span>
+        </button>
+        <button id="btn-hamburger" class="hamburger-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="main-nav">
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
     </div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
@@ -121,6 +158,9 @@
       </button>
     </div>
     <div class="mobile-nav-footer">
+      <button id="btn-theme-toggle-mobile" class="mobile-util-btn" type="button" aria-pressed="false">
+        🌙 Chế độ Tối (Dark Mode)
+      </button>
       <button id="btn-font-toggle-mobile" class="mobile-util-btn" type="button" aria-pressed="false">
         Cỡ chữ: Vừa
       </button>
@@ -1140,7 +1180,7 @@
               Thiết kế mô phỏng sát nhất <strong>tờ đề thi thật UET</strong>: lấy khung chuẩn của <strong>Đề Giữa Kỳ 2026 mở rộng cho Cuối Kỳ</strong> kết hợp tinh hoa từ trọn bộ <strong>Đề Cuối Kỳ INT 2019–2026</strong> và <strong>Bài tập tổng hợp COS226</strong>! Mỗi đề dài <strong>12 câu chia 3 phần (10.0 điểm)</strong> cho <strong>75 phút (UET.CS 3TC)</strong> hoặc <strong>90 phút (INT 4TC)</strong>, kèm <strong>sơ đồ SVG cây/đồ thị/bàn cờ trực quan</strong> và <strong>2 bài thiết kế thuật toán ứng dụng</strong> ở cuối đề.
             </p>
             <p>
-              <strong>Cơ chế tự chấm thật đa lời giải:</strong> Chấm trực tiếp cả <strong>Code Java (C++, Python) lẫn Mã giả</strong> (biết thưởng điểm tối ưu: vd <em>Floyd O(1) 100% vs HashSet 75%</em>, <em>Counting Sort / Quickselect 100% vs Mergesort 60%</em>, <em>Monotonic Deque 100% vs Heap 80%</em>), điền nhanh độ phức tạp, chạy tay Heap/BST/AVL/Hash/BFS/Topo/MST/Dijkstra/Bellman–Ford!
+              <strong>Cơ chế tự chấm thật đa lời giải:</strong> Chấm trực tiếp cả <strong>Code Java (C++, Python) lẫn Mã giả</strong> (biết thưởng điểm tối ưu: vd <em>Floyd O(1) 100% vs HashSet 75%</em>, <em>Counting Sort / Quickselect 100% vs Mergesort 60%</em>, <em>Monotonic Deque 100% vs Heap 80%</em>), điền nhanh độ phức tạp, chạy tay Heap · BST · AVL · Hash · BFS · Topo · MST · Dijkstra · Bellman–Ford!
             </p>
           </div>
         </div>
@@ -1382,6 +1422,10 @@ E F 3</textarea>
       <div id="dcs-content"></div>
     </section>
   </main>
+
+  <button type="button" id="btn-back-to-top" class="back-to-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <script src="data/lectures.js"></script>
   <script src="data/exams.js"></script>
